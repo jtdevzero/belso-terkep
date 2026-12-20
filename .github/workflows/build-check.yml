@@ -1,0 +1,13 @@
+name: build-check
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: python3 build.py
+      - name: A generált docs/data.js és terkep.json naprakész-e
+        run: git diff --exit-code docs/data.js docs/terkep.json

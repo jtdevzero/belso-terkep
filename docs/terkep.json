@@ -220,10 +220,10 @@
     "csodalat",
     "magabiztossag",
     "asszertivitas",
-    "hovatartozas",
-    "magany",
     "alapszuksegletek",
+    "hovatartozas",
     "koragi-kotodes",
+    "magany",
     "sebezhetoseg"
    ],
    "kep": "kepek/bizalom.svg",
@@ -262,10 +262,10 @@
     "megvetes",
     "asszertivitas",
     "stresszvalasz",
-    "idegrendszer",
     "erzelmi-tanulas",
-    "meglepetes",
-    "megallas"
+    "idegrendszer",
+    "megallas",
+    "meglepetes"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -306,20 +306,20 @@
     "tulterheltseg",
     "konfliktuskerules",
     "alapszuksegletek",
-    "kontroll",
-    "duh",
-    "bunt",
-    "tarsas-szorongas",
-    "idegrendszer",
-    "koragi-kotodes",
     "bizalom",
-    "meglepetes",
-    "felteketenyseg",
-    "stresszvalasz",
-    "sebezhetoseg",
     "bosszu",
+    "bunt",
+    "duh",
+    "felteketenyseg",
+    "idegrendszer",
     "irigyseg",
-    "szorongas-formak"
+    "kontroll",
+    "koragi-kotodes",
+    "meglepetes",
+    "sebezhetoseg",
+    "stresszvalasz",
+    "szorongas-formak",
+    "tarsas-szorongas"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -432,8 +432,8 @@
     "empatia",
     "csalodas",
     "nosztalgia",
-    "erzelmi-tanulas",
     "elutasitas",
+    "erzelmi-tanulas",
     "irigyseg"
    ],
    "kep": "kepek/szomorusag.svg",
@@ -733,8 +733,8 @@
     "orom",
     "hatarok",
     "hala",
-    "sebezhetoseg",
-    "hovatartozas"
+    "hovatartozas",
+    "sebezhetoseg"
    ],
    "kep": "kepek/empatia.svg",
    "allapot": "vazlat",
@@ -885,8 +885,8 @@
     "bizalom",
     "szerelem",
     "empatia",
-    "ertekek",
-    "buszkeseg"
+    "buszkeseg",
+    "ertekek"
    ],
    "kep": "kepek/hala.svg",
    "allapot": "vazlat",
@@ -1114,12 +1114,12 @@
     "unalom",
     "gyasz",
     "nosztalgia",
-    "idegrendszer",
-    "koragi-kotodes",
-    "sebezhetoseg",
     "elutasitas",
     "fomo",
-    "hovatartozas"
+    "hovatartozas",
+    "idegrendszer",
+    "koragi-kotodes",
+    "sebezhetoseg"
    ],
    "kep": "kepek/magany.svg",
    "allapot": "vazlat",
@@ -1376,8 +1376,8 @@
     "sebezhetoseg",
     "elutasitas",
     "erzelmi-tanulas",
-    "tarsas-szorongas",
-    "hovatartozas"
+    "hovatartozas",
+    "tarsas-szorongas"
    ],
    "kep": "kepek/szegyen.svg",
    "allapot": "vazlat",
@@ -1473,8 +1473,8 @@
     "kontroll",
     "tarsas-szorongas",
     "szorongas-formak",
-    "stresszvalasz",
-    "fomo"
+    "fomo",
+    "stresszvalasz"
    ],
    "kep": "kepek/szorongas.svg",
    "allapot": "ellenorzendo",
@@ -1532,9 +1532,9 @@
     "kiegeses",
     "szorongas",
     "halogatas",
+    "fomo",
     "idegrendszer",
     "kontroll",
-    "fomo",
     "stresszvalasz"
    ],
    "kep": "kepek/tulterheltseg.svg",
@@ -1695,8 +1695,8 @@
     "bunt",
     "unalom",
     "tulterheltseg",
-    "kontroll",
     "idegrendszer",
+    "kontroll",
     "stresszvalasz"
    ],
    "kep": "kepek/halogatas.svg",
@@ -1728,9 +1728,9 @@
     "empatia",
     "konfliktuskerules",
     "asszertivitas",
+    "alapszuksegletek",
     "ertekek",
-    "koragi-kotodes",
-    "alapszuksegletek"
+    "koragi-kotodes"
    ],
    "kep": "kepek/hatarok.svg",
    "allapot": "vazlat",
@@ -1760,8 +1760,8 @@
     "asszertivitas",
     "erzelmi-tanulas",
     "hovatartozas",
-    "stresszvalasz",
-    "megallas"
+    "megallas",
+    "stresszvalasz"
    ],
    "kep": "kepek/konfliktuskerules.svg",
    "allapot": "vazlat",
@@ -1790,8 +1790,8 @@
     "sema",
     "szeretetnyelvek",
     "alapszuksegletek",
-    "magany",
-    "koragi-kotodes"
+    "koragi-kotodes",
+    "magany"
    ],
    "kep": "kepek/kotodesi-stilusok.svg",
    "allapot": "ellenorzendo",
@@ -1859,11 +1859,11 @@
     "konfliktuskerules",
     "asszertivitas",
     "alapszuksegletek",
-    "undor",
-    "hovatartozas",
     "erzelmi-tanulas",
     "gyozelmi-mamor",
-    "stresszvalasz"
+    "hovatartozas",
+    "stresszvalasz",
+    "undor"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -2140,10 +2140,10 @@
     "empatia",
     "bizalom",
     "konfliktuskerules",
-    "tarsas-szorongas",
+    "alapszuksegletek",
     "elutasitas",
     "fomo",
-    "alapszuksegletek"
+    "tarsas-szorongas"
    ],
    "kep": "kepek/hovatartozas.svg",
    "allapot": "vazlat",

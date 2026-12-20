@@ -695,7 +695,7 @@ function kidBody(n){ const g=n.gy; const e=t=>t.replace(/</g,'&lt;');
 function adultBody(n){ return `${sec('Mi ez?',n.mi,1)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd,1)}${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}${n.gy?sec('Gyerekeknek',n.gy.mondat+' '+n.gy.mese):''}`; }
 function openNode(id,animate=false){
   const n=N[id]; sel=id; recordVisit(id); syncDepthNode(id,animate); closeCheck(); stopExhibit(); lp.classList.remove('open');
-  det.innerHTML=`${n.kep&&(!depthMode||kid)?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
+  det.innerHTML=`${n.kep&&(!depthMode||kid)?`<img class="hero" src="${n.kep}" alt="${escH(n.cim)}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
     ${!kid&&depthMode?tourMarkup(id)+bookmarkMarkup(id)+exhibitMarkup(n)+(n.kep?`<img class="hero exhibit-source" src="${n.kep}" alt="${n.cim}">`:""):""}${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}${!kid&&GYAK[n.id]?GYAK[n.id].html:''}

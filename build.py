@@ -76,10 +76,19 @@ def main():
         if fm["id"] != os.path.basename(p)[:-3]:
             sys.exit(f"Az id nem egyezik a fájlnévvel: {p}")
         n = {k: fm[k] for k in ("id", "cim", "reteg", "szin", "megfogo")}
-        n["kapcsolatok"] = list(fm.get("kapcsolatok") or [])
+        n["kapcsolatok"] = list(dict.fromkeys(fm.get("kapcsolatok") or []))
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(n["szin"])):
+            sys.exit(f"Hibás szín ({n['szin']}): {p}")
         n["kep"] = fm.get("kep") or ""
         n["allapot"] = fm.get("allapot", "vazlat")
+        for h in re.findall(r"^## (.*)$", body, flags=re.M):
+            if h.strip() not in SZEKCIOK and h.strip() != GY and not h.startswith("Hová vezet"):
+                sys.exit(f"Ismeretlen szakaszcím ({h.strip()}): {p}")
         n.update(szekciok(body))
+        if "gy" in n and set(n["gy"]) != {"mondat", "mese", "egyutt"}:
+            sys.exit(f"Hiányos gyerekszakasz (Mondat/Mese/Együtt kell): {p}")
+        if n["id"] in nodes:
+            sys.exit(f"Dupla id: {n['id']}")
         nodes[n["id"]] = n
 
     # kapcsolatok ellenőrzése, élek (irányítatlan, egyszer)
@@ -91,7 +100,7 @@ def main():
                 sys.exit(f"Törött kapcsolat: {i} -> {t}")
             bejovo[t] += 1
             edges.add(tuple(sorted((i, t))))
-    for a, c in edges:
+    for a, c in sorted(edges):
         if c not in nodes[a]["kapcsolatok"]:
             nodes[a]["kapcsolatok"].append(c)
         if a not in nodes[c]["kapcsolatok"]:
