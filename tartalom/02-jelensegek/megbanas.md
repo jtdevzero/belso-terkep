@@ -37,6 +37,11 @@ A gyerek megbánását hallgasd végig, ne magyarázd el, hogy 'nem baj.' Segít
 ## Tiniknek és fiatal felnőtteknek
 A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Sajnálom, hogy ezt tettem.
+- Mese: Gombóc véletlenül letörte Szilvi kis várát, és elfutott. Otthon furcsán érezte magát: nyomta a szívét. Visszament, és azt mondta: 'Sajnálom, nem akartam. Segítek újraépíteni.' Szilvi elmosolyodott, és együtt építettek egy még szebbet.
+- Együtt: Gondoljátok végig együtt: mi a jó módja a bocsánatkérésnek? (Mondd, mi történt, mondd, hogy sajnálod, és kérdezd meg: mit tehetek?)
+
 ## Hová vezet tovább?
 - [[bunt|Bűntudat]]
 - [[szomorusag|Szomorúság]]

@@ -220,9 +220,9 @@
     "csodalat",
     "magabiztossag",
     "asszertivitas",
+    "hovatartozas",
     "alapszuksegletek",
     "sebezhetoseg",
-    "hovatartozas",
     "koragi-kotodes",
     "magany"
    ],
@@ -262,10 +262,10 @@
     "megvetes",
     "asszertivitas",
     "stresszvalasz",
-    "meglepetes",
+    "erzelmi-tanulas",
     "megallas",
     "idegrendszer",
-    "erzelmi-tanulas"
+    "meglepetes"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -305,21 +305,21 @@
     "zavar",
     "tulterheltseg",
     "konfliktuskerules",
-    "meglepetes",
-    "kontroll",
-    "irigyseg",
+    "bosszu",
+    "bunt",
     "sebezhetoseg",
+    "bizalom",
+    "irigyseg",
+    "duh",
+    "alapszuksegletek",
+    "idegrendszer",
+    "felteketenyseg",
+    "tarsas-szorongas",
     "szorongas-formak",
     "koragi-kotodes",
-    "alapszuksegletek",
-    "duh",
+    "kontroll",
     "stresszvalasz",
-    "idegrendszer",
-    "bizalom",
-    "bunt",
-    "felteketenyseg",
-    "bosszu",
-    "tarsas-szorongas"
+    "meglepetes"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -502,8 +502,8 @@
     "megkonnyebbules",
     "csalodas",
     "kivancsisag",
-    "kontroll",
-    "fomo"
+    "fomo",
+    "kontroll"
    ],
    "kep": "kepek/varakozas.svg",
    "allapot": "vazlat",
@@ -566,8 +566,8 @@
     "hatarok",
     "halogatas",
     "ertekek",
-    "megallas",
-    "erzelmi-tanulas"
+    "erzelmi-tanulas",
+    "megallas"
    ],
    "kep": "kepek/bunt.svg",
    "allapot": "vazlat",
@@ -744,6 +744,11 @@
    "tedd": "Hallgasd meg, mielőtt tanácsot adsz. Mondd: 'ez nagyon nehéznek hangzik'. Közben figyelj magadra is, mert nem kell mindent átvenned.",
    "szulo": "Az empátiát példából tanulják: nevezd meg a saját és mások érzéseit is ('szomorú lett, mert...').",
    "tini": "Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia része.",
+   "gy": {
+    "mondat": "Érzem, hogy a barátom szomorú.",
+    "mese": "Szilvi, a mókus, látta, hogy Gombóc a fa alatt ül, és nem játszik. Nem kérdezte, mi baj. Leült mellé, és csendben maradt. Egy kis idő múlva Gombóc elmesélte, hogy elveszett a kedvenc labdája. Szilvi azt mondta: 'Sajnálom, ez biztos rossz.' Gombóc már kevésbé érezte magát egyedül.",
+    "egyutt": "Játsszatok: az egyik mutat egy arcot (szomorú, mérges, boldog), a másik kitalálja, mit érezhet, és mit mondana neki."
+   },
    "x": 711,
    "y": 553,
    "r": 14,
@@ -770,6 +775,11 @@
    "tedd": "Mondd el a félelmet vádolás nélkül: 'félek, hogy elveszítelek.' Ez közelebb visz. Vizsgáld meg, honnan jön a bizonytalanság.",
    "szulo": "A kamaszoknál a féltékenység a barátságban is megjelenik. Vedd komolyan, és ne becsüld le.",
    "tini": "Nem a szeretet mércéje, ha valaki féltékeny. Nagyobb félelem, nem nagyobb szerelem.",
+   "gy": {
+    "mondat": "Néha félek, hogy elveszítem, akit szeretek.",
+    "mese": "Csepp, a kismacska, látta, hogy az anyukája a kistestvérét ölelgeti. Összeszorult a szíve. 'Engem is szeret még?' – kérdezte. Anyukája magához ölelte: 'Téged is, és őt is. A szívem mindkettőtöknek elég nagy.' Csepp megnyugodott.",
+    "egyutt": "Mondjátok el egymásnak: 'Téged is nagyon szeretlek.' Rajzoljatok egy szívet, amiben mindenki elfér."
+   },
    "x": 1111,
    "y": 556,
    "r": 14,
@@ -918,6 +928,11 @@
    "tedd": "Kérdezd meg: ebben mi a fair, és mi nem? Mit tudok megváltoztatni? A fontos ügyekért kiállni jó, a kicsinyekért kimerülni felesleges.",
    "szulo": "A gyerek 'ez nem fair!' mondatát ne söpörd le. Kérdezd meg, mit érez igazságtalannak.",
    "tini": "Az igazságosság fontos, de a világ nem mindig az. Az a kérdés, mit teszel vele.",
+   "gy": {
+    "mondat": "Fontos, hogy igazságos legyen.",
+    "mese": "Mályva, a róka, két egyforma almát kapott, de úgy osztotta ketté, hogy az egyik fele nagyobb lett. A barátja, Dió, megkérdezte: 'Ez igazságos?' Mályva elgondolkodott, és újra kettéosztotta. 'Most már igazságos.' Mindketten elégedettek voltak.",
+    "egyutt": "Vegyetek egy almát vagy kekszet, és osszátok el igazságosan. Beszéljétek meg: mikor érezted utoljára, hogy valami nem igazságos?"
+   },
    "x": 2087,
    "y": 412,
    "r": 14,
@@ -969,8 +984,8 @@
     "szomorusag",
     "perfekcionizmus",
     "tulterheltseg",
-    "stresszvalasz",
-    "idegrendszer"
+    "idegrendszer",
+    "stresszvalasz"
    ],
    "kep": "kepek/kiegeses.svg",
    "allapot": "ellenorzendo",
@@ -1032,8 +1047,8 @@
     "magabiztossag",
     "tarsas-szorongas",
     "sebezhetoseg",
-    "idegrendszer",
-    "szorongas-formak"
+    "szorongas-formak",
+    "idegrendszer"
    ],
    "kep": "kepek/lampalaz.svg",
    "allapot": "vazlat",
@@ -1075,6 +1090,11 @@
    "tedd": "Építsd kis sikerekből: válassz egy kicsit kihívást, csináld meg, jegyezd fel. A magabiztosság a cselekvésből nő.",
    "szulo": "Adj a gyereknek korának megfelelő, megoldható feladatokat, és ne vedd át helyette.",
    "tini": "A magabiztosság nem azt jelenti, hogy nem félsz. Azt jelenti, hogy megteszed félelemmel együtt.",
+   "gy": {
+    "mondat": "Merem megpróbálni, akkor is, ha nehéz.",
+    "mese": "Kicsi Dió, a vakond, félt felmászni a kis dombra. Az anyukája azt mondta: 'Egy lépés, aztán még egy.' Dió megpróbálta. Egyszer elcsúszott, de újra nekiindult. A tetején boldogan nézett körül: sikerült.",
+    "egyutt": "Válasszatok egy apró kihívást (például egy új játék). Mondjátok: 'Megpróbálom.' Utána beszéljétek meg: mi esett jól?"
+   },
    "x": 238,
    "y": 418,
    "r": 14,
@@ -1094,12 +1114,12 @@
     "unalom",
     "gyasz",
     "nosztalgia",
-    "hovatartozas",
-    "fomo",
-    "idegrendszer",
     "koragi-kotodes",
+    "elutasitas",
+    "fomo",
     "sebezhetoseg",
-    "elutasitas"
+    "hovatartozas",
+    "idegrendszer"
    ],
    "kep": "kepek/magany.svg",
    "allapot": "vazlat",
@@ -1143,6 +1163,11 @@
    "tedd": "Kérdezd meg: mit tanít ez, és mit tehetek ma? Ha lehet, javíts. Ha nem, fogadd el, hogy akkor annyit tudtál.",
    "szulo": "A gyerek megbánását hallgasd végig, ne magyarázd el, hogy 'nem baj.' Segíts neki kimondani.",
    "tini": "A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.",
+   "gy": {
+    "mondat": "Sajnálom, hogy ezt tettem.",
+    "mese": "Gombóc véletlenül letörte Szilvi kis várát, és elfutott. Otthon furcsán érezte magát: nyomta a szívét. Visszament, és azt mondta: 'Sajnálom, nem akartam. Segítek újraépíteni.' Szilvi elmosolyodott, és együtt építettek egy még szebbet.",
+    "egyutt": "Gondoljátok végig együtt: mi a jó módja a bocsánatkérésnek? (Mondd, mi történt, mondd, hogy sajnálod, és kérdezd meg: mit tehetek?)"
+   },
    "x": 2280,
    "y": 548,
    "r": 14,
@@ -1282,6 +1307,11 @@
    "tedd": "Tűzz ki egy kis célt, és találj hozzá két lehetséges utat. Így a remény konkrétabbá válik.",
    "szulo": "A gyerek reménye abból épül, hogy látja: a nehéz helyzetekből ki lehet jutni.",
    "tini": "A remény nem naivitás. Az a döntés, hogy megteszed a következő lépést.",
+   "gy": {
+    "mondat": "Remélem, hogy holnap jobb lesz.",
+    "mese": "Gombóc, a nyuszi, esős napon az ablaknál ült. Szomorú volt, mert nem mehetett ki. Az anyukája azt mondta: 'Az eső elmúlik, és a nap előbújik.' Gombóc kitett az ablakba egy kis magot. 'Ha holnap kisüt a nap, majd kihajt.' Másnap kisütött a nap.",
+    "egyutt": "Ültessetek együtt egy magot vagy babot egy pohárba. Beszéljétek meg, mire vártok, és nézzétek meg minden nap, mi történik."
+   },
    "x": 442,
    "y": 536,
    "r": 14,
@@ -1345,9 +1375,9 @@
     "onertekeles",
     "sebezhetoseg",
     "elutasitas",
-    "tarsas-szorongas",
     "erzelmi-tanulas",
-    "hovatartozas"
+    "hovatartozas",
+    "tarsas-szorongas"
    ],
    "kep": "kepek/szegyen.svg",
    "allapot": "vazlat",
@@ -1357,6 +1387,11 @@
    "tedd": "Mondd el valakinek, aki biztonságos. A szégyen a titokban nő, a kimondásban kisebb lesz. Beszélj magaddal úgy, ahogy egy baráttal tennéd.",
    "szulo": "A gyereket ne szégyenítsd meg büntetésként. A szégyen nem tanít, csak elrejt.",
    "tini": "Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.",
+   "gy": {
+    "mondat": "Néha el akarok bújni, ha valami rosszul sikerült.",
+    "mese": "Tövis, a sün, elejtette a tálcát, és mindenki ránézett. Behúzta a fejét, és el akart tűnni. Bodza, a barátja, azt mondta: 'Ez bárkivel megtörténik. Segítek összeszedni.' Tövis kicsit elmosolyodott, és együtt összeszedték.",
+    "egyutt": "Mondjátok el egymásnak egy kisebb dolgot, ami elromlott veletek, és nevessetek együtt. Mondd el a gyereknek: 'Attól, hogy valami nem sikerült, nem vagy rossz.'"
+   },
    "x": 1505,
    "y": 545,
    "r": 14,
@@ -1497,10 +1532,10 @@
     "kiegeses",
     "szorongas",
     "halogatas",
-    "kontroll",
-    "fomo",
+    "idegrendszer",
     "stresszvalasz",
-    "idegrendszer"
+    "fomo",
+    "kontroll"
    ],
    "kep": "kepek/tulterheltseg.svg",
    "allapot": "vazlat",
@@ -1510,6 +1545,11 @@
    "tedd": "Állj meg, lélegezz, és írd le mindent a fejedből. Válassz egyet, a többit tedd későbbre vagy kérj segítséget. Csökkentsd az ingereket.",
    "szulo": "Gyereknél a túlterheltség gyakran 'rossz viselkedésnek' tűnik. Csökkentsd az ingereket, és maradj mellette.",
    "tini": "Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pihenésről van szó.",
+   "gy": {
+    "mondat": "Túl sok minden van egyszerre.",
+    "mese": "Pille, a méhecske, egyszerre sok virágot akart megkóstolni, és megszédült. Letelepedett egy levélre. Az anyukája azt mondta: 'Egyszerre csak egy virág.' Pille vett egy mély levegőt, és szépen sorban haladt.",
+    "egyutt": "Pakoljatok ki közösen három játékot, és válasszatok egyet. Beszéljétek meg: mikor szoktál úgy érezni, hogy túl sok van egyszerre? Vegyetek három lassú levegőt."
+   },
    "x": 1440,
    "y": 403,
    "r": 14,
@@ -1655,8 +1695,8 @@
     "bunt",
     "unalom",
     "tulterheltseg",
-    "kontroll",
     "idegrendszer",
+    "kontroll",
     "stresszvalasz"
    ],
    "kep": "kepek/halogatas.svg",
@@ -1689,8 +1729,8 @@
     "konfliktuskerules",
     "asszertivitas",
     "koragi-kotodes",
-    "alapszuksegletek",
-    "ertekek"
+    "ertekek",
+    "alapszuksegletek"
    ],
    "kep": "kepek/hatarok.svg",
    "allapot": "vazlat",
@@ -1718,10 +1758,10 @@
     "neheztel",
     "hatarok",
     "asszertivitas",
-    "hovatartozas",
+    "erzelmi-tanulas",
     "megallas",
-    "stresszvalasz",
-    "erzelmi-tanulas"
+    "hovatartozas",
+    "stresszvalasz"
    ],
    "kep": "kepek/konfliktuskerules.svg",
    "allapot": "vazlat",
@@ -1749,9 +1789,9 @@
     "felteketenyseg",
     "sema",
     "szeretetnyelvek",
-    "koragi-kotodes",
+    "magany",
     "alapszuksegletek",
-    "magany"
+    "koragi-kotodes"
    ],
    "kep": "kepek/kotodesi-stilusok.svg",
    "allapot": "ellenorzendo",
@@ -1818,12 +1858,12 @@
     "hatarok",
     "konfliktuskerules",
     "asszertivitas",
-    "undor",
-    "alapszuksegletek",
-    "stresszvalasz",
-    "erzelmi-tanulas",
     "gyozelmi-mamor",
-    "hovatartozas"
+    "undor",
+    "hovatartozas",
+    "stresszvalasz",
+    "alapszuksegletek",
+    "erzelmi-tanulas"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -1852,8 +1892,8 @@
     "megbanas",
     "perfekcionizmus",
     "onertekeles",
-    "erzelmi-tanulas",
     "megallas",
+    "erzelmi-tanulas",
     "sebezhetoseg"
    ],
    "kep": "kepek/onegyuttereze.svg",
@@ -1886,10 +1926,10 @@
     "magabiztossag",
     "asszertivitas",
     "alapszuksegletek",
-    "hovatartozas",
-    "fomo",
     "elutasitas",
-    "tarsas-szorongas"
+    "tarsas-szorongas",
+    "fomo",
+    "hovatartozas"
    ],
    "kep": "kepek/onertekeles.svg",
    "allapot": "ellenorzendo",
@@ -1951,8 +1991,8 @@
     "igazsagerzet",
     "szorongas",
     "onertekeles",
-    "alapszuksegletek",
-    "koragi-kotodes"
+    "koragi-kotodes",
+    "alapszuksegletek"
    ],
    "kep": "kepek/sema.svg",
    "allapot": "ellenorzendo",
@@ -2100,10 +2140,10 @@
     "empatia",
     "bizalom",
     "konfliktuskerules",
-    "tarsas-szorongas",
-    "alapszuksegletek",
     "elutasitas",
-    "fomo"
+    "tarsas-szorongas",
+    "fomo",
+    "alapszuksegletek"
    ],
    "kep": "kepek/hovatartozas.svg",
    "allapot": "vazlat",
@@ -2135,8 +2175,8 @@
     "lampalaz",
     "halogatas",
     "stresszvalasz",
-    "szorongas-formak",
-    "megallas"
+    "megallas",
+    "szorongas-formak"
    ],
    "kep": "kepek/idegrendszer.svg",
    "allapot": "ellenorzendo",
@@ -2229,8 +2269,8 @@
     "magany",
     "onegyuttereze",
     "empatia",
-    "elutasitas",
-    "tarsas-szorongas"
+    "tarsas-szorongas",
+    "elutasitas"
    ],
    "kep": "kepek/sebezhetoseg.svg",
    "allapot": "vazlat",

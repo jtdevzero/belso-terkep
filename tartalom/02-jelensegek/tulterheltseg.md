@@ -35,6 +35,11 @@ Gyereknél a túlterheltség gyakran 'rossz viselkedésnek' tűnik. Csökkentsd 
 ## Tiniknek és fiatal felnőtteknek
 Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pihenésről van szó.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Túl sok minden van egyszerre.
+- Mese: Pille, a méhecske, egyszerre sok virágot akart megkóstolni, és megszédült. Letelepedett egy levélre. Az anyukája azt mondta: 'Egyszerre csak egy virág.' Pille vett egy mély levegőt, és szépen sorban haladt.
+- Együtt: Pakoljatok ki közösen három játékot, és válasszatok egyet. Beszéljétek meg: mikor szoktál úgy érezni, hogy túl sok van egyszerre? Vegyetek három lassú levegőt.
+
 ## Hová vezet tovább?
 - [[felelem|Félelem]]
 - [[kiegeses|Kiégés]]

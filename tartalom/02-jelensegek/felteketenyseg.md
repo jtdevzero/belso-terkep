@@ -35,6 +35,11 @@ A kamaszoknál a féltékenység a barátságban is megjelenik. Vedd komolyan, �
 ## Tiniknek és fiatal felnőtteknek
 Nem a szeretet mércéje, ha valaki féltékeny. Nagyobb félelem, nem nagyobb szerelem.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Néha félek, hogy elveszítem, akit szeretek.
+- Mese: Csepp, a kismacska, látta, hogy az anyukája a kistestvérét ölelgeti. Összeszorult a szíve. 'Engem is szeret még?' – kérdezte. Anyukája magához ölelte: 'Téged is, és őt is. A szívem mindkettőtöknek elég nagy.' Csepp megnyugodott.
+- Együtt: Mondjátok el egymásnak: 'Téged is nagyon szeretlek.' Rajzoljatok egy szívet, amiben mindenki elfér.
+
 ## Hová vezet tovább?
 - [[felelem|Félelem]]
 - [[szerelem|Szerelem]]

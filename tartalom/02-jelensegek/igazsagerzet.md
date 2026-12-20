@@ -35,6 +35,11 @@ A gyerek 'ez nem fair!' mondatát ne söpörd le. Kérdezd meg, mit érez igazs�
 ## Tiniknek és fiatal felnőtteknek
 Az igazságosság fontos, de a világ nem mindig az. Az a kérdés, mit teszel vele.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Fontos, hogy igazságos legyen.
+- Mese: Mályva, a róka, két egyforma almát kapott, de úgy osztotta ketté, hogy az egyik fele nagyobb lett. A barátja, Dió, megkérdezte: 'Ez igazságos?' Mályva elgondolkodott, és újra kettéosztotta. 'Most már igazságos.' Mindketten elégedettek voltak.
+- Együtt: Vegyetek egy almát vagy kekszet, és osszátok el igazságosan. Beszéljétek meg: mikor érezted utoljára, hogy valami nem igazságos?
+
 ## Hová vezet tovább?
 - [[duh|Düh]]
 - [[bosszu|Bosszú]]

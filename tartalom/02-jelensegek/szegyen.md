@@ -43,6 +43,11 @@ A gyereket ne szégyenítsd meg büntetésként. A szégyen nem tanít, csak elr
 ## Tiniknek és fiatal felnőtteknek
 Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Néha el akarok bújni, ha valami rosszul sikerült.
+- Mese: Tövis, a sün, elejtette a tálcát, és mindenki ránézett. Behúzta a fejét, és el akart tűnni. Bodza, a barátja, azt mondta: 'Ez bárkivel megtörténik. Segítek összeszedni.' Tövis kicsit elmosolyodott, és együtt összeszedték.
+- Együtt: Mondjátok el egymásnak egy kisebb dolgot, ami elromlott veletek, és nevessetek együtt. Mondd el a gyereknek: 'Attól, hogy valami nem sikerült, nem vagy rossz.'
+
 ## Hová vezet tovább?
 - [[bunt|Bűntudat]]
 - [[felelem|Félelem]]

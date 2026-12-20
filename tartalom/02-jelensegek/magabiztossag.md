@@ -36,6 +36,11 @@ Adj a gyereknek korának megfelelő, megoldható feladatokat, és ne vedd át he
 ## Tiniknek és fiatal felnőtteknek
 A magabiztosság nem azt jelenti, hogy nem félsz. Azt jelenti, hogy megteszed félelemmel együtt.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Merem megpróbálni, akkor is, ha nehéz.
+- Mese: Kicsi Dió, a vakond, félt felmászni a kis dombra. Az anyukája azt mondta: 'Egy lépés, aztán még egy.' Dió megpróbálta. Egyszer elcsúszott, de újra nekiindult. A tetején boldogan nézett körül: sikerült.
+- Együtt: Válasszatok egy apró kihívást (például egy új játék). Mondjátok: 'Megpróbálom.' Utána beszéljétek meg: mi esett jól?
+
 ## Hová vezet tovább?
 - [[orom|Öröm]]
 - [[buszkeseg|Büszkeség]]

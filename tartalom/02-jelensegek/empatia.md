@@ -36,6 +36,11 @@ Az empátiát példából tanulják: nevezd meg a saját és mások érzéseit i
 ## Tiniknek és fiatal felnőtteknek
 Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia része.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Érzem, hogy a barátom szomorú.
+- Mese: Szilvi, a mókus, látta, hogy Gombóc a fa alatt ül, és nem játszik. Nem kérdezte, mi baj. Leült mellé, és csendben maradt. Egy kis idő múlva Gombóc elmesélte, hogy elveszett a kedvenc labdája. Szilvi azt mondta: 'Sajnálom, ez biztos rossz.' Gombóc már kevésbé érezte magát egyedül.
+- Együtt: Játsszatok: az egyik mutat egy arcot (szomorú, mérges, boldog), a másik kitalálja, mit érezhet, és mit mondana neki.
+
 ## Hová vezet tovább?
 - [[bizalom|Bizalom és szeretet]]
 - [[szomorusag|Szomorúság]]

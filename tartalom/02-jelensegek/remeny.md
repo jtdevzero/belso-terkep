@@ -35,6 +35,11 @@ A gyerek reménye abból épül, hogy látja: a nehéz helyzetekből ki lehet ju
 ## Tiniknek és fiatal felnőtteknek
 A remény nem naivitás. Az a döntés, hogy megteszed a következő lépést.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Remélem, hogy holnap jobb lesz.
+- Mese: Gombóc, a nyuszi, esős napon az ablaknál ült. Szomorú volt, mert nem mehetett ki. Az anyukája azt mondta: 'Az eső elmúlik, és a nap előbújik.' Gombóc kitett az ablakba egy kis magot. 'Ha holnap kisüt a nap, majd kihajt.' Másnap kisütött a nap.
+- Együtt: Ültessetek együtt egy magot vagy babot egy pohárba. Beszéljétek meg, mire vártok, és nézzétek meg minden nap, mi történik.
+
 ## Hová vezet tovább?
 - [[varakozas|Várakozás]]
 - [[orom|Öröm]]
