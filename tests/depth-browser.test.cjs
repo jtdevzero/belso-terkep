@@ -82,7 +82,7 @@ const path=require('node:path');
  await page.locator('#room-enter').click();assert.ok(await page.locator('#mind-room').isVisible());assert.equal(await page.locator('#room-title').innerText(),'Düh');
  const roomHead=await page.locator('.room-head').boundingBox(),roomMain=await page.locator('.room-main').boundingBox();assert.ok(roomHead.y+roomHead.height<=roomMain.y+1,'gallery header must not overlap content');
 
- assert.equal(await page.locator('#mind-room').getAttribute('data-renderer'),'webgl');
+ assert.equal(await page.locator('#mind-room').getAttribute('data-renderer'),'webgl',await page.locator('#universe-canvas').getAttribute('data-fallback-reason')||'WebGL must render in CI');
  await page.waitForFunction(()=>+document.getElementById('universe-canvas').dataset.facets>1000);
  assert.equal(await page.locator('#universe-canvas').getAttribute('data-flying'),'false');
  assert.ok(await page.locator('#universe-canvas').evaluate(c=>{const gl=c.getContext('webgl'),px=new Uint8Array(4),colors=new Set();for(let x=1;x<8;x++)for(let y=1;y<8;y++){gl.readPixels(Math.floor(c.width*x/8),Math.floor(c.height*y/8),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);colors.add([...px].join(','));}return colors.size>8;}),'GPU gallery renders varied pixels');
