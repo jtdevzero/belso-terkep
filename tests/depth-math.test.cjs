@@ -85,7 +85,7 @@ for(const n of G.nodes){const p=M.profile(n);assert.ok(M.titles[n.id]&&M.groups[
  for(const mode of ['deep','variety','new'])for(const len of [3,5,8]){const route=M.plan(G.nodes,G.edges,n.id,len,mode,['duh','onertekeles']);assert.equal(route[0],n.id);assert.equal(route.length,len);assert.equal(new Set(route).size,route.length);assert.ok(route.every((id,i)=>!i||edgeSet.has(route[i-1]+'|'+id)));}
 }
 assert.equal(meshSignatures.size,G.nodes.length);assert.deepEqual(M.plan(G.nodes,G.edges,'unknown',5),[]);
-console.log('PASS: 63 concept art profiles, unique finite 3D meshes, all direct/deeper links, 567 generated routes');
+console.log('PASS: all concept art profiles, unique finite 3D meshes, all direct/deeper links and generated routes');
 const U=require('../docs/immersive-universe.js');
 const architectures=new Set();
 for(const n of G.nodes){const p=M.profile(n),a=U.architecture(p);architectures.add(JSON.stringify(a));const env=U.environment(p),art=U.sculptures(M.geometry(p,16,8),p);assert.ok(env.length>10000&&env.length%30===0&&env.every(Number.isFinite));assert.ok(art.body.length>0&&art.body.length===art.reflection.length&&art.body.every(Number.isFinite)&&art.reflection.every(Number.isFinite));
@@ -95,4 +95,15 @@ for(const n of G.nodes){const p=M.profile(n),a=U.architecture(p);architectures.a
 assert.ok(architectures.size>=60);
 for(const [w,h] of [[900,640],[330,260]])for(const yaw of [-3,0,.4,3]){const cam=U.cameraView({yaw,pitch:.16,zoom:1,walk:false,x:0,z:5.4},w/h),v=U.project([0,.05,0],cam,w,h);assert.ok(v&&Math.abs(v.x-w/2)<.01&&Math.abs(v.y-h/2)<.01);}
 let walkState={yaw:0,pitch:0,zoom:1,walk:true,x:0,z:5.4};for(let i=0;i<100;i++)walkState=U.move(walkState,.55,.55);assert.ok(Math.hypot(walkState.x,walkState.z)<=5.80001);assert.ok(U.project([0,1,0],U.cameraView({yaw:0,pitch:0,zoom:1,walk:true,x:0,z:5.4},1.5),900,600));
-console.log('PASS: 63 GPU gallery geometries and real portal sets, six process states per concept, projection and bounded walk camera');
+console.log('PASS: all GPU gallery geometries and real portal sets, six process states per concept, projection and bounded walk camera');
+
+
+const silhouettes=new Set(),families=new Set();
+for(const n of G.nodes){const p=M.profile(n),b=U.branches(p),a=U.atmosphere(p);
+ assert.ok(b.length>0&&b.length%30===0&&b.every(Number.isFinite));
+ assert.ok(a.length>0&&a.length%30===0&&a.every(Number.isFinite));
+ silhouettes.add(require('node:crypto').createHash('sha256').update(Buffer.from(new Float32Array(b).buffer)).digest('hex'));families.add(U.signature(p));
+}
+assert.equal(silhouettes.size,G.nodes.length);assert.equal(families.size,7);
+assert.equal(U.qualityFor('auto',390,500000),'eco');assert.equal(U.qualityFor('auto',850,650000),'full');assert.equal(U.qualityFor('auto',850,650000,true),'eco');assert.equal(U.qualityFor('full',390,500000,true),'full');assert.equal(U.qualityFor('eco',1200,650000),'eco');
+console.log('PASS: all signature geometries, seven silhouettes, finite atmosphere meshes, adaptive quality policy');
