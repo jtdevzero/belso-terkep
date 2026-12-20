@@ -10,6 +10,7 @@ kapcsolatok:
   - belso-kritikus
   - gyasz
   - onegyuttereze
+  - megallas
 kep: "kepek/megbanas.svg"
 allapot: vazlat
 ---
@@ -42,3 +43,4 @@ A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.
 - [[belso-kritikus|Belső kritikus]]
 - [[gyasz|Gyász]]
 - [[onegyuttereze|Önegyüttérzés]]
+- [[megallas|A megállás]]

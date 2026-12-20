@@ -14,6 +14,7 @@ kapcsolatok:
   - tulterheltseg
   - halogatas
   - kiegeses
+  - megallas
 kep: "kepek/stresszvalasz.svg"
 allapot: ellenorzendo
 ---
@@ -55,3 +56,4 @@ Nem vagy "gyenge", ha lefagysz, és nem vagy "rossz", ha kiabálsz. A tested vé
 - [[tulterheltseg|Túlterheltség]]
 - [[halogatas|Halogatás]]
 - [[kiegeses|Kiégés]]
+- [[megallas|A megállás]]

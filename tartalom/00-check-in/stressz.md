@@ -19,6 +19,8 @@ mondatok:
     csomopontok: [megfeleles-kenyszer, stresszvalasz]
   - szoveg: "Annyira elfáradok, hogy semmit nem akarok csinálni."
     csomopontok: [kiegeses, tulterheltseg]
+  - szoveg: "Utólag sokszor megbánom, ahogy reagáltam."
+    csomopontok: [megallas, megbanas]
 ---
 
 # Ahogy a stresszre reagálok

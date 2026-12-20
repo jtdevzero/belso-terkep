@@ -13,6 +13,7 @@ kapcsolatok:
 - sebezhetoseg
 - elutasitas
 - onertekeles
+- szorongas-formak
 kep: "kepek/tarsas-szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Mások sokkal kevesebbet figyelnek rád, mint hiszed, mert ők is magukkal vanna
 - [[sebezhetoseg]]
 - [[elutasitas]]
 - [[onertekeles]]
+- [[szorongas-formak|A szorongás különböző formái]]

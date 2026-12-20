@@ -15,13 +15,13 @@
   cim: Határok és düh
   szin: "#C2410C"
   leiras: Mikor mondunk nemet, és mi történik, ha nem tudunk.
-  csomopontok: [duh, hatarok, asszertivitas, konfliktuskerules, megfeleles-kenyszer, neheztel, bosszu, igazsagerzet, megvetes, undor, ertekek]
+  csomopontok: [duh, hatarok, asszertivitas, megallas, konfliktuskerules, megfeleles-kenyszer, neheztel, bosszu, igazsagerzet, megvetes, undor, ertekek]
   seta: [duh, hatarok, megfeleles-kenyszer, asszertivitas, neheztel]
 - id: szorongas-biztonsag
   cim: Szorongás és biztonság
   szin: "#1E40AF"
   leiras: Amikor a test és az elme készenlétben van.
-  csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, stresszvalasz, tarsas-szorongas, idegrendszer, kontroll, alapszuksegletek]
+  csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, stresszvalasz, tarsas-szorongas, szorongas-formak, megallas, idegrendszer, kontroll, alapszuksegletek]
   seta: [felelem, idegrendszer, stresszvalasz, szorongas, kontroll]
 - id: veszteseg
   cim: Veszteség és újrakezdés

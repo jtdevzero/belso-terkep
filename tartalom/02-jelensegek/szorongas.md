@@ -14,6 +14,7 @@ kapcsolatok:
   - idegrendszer
   - kontroll
   - tarsas-szorongas
+  - szorongas-formak
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +51,4 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[idegrendszer|Az idegrendszer és a biztonság érzete]]
 - [[kontroll|Kontroll és bizonytalanság]]
 - [[tarsas-szorongas|Társas szorongás]]
+- [[szorongas-formak|A szorongás különböző formái]]

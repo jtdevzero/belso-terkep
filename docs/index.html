@@ -263,6 +263,10 @@ body.depth-view .panel.open{visibility:visible}
 .today{position:fixed;left:16px;top:84px;z-index:4;border:1px solid var(--gold);background:#fffdf5;color:#5b4306;font:600 12.5px var(--sans);padding:0 12px;min-height:36px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(184,134,11,.15)}.today[hidden]{display:none}
 @media (max-width:700px){.today{display:none}}
 .t-night .today{background:#2a2440;color:#fde68a;border-color:#b8860b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}.two .col{border-radius:12px;padding:10px 12px;font-size:13px}.two .col b{font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.6px}
+.two ol{margin:6px 0 0;padding-left:18px}.two li{margin-bottom:6px;line-height:1.4}.two .a{background:#f1f5f9;border:1px solid var(--line)}.two .t{background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b}.two .t b{color:#0F766E}
+body.depth-view .two .a{background:var(--bg3)}body.depth-view .two .t{background:#0d3b36;border-color:#2dd4bf;color:#d1fae5}body.depth-view .two .t b{color:#5eead4}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -602,6 +606,24 @@ const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
        tm=setTimeout(()=>cyc(n+1),6000); },4000); }
    go.onclick=()=>{ if(run){ stop('Megállítva.'); } else { run=true; go.textContent='Leállítás'; cyc(1); } };
    const obs=new MutationObserver(()=>{ if(!document.getElementById('gyl')){ run=false; clearTimeout(tm); obs.disconnect(); } }); obs.observe(det,{childList:true}); stop(); }};
+ // 4) Egy helyzet, két válasz
+ GYAK['megallas']={html:`<div class="gy" id="gym"><h3>Próbáld ki: Egy helyzet, két válasz</h3><p>Gondolj egy helyzetre, ami az utóbbi időben felzaklatott. Nem kell leírnod, csak végigmegyünk a lépéseken. Az automata út mindig ugyanaz, a tudatos úton te választasz.</p>
+  <div class="two"><div class="col a"><b>Automata</b><ol><li>Inger: valami felzaklat</li><li>Hullám: az érzés elönt</li><li>Reakció: gondolkodás nélkül válaszolsz</li><li>Következmény: bűntudat, megbánás, düh</li></ol></div>
+  <div class="col t"><b>Tudatos</b><ol><li>Inger: ugyanaz</li><li id="m1">Észreveszed: <span id="m1t">válassz egy érzést</span></li><li id="m2">Szünet: <button class="chip" id="mpause" aria-pressed="false">vettem egy lassú levegőt</button></li><li id="m3">Válasz: <span id="m3t">válassz egyet</span></li></ol></div></div>
+  <b style="font:600 12px var(--sans);color:var(--mute)">2. LÉPÉS: MIT ÉRZEL?</b><div class="chips" id="mw"></div>
+  <b style="font:600 12px var(--sans);color:var(--mute)">4. LÉPÉS: MIT VÁLASZOLSZ?</b><div class="chips" id="mr"></div>
+  <p class="khint" id="mres"></p></div>`,
+  init(){ let w=null,p=false,r=null; const res=document.getElementById('mres');
+   const E=['düh','csalódottság','félelem','szégyen','bűntudat','szomorúság','túlterheltség'];
+   const R=['Kérek egy percet.','Megmondom, mi bántott, vádaskodás nélkül.','Később beszéljük meg, ha lenyugodtam.','Most nem döntök, előbb átgondolom.'];
+   const wb=document.getElementById('mw'), rb=document.getElementById('mr'), pb=document.getElementById('mpause');
+   wb.innerHTML=E.map(x=>`<button class="chip" data-x="${x}" aria-pressed="false">${x}</button>`).join('');
+   rb.innerHTML=R.map(x=>`<button class="chip" data-x="${escH(x)}" aria-pressed="false">${escH(x)}</button>`).join('');
+   const upd=()=>{ document.getElementById('m1t').textContent=w||'válassz egy érzést'; document.getElementById('m3t').textContent=r||'válassz egyet';
+    res.textContent=(w&&p&&r)?`Végigmentél a tudatos úton: ${w} → szünet → „${r}” Ez a pár másodperc a különbség. Nem kell, hogy mindig sikerüljön, a gyakorlás a lényeg.`:(w||p||r?'Folytasd a többi lépéssel.':''); };
+   wb.querySelectorAll('button').forEach(e=>e.onclick=()=>{ w=e.dataset.x; wb.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===e)); upd(); });
+   rb.querySelectorAll('button').forEach(e=>e.onclick=()=>{ r=e.dataset.x; rb.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===e)); upd(); });
+   pb.onclick=()=>{ p=!p; pb.setAttribute('aria-pressed',p); upd(); }; }};
  // 3) Három érték
  const ERT=['tisztesség','szabadság','család','barátság','tudás','alkotás','biztonság','kíváncsiság','hűség','egészség','segítség másoknak','kitartás','nyugalom','bátorság','humor','természet'];
  GYAK['ertekek']={html:`<div class="gy" id="gye"><h3>Próbáld ki: Három érték</h3><p>Válassz ki legfeljebb hármat, ami most igazán fontos neked, nem az, amit mások elvárnak.</p><div class="chips" id="gev"></div><p class="khint" id="ger"></p></div>`,
