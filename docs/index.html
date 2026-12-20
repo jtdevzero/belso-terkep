@@ -278,6 +278,7 @@ body.depth-view .panel.open{visibility:visible}
 .two ol{margin:6px 0 0;padding-left:18px}.two li{margin-bottom:6px;line-height:1.4}.two .a{background:#f1f5f9;border:1px solid var(--line)}.two .t{background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b}.two .t b{color:#0F766E}
 body.depth-view .two .a{background:var(--bg3)}body.depth-view .two .t{background:#0d3b36;border-color:#2dd4bf;color:#d1fae5}body.depth-view .two .t b{color:#5eead4}
 @media (max-width:420px){.two{grid-template-columns:1fr}}
+.cardrow{display:flex;gap:8px;align-items:stretch;margin-top:10px}.cardrow .sbtn{margin:0;flex:1}.cardrow select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:600 13px var(--sans);padding:0 8px}
 </style>
 </head>
 <body>
@@ -566,9 +567,9 @@ function openNode(id){
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
     ${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}${!kid&&GYAK[n.id]?GYAK[n.id].html:''}
-    ${kid?'':'<button class="sbtn cardb" id="cardb">Megosztható kártya (kép)</button>'}${deeperLinks(n)}<h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
+    ${kid?'':'<div class="cardrow"><button class="sbtn cardb" id="cardb">Megosztható kártya (kép)</button><select id="cardfmt" aria-label="Kártya formátuma"><option value="post">Poszt 4:5</option><option value="sq">Négyzet</option><option value="story">Sztori 9:16</option></select></div>'}${deeperLinks(n)}<h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
     <div class="note" style="${kid?'display:none':''}">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
-  const cb=document.getElementById('cardb'); if(cb) cb.onclick=()=>makeCard(n); initKontroll(); if(!kid&&GYAK[id]) GYAK[id].init(); det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
+  const cb=document.getElementById('cardb'); if(cb) cb.onclick=()=>makeCard(n,document.getElementById('cardfmt').value); initKontroll(); if(!kid&&GYAK[id]) GYAK[id].init(); det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
@@ -647,18 +648,18 @@ const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function wrapText(c,t,x,y,w,lh,maxLines){ const words=String(t).split(/\s+/); let line='',lines=[]; for(const wd of words){ const test=line?line+' '+wd:wd; if(c.measureText(test).width>w&&line){ lines.push(line); line=wd; } else line=test; } if(line) lines.push(line);
   if(maxLines&&lines.length>maxLines){ lines=lines.slice(0,maxLines); lines[maxLines-1]=lines[maxLines-1].replace(/[\s,.;:]*\S*$/,'')+'…'; }
   lines.forEach((l,i)=>c.fillText(l,x,y+i*lh)); return y+lines.length*lh; }
-function makeCard(n){ const W=1080,H=1350, cv2=document.createElement('canvas'); cv2.width=W; cv2.height=H; const c=cv2.getContext('2d');
+function makeCard(n,fmt){ const W=1080,H={post:1350,sq:1080,story:1920}[fmt]||1350, ML={post:8,sq:3,story:14}[fmt]||8, topY=fmt==='story'?420:0, cv2=document.createElement('canvas'); cv2.width=W; cv2.height=H; const c=cv2.getContext('2d');
   const g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,'#f8fafc'); g.addColorStop(1,'#e2e8f0'); c.fillStyle=g; c.fillRect(0,0,W,H);
   const rg=c.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,520); rg.addColorStop(0,hexA(n.szin,.35)); rg.addColorStop(1,hexA(n.szin,0)); c.fillStyle=rg; c.fillRect(0,0,W,H);
-  c.fillStyle=n.szin; c.fillRect(80,96,120,8);
-  c.fillStyle='#64748b'; c.font='600 30px Inter,sans-serif'; c.fillText(RETEG[n.reteg].toUpperCase(),80,160);
-  c.fillStyle='#0f172a'; c.font='700 84px Cardo,serif'; let y=wrapText(c,n.cim,80,270,W-160,96,3);
+  c.fillStyle=n.szin; c.fillRect(80,96+topY,120,8);
+  c.fillStyle='#64748b'; c.font='600 30px Inter,sans-serif'; c.fillText(RETEG[n.reteg].toUpperCase(),80,160+topY);
+  c.fillStyle='#0f172a'; c.font='700 84px Cardo,serif'; let y=wrapText(c,n.cim,80,270+topY,W-160,96,3);
   c.fillStyle='#334155'; c.font='italic 44px Cardo,serif'; y=wrapText(c,'„'+n.megfogo+'”',80,y+40,W-160,58,4);
   c.fillStyle='#0F5C4A'; c.font='700 30px Inter,sans-serif'; c.fillText('MIT LEHET VELE KEZDENI?',80,y+90);
-  c.fillStyle='#1e293b'; c.font='400 38px Inter,sans-serif'; wrapText(c,n.tedd||n.mi,80,y+150,W-160,56,8);
+  c.fillStyle='#1e293b'; c.font='400 38px Inter,sans-serif'; wrapText(c,n.tedd||n.mi,80,y+150,W-160,56,ML);
   c.fillStyle='#475569'; c.font='400 26px Inter,sans-serif'; c.fillText('Ez ismeretterjesztés, nem diagnózis. Ha nehéz: Lelki Elsősegély 116-123',80,H-120);
   c.fillStyle='#1e3a8a'; c.font='700 34px Cardo,serif'; c.fillText('Belső térkép',80,H-70); c.fillStyle='#64748b'; c.font='400 26px Inter,sans-serif'; c.textAlign='right'; c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W-80,H-70);
-  cv2.toBlob(async b=>{ const f=new File([b],n.id+'-kartya.png',{type:'image/png'});
+  cv2.toBlob(async b=>{ const f=new File([b],n.id+'-kartya-'+(fmt||'post')+'.png',{type:'image/png'});
     try{ if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:n.cim}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
     const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },'image/png'); }
 function closeDetail(){ det.classList.remove('open'); sel=null; if(history.replaceState) history.replaceState(null,'',location.pathname+location.search); if(!hasW) fit(true); }
