@@ -119,6 +119,10 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 .gy .chip[aria-pressed="true"]{outline:2px solid var(--gold);background:#fffdf5}
 .breath{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0}.bc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfdbfe,#1E40AF);transform:scale(.55)}.bt{font:600 14px var(--sans);color:var(--ink2);min-height:20px}
 #bgo{border-color:#1E40AF;color:#1E40AF}
+.layers{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}
+.layers button{border:1px solid var(--line);background:var(--card);color:var(--ink2);font:600 12.5px var(--sans);padding:0 12px;min-height:34px;border-radius:999px;cursor:pointer}
+.layers button[aria-pressed="true"]{outline:2px solid var(--gold);background:#fffdf5}
+@media (max-width:700px){.layers{display:none}}
 </style>
 </head>
 <body>
@@ -131,7 +135,8 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 <button class="style listb" id="blist">Lista</button>
 <button class="style themeb" id="btema">Témák</button>
 <button class="help" id="bhelp">Segítség kell?</button>
-<div class="legend">Húzd, nagyítsd, kattints egy csillagra.</div>
+<div class="legend">Húzd, nagyítsd, kattints egy csillagra. Egérrel a csillagra mutatva látszanak a kapcsolatai.</div>
+<div class="layers" id="layers" role="group" aria-label="Rétegek szűrése"></div>
 
 <aside class="panel" id="detail" aria-live="polite"></aside>
 <aside class="panel" id="listp" aria-label="Csomópontok listája">
@@ -188,7 +193,7 @@ const LAYERS = [
 const cv = document.getElementById('c'), cx = cv.getContext('2d');
 let dpr = Math.min(window.devicePixelRatio||1, 2), vw=0, vh=0;
 const cam = {x:D.w/2, y:D.h/2, s:1};
-let target = null, sel = null, hov = null, weights = {}, hasW = false, kid = false;
+let lay = null, target = null, sel = null, hov = null, weights = {}, hasW = false, kid = false;
 
 function resize(){
   vw = innerWidth; vh = innerHeight;
@@ -220,6 +225,7 @@ function starPath(c,x,y,R,r,k){ c.beginPath(); for(let i=0;i<k*2;i++){ const rad
 
 function active(id){
   if(kid && !N[id].gy) return false;
+  if(lay && !sel && !hasW) return N[id].reteg===lay;
   if(sel) return id===sel || adj[sel].includes(id);
   if(hasW) return (weights[id]||0)>0;
   return true;
@@ -277,7 +283,9 @@ function draw(t){
   D.edges.forEach(([a,b])=>{
     const A=N[a],B=N[b]; const on = sel ? (a===sel||b===sel) : (hasW ? ((weights[a]||0)>0&&(weights[b]||0)>0) : true);
     const kidOn = kid ? (!!A.gy && !!B.gy) : true;
-    let dim = !kidOn ? .04 : (sel||hasW ? (on?.8:.07) : .22); if(T.dark&&kidOn) dim=Math.min(1,dim*1.5);
+    const hv = !sel&&!hasW&&hov&&(a===hov||b===hov);
+    const ly = lay&&!sel&&!hasW;
+    let dim = !kidOn ? .04 : (hv ? .75 : ly ? ((A.reteg===lay||B.reteg===lay)?.3:.02) : (sel||hasW ? (on?.8:.07) : .085)); if(T.dark&&kidOn) dim=Math.min(1,dim*1.5);
     const [x1,y1]=w2s(A.x,A.y),[x2,y2]=w2s(B.x,B.y);
     const mx=(x1+x2)/2+(y2-y1)*.12, my=(y1+y2)/2-(x2-x1)*.12;
     let col1=A.szin,col2=B.szin,lw=(on&&(sel||hasW)?1.8:1)*Math.max(.8,cam.s);
@@ -325,7 +333,8 @@ function draw(t){
       if(n.reteg!=='minta'&&n.reteg!=='gyoker') face(cx,sx,sy,Rb,n.id,a);
       if(wgt){ cx.strokeStyle=hexA(n.szin,.7); cx.lineWidth=2.5; cx.setLineDash([2,6]); cx.beginPath(); cx.arc(sx,sy,Rb*(1.35+.12*tw),0,6.283); cx.stroke(); cx.setLineDash([]); }
     }
-    if(cam.s>(port?.2:.3)||n.id===sel||n.id===hov){
+    const jl = !port && n.reteg==='jelenseg' && !lay && !hasW && cam.s<homeScale()*1.5 && !(sel&&on);
+    if(!jl && (cam.s>(port?.2:.3)||n.id===sel||n.id===hov) && (!lay||sel||hasW||n.reteg===lay||n.id===hov) || n.id===sel || n.id===hov){
       const off = T.style==='bubble'? R*2.6+12 : R*1.95+14;
       cx.textAlign='center'; cx.font=`${n.reteg==='minta'?'700':'400'} ${Math.max(port?9:11,(n.reteg==='erzes'?14:15)*Math.min(cam.s,1.5))}px ${T.style==='atlas'?'Inter,sans-serif':'Cardo,serif'}`;
       cx.lineWidth=4; cx.strokeStyle=T.labs.replace(/[\d.]+\)$/,(m)=>(parseFloat(m)*a).toFixed(2)+')'); cx.strokeText(n.cim,sx,sy+off);
@@ -464,6 +473,9 @@ const lp=document.getElementById('listp'), ll=document.getElementById('llist');
 (function(){ const groups=[['erzes','Érzések'],['jelenseg','Jelenségek'],['minta','Minták'],['gyoker','Gyökerek']];
   ll.innerHTML=groups.map(([k,t])=>`<h3>${t}</h3><div class="chips">${[...D.nodes].filter(n=>n.reteg===k).sort((a,b)=>a.cim.localeCompare(b.cim,'hu')).map(n=>`<button class="chip" data-go="${n.id}"><i style="background:${n.szin}"></i>${n.cim}</button>`).join('')}</div>`).join('');
   ll.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); lp.classList.remove('open'); }); })();
+(function(){ const box=document.getElementById('layers'); const L=[[null,'Mind'],['minta','Minták'],['jelenseg','Jelenségek'],['erzes','Érzések'],['gyoker','Gyökerek']];
+  box.innerHTML=L.map(([k,t])=>`<button data-l="${k||''}" aria-pressed="${k===null}">${t}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ lay=b.dataset.l||null; box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); }); })();
 document.getElementById('blist').onclick=()=>{ closeDetail(); closeCheck(); tp.classList.remove('open'); lp.classList.toggle('open'); };
 // --- témák ---
 const tp=document.getElementById('temap'), tl=document.getElementById('tlist'); let tema=null;
