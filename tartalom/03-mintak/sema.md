@@ -12,6 +12,7 @@ kapcsolatok:
   - megfeleles-kenyszer
   - igazsagerzet
   - szorongas
+  - onertekeles
 kep: "kepek/sema.svg"
 allapot: ellenorzendo
 ---
@@ -46,3 +47,4 @@ Ha valami túl nagyot üt, érdemes megkérdezni: ez a mostani helyzet, vagy egy
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[igazsagerzet|Igazságérzet]]
 - [[szorongas|Szorongás]]
+- [[onertekeles|Önértékelés]]

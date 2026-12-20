@@ -14,6 +14,9 @@ kapcsolatok:
   - megkonnyebbules
   - perfekcionizmus
   - halogatas
+  - zavar
+  - tulterheltseg
+  - konfliktuskerules
 kep: "kepek/felelem.svg"
 allapot: vazlat
 ---
@@ -55,3 +58,6 @@ A félelem nem azt jelenti, hogy nem vagy elég jó. Azt jelenti, hogy fontos va
 - [[megkonnyebbules|Megkönnyebbülés]]
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[halogatas|Halogatás]]
+- [[zavar|Zavar]]
+- [[tulterheltseg|Túlterheltség]]
+- [[konfliktuskerules|Konfliktuskerülés]]

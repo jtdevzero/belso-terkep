@@ -78,7 +78,7 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
 .so b{display:block;font-weight:600}.so span{font-size:12px;color:var(--mute)}.so.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,134,11,.25)}.so i{width:26px;height:26px;border-radius:8px;flex:none}
 .legend{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;font:12px var(--sans);color:var(--mute);pointer-events:none;line-height:1.5}
 @media (max-width:700px){
-  .style{bottom:calc(76px + env(safe-area-inset-bottom))}#stylep{bottom:116px}
+  .style{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;padding:6px 11px;font-size:12px}.help{bottom:calc(12px + env(safe-area-inset-bottom));left:80px;padding:6px 11px;font-size:12px}#stylep,#helpp{bottom:56px}
   header h1{font-size:20px}header h1 small{font-size:11px}
   header .btn{padding:8px 11px;font-size:12.5px;white-space:nowrap}header>div{gap:6px!important}
   #detail,#check{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:62vh;border-radius:18px 18px 14px 14px;transform:translateY(120%)}
@@ -145,17 +145,23 @@ function resize(){
   cv.width = vw*dpr; cv.height = vh*dpr;
   cx.setTransform(dpr,0,0,dpr,0,0);
 }
-function fitScale(){ return Math.min(vw/(D.w+160), (vh-90)/(D.h+120)); }
-function homeScale(){ return vw<700 ? Math.max(fitScale(), .5) : fitScale(); }
+let port=false;
+D.nodes.forEach(n=>{ n.lx=n.x; n.ly=n.y; });
+const LW=D.w, LH=D.h;
+function applyLayout(){ const p=innerWidth<700; port=p;
+  D.w=p?D.pw:LW; D.h=p?D.ph:LH; D.nodes.forEach(n=>{ n.x=p?n.x2:n.lx; n.y=p?n.y2:n.ly; }); }
+function nsc(){ return port?1.7:1; }
+function fitScale(){ return port ? Math.min(vw/(D.w+30), (vh-150)/(D.h+30)) : Math.min(vw/(D.w+160), (vh-90)/(D.h+120)); }
+function homeScale(){ return fitScale(); }
 function fit(animate){
-  const t = {x:D.w/2, y:D.h/2+10, s:homeScale()};
+  const t = port ? {x:D.w/2, y:(vh/2-80)/homeScale(), s:homeScale()} : {x:D.w/2, y:D.h/2+10, s:homeScale()};
   if(animate) target = t; else Object.assign(cam,t);
 }
 const w2s = (x,y) => [(x-cam.x)*cam.s+vw/2, (y-cam.y)*cam.s+vh/2];
 const s2w = (x,y) => [(x-vw/2)/cam.s+cam.x, (y-vh/2)/cam.s+cam.y];
 
 // háttérpor (determinisztikus)
-const dust = []; (function(){ let a=12345; const r=()=> (a=(a*1664525+1013904223)>>>0)/4294967296;
+const dust = []; (function(){ const D={w:2400,h:1000}; let a=12345; const r=()=> (a=(a*1664525+1013904223)>>>0)/4294967296;
   for(let i=0;i<140;i++) dust.push({x:r()*D.w*1.3-D.w*.15,y:r()*D.h*1.3-D.h*.15,r:r()*1.8+.4,d:r()*.5+.5,p:r()*6.28,c:['#c7a008','#1d4ed8','#065f46','#9f1239'][(r()*4)|0]});
 })();
 
@@ -214,7 +220,7 @@ function draw(t){
     cx.fillStyle=hexA(c,Math.min(1,(.12+.22*tw)*dn)); cx.beginPath(); cx.arc(sx,sy,d.r*Math.max(.7,cam.s)*(T.dark?1.2:1),0,6.283); cx.fill(); });
 
   cx.textAlign='left';
-  LAYERS.forEach(L=>{ const [sx,sy]=w2s(40,L.y*D.h-(L.t==='JELENSÉGEK'?185:80));
+  LAYERS.forEach((L,li)=>{ const wy = port ? D.layers.port[li] : L.y*D.h-(L.t==='JELENSÉGEK'?185:80); const [sx,sy]=w2s(40,wy);
     cx.fillStyle=T.ll; cx.font=`600 ${Math.max(10,11*cam.s)}px Inter,sans-serif`; cx.fillText(L.t.split('').join(' '),sx,sy);
     cx.fillStyle=T.ls; cx.font=`italic ${Math.max(11,14*cam.s)}px Cardo,serif`; cx.fillText(L.s,sx,sy+17*Math.max(.8,cam.s)); });
 
@@ -237,7 +243,7 @@ function draw(t){
     const [sx,sy]=w2s(n.x,n.y); const on=active(n.id);
     const tw=.5+.5*Math.sin(t/900+n.x*.01+i);
     const wgt=weights[n.id]||0;
-    let R=n.r*cam.s*(1+.06*tw+(wgt?.18*wgt:0)+(n.id===sel?.35:0)+(n.id===hov?.25:0));
+    let R=n.r*cam.s*nsc()*(1+.06*tw+(wgt?.18*wgt:0)+(n.id===sel?.35:0)+(n.id===hov?.25:0));
     const a=on?1:.28;
     const rim=T.dark?`rgba(255,255,255,${.85*a})`:`rgba(255,255,255,${.95*a})`;
     if(T.style==='star'){
@@ -269,9 +275,9 @@ function draw(t){
       if(n.reteg!=='minta') face(cx,sx,sy,Rb,n.id,a);
       if(wgt){ cx.strokeStyle=hexA(n.szin,.7); cx.lineWidth=2.5; cx.setLineDash([2,6]); cx.beginPath(); cx.arc(sx,sy,Rb*(1.35+.12*tw),0,6.283); cx.stroke(); cx.setLineDash([]); }
     }
-    if(cam.s>.3||n.id===sel||n.id===hov){
+    if(cam.s>(port?.2:.3)||n.id===sel||n.id===hov){
       const off = T.style==='bubble'? R*2.6+12 : R*1.95+14;
-      cx.textAlign='center'; cx.font=`${n.reteg==='minta'?'700':'400'} ${Math.max(11,(n.reteg==='erzes'?14:15)*Math.min(cam.s,1.5))}px ${T.style==='atlas'?'Inter,sans-serif':'Cardo,serif'}`;
+      cx.textAlign='center'; cx.font=`${n.reteg==='minta'?'700':'400'} ${Math.max(port?9:11,(n.reteg==='erzes'?14:15)*Math.min(cam.s,1.5))}px ${T.style==='atlas'?'Inter,sans-serif':'Cardo,serif'}`;
       cx.lineWidth=4; cx.strokeStyle=T.labs.replace(/[\d.]+\)$/,(m)=>(parseFloat(m)*a).toFixed(2)+')'); cx.strokeText(n.cim,sx,sy+off);
       cx.fillStyle=on?T.lab:(T.dark?'rgba(203,213,225,.4)':'rgba(51,65,85,.45)'); cx.fillText(n.cim,sx,sy+off);
     }
@@ -281,7 +287,7 @@ function draw(t){
 
 // --- bevitel ---
 function nodeAt(px,py){ let best=null,bd=1e9;
-  D.nodes.forEach(n=>{ if(kid&&!n.gy) return; const [sx,sy]=w2s(n.x,n.y); const d=Math.hypot(sx-px,sy-py); const lim=Math.max(n.r*cam.s*2.2,18); if(d<lim&&d<bd){bd=d;best=n;} }); return best; }
+  D.nodes.forEach(n=>{ if(kid&&!n.gy) return; const [sx,sy]=w2s(n.x,n.y); const d=Math.hypot(sx-px,sy-py); const lim=Math.max(n.r*cam.s*nsc()*2.2,20); if(d<lim&&d<bd){bd=d;best=n;} }); return best; }
 let drag=null, pts=new Map(), pinch=null;
 cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===1) drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false,t:Date.now()};
@@ -299,7 +305,7 @@ cv.addEventListener('pointerup',e=>{ pts.delete(e.pointerId); cv.classList.remov
 cv.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); drag=null; pinch=null; });
 function zoomAt(px,py,ns,abs){ ns=Math.min(Math.max(ns,fitScale()*.8),3.2); const [wx,wy]=s2w(px,py); cam.s=ns; cam.x=wx-(px-vw/2)/ns; cam.y=wy-(py-vh/2)/ns; }
 cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.clientX,e.clientY,cam.s*Math.exp(-e.deltaY*.0015)); target=null; },{passive:false});
-addEventListener('resize',()=>{resize(); if(!sel) fit();});
+addEventListener('resize',()=>{ const was=port; resize(); applyLayout(); if(was!==port){ sel=null; fit(false);} else if(!sel) fit(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); hp.classList.remove('open'); sp.classList.remove('open'); } });
 
 // --- részletek ---
@@ -321,7 +327,7 @@ function openNode(id){
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
-  target={x:n.x+offx, y:n.y+offy/ Math.max(cam.s,.6), s:Math.max(cam.s,Math.min(1.25,homeScale()*1.9))};
+  target={x:n.x+offx, y:n.y+offy/ Math.max(cam.s,.6), s:Math.max(cam.s,port?.7:Math.min(1.25,homeScale()*1.9))};
   target.y = n.y + (wide?0:(vh*.18)/target.s);
   history.replaceState(null,'','#'+id);
 }
@@ -359,7 +365,7 @@ document.getElementById('bhelp').onclick=()=>hp.classList.toggle('open');
 document.getElementById('xhelp').onclick=()=>hp.classList.remove('open');
 const bk=document.getElementById('bkid');
 bk.onclick=()=>{ kid=!kid; bk.classList.toggle('on',kid); bk.textContent=kid?'Felnőtteknek':'Gyerekeknek'; closeDetail(); closeCheck(); document.getElementById('bcheck').style.display=kid?'none':''; };
-resize(); fit(false);
+resize(); applyLayout(); fit(false);
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);
 window.__terkep={cam,N,openNode};

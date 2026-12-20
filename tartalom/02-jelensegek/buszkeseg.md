@@ -9,6 +9,8 @@ kapcsolatok:
   - gyozelmi-mamor
   - megfeleles-kenyszer
   - hala
+  - magabiztossag
+  - onertekeles
 kep: "kepek/buszkeseg.svg"
 allapot: vazlat
 ---
@@ -45,3 +47,5 @@ A büszkeség nem önteltség. Jogod van örülni annak, amit te tettél le az a
 - [[gyozelmi-mamor|Győzelmi mámor]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[hala|Hála]]
+- [[magabiztossag|Magabiztosság]]
+- [[onertekeles|Önértékelés]]

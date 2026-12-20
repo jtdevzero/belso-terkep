@@ -10,6 +10,7 @@ kapcsolatok:
   - bizalom
   - megbanas
   - perfekcionizmus
+  - onertekeles
 kep: "kepek/onegyuttereze.svg"
 allapot: ellenorzendo
 ---
@@ -42,3 +43,4 @@ Az önegyüttérzés nem kifogáskeresés. Ez az alap, amelyről újra lehet ind
 - [[bizalom|Bizalom és szeretet]]
 - [[megbanas|Megbánás]]
 - [[perfekcionizmus|Perfekcionizmus]]
+- [[onertekeles|Önértékelés]]

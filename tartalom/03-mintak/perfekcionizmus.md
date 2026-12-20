@@ -11,6 +11,7 @@ kapcsolatok:
   - szegyen
   - halogatas
   - kiegeses
+  - onertekeles
 kep: "kepek/perfekcionizmus.svg"
 allapot: ellenorzendo
 ---
@@ -44,3 +45,4 @@ A hiba a tanulás része, nem az értékedről szóló ítélet.
 - [[szegyen|Szégyen]]
 - [[halogatas|Halogatás]]
 - [[kiegeses|Kiégés]]
+- [[onertekeles|Önértékelés]]

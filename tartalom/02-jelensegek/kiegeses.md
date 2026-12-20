@@ -9,6 +9,7 @@ kapcsolatok:
   - felelem
   - szomorusag
   - perfekcionizmus
+  - tulterheltseg
 kep: "kepek/kiegeses.svg"
 allapot: ellenorzendo
 ---
@@ -40,3 +41,4 @@ A tanulási teljesítménykényszer miatt kamaszok is kiéghetnek. Ha kimerült 
 - [[felelem|Félelem]]
 - [[szomorusag|Szomorúság]]
 - [[perfekcionizmus|Perfekcionizmus]]
+- [[tulterheltseg|Túlterheltség]]

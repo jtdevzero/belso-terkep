@@ -14,6 +14,10 @@ kapcsolatok:
   - remeny
   - empatia
   - megkonnyebbules
+  - kivancsisag
+  - csodalat
+  - nosztalgia
+  - magabiztossag
 kep: "kepek/orom.svg"
 allapot: vazlat
 ---
@@ -55,3 +59,7 @@ Nem kell bűntudat az örömért akkor sem, ha körülötted valakinek éppen ne
 - [[remeny|Remény]]
 - [[empatia|Empátia]]
 - [[megkonnyebbules|Megkönnyebbülés]]
+- [[kivancsisag|Kíváncsiság]]
+- [[csodalat|Csodálat]]
+- [[nosztalgia|Nosztalgia]]
+- [[magabiztossag|Magabiztosság]]

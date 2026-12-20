@@ -35,11 +35,11 @@ A későbbi gyerekes, mesés nézet új szakaszként kerül ide (`## Gyerekeknek
 - Ahol a tudományos háttér gyenge vagy vitatott (például a szeretetnyelvek), a szöveg ezt kimondja.
 - A `allapot: vazlat` csomópontokat szakmailag át kell nézni, mielőtt kikerülnek élesbe.
 
-## Az első szelet (39 csomópont)
+## Az első szelet (49 csomópont)
 
 - **Érzések (8):** öröm, bizalom és szeretet, félelem, meglepetés, szomorúság, düh, undor, várakozás.
-- **Jelenségek (21):** bűntudat, szégyen, bosszú, irigység, féltékenység, lámpaláz, győzelmi mámor, szerelem, igazságérzet, megbánás, magány, szorongás, neheztelés, hála, büszkeség, unalom, remény, gyász, kiégés, empátia, megkönnyebbülés, csalódottság.
-- **Minták (9):** kötődési stílusok, megfelelési kényszer, szeretetnyelvek, sémák, belső kritikus, perfekcionizmus, személyes határok, halogatás, önegyüttérzés.
+- **Jelenségek (29):** bűntudat, szégyen, bosszú, irigység, féltékenység, lámpaláz, győzelmi mámor, szerelem, igazságérzet, megbánás, magány, szorongás, neheztelés, hála, büszkeség, unalom, remény, gyász, kiégés, empátia, megkönnyebbülés, csalódottság, kíváncsiság, csodálat, nosztalgia, zavar, túlterheltség, magabiztosság, megvetés.
+- **Minták (12):** kötődési stílusok, megfelelési kényszer, szeretetnyelvek, sémák, belső kritikus, perfekcionizmus, személyes határok, halogatás, önegyüttérzés, konfliktuskerülés, asszertivitás, önértékelés.
 
 ## Következő lépések
 

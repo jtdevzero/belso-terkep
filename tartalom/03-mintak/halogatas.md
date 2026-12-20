@@ -10,6 +10,7 @@ kapcsolatok:
   - belso-kritikus
   - bunt
   - unalom
+  - tulterheltseg
 kep: "kepek/halogatas.svg"
 allapot: vazlat
 ---
@@ -42,3 +43,4 @@ A halogatás nem a jellemed hibája. A feladat körüli érzés a valódi probl�
 - [[belso-kritikus|Belső kritikus]]
 - [[bunt|Bűntudat]]
 - [[unalom|Unalom]]
+- [[tulterheltseg|Túlterheltség]]

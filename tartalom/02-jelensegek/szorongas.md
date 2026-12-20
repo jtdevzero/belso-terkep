@@ -10,6 +10,7 @@ kapcsolatok:
   - megfeleles-kenyszer
   - sema
   - lampalaz
+  - tulterheltseg
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -42,3 +43,4 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[sema|Sémák]]
 - [[lampalaz|Lámpaláz]]
+- [[tulterheltseg|Túlterheltség]]

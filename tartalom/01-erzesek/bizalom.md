@@ -16,6 +16,9 @@ kapcsolatok:
   - empatia
   - hatarok
   - onegyuttereze
+  - csodalat
+  - magabiztossag
+  - asszertivitas
 kep: "kepek/bizalom.svg"
 allapot: vazlat
 ---
@@ -59,3 +62,6 @@ Nem vagy gyenge attól, ha megbízol valakiben. A kockázat valós, ezért kell 
 - [[empatia|Empátia]]
 - [[hatarok|Személyes határok]]
 - [[onegyuttereze|Önegyüttérzés]]
+- [[csodalat|Csodálat]]
+- [[magabiztossag|Magabiztosság]]
+- [[asszertivitas|Asszertivitás]]

@@ -10,6 +10,7 @@ kapcsolatok:
   - kotodesi-stilusok
   - unalom
   - gyasz
+  - nosztalgia
 kep: "kepek/magany.svg"
 allapot: vazlat
 ---
@@ -47,3 +48,4 @@ Ha magányos vagy, az nem azt jelenti, hogy veled van baj. Sok ember érzi ugyan
 - [[kotodesi-stilusok|Kötődési stílusok]]
 - [[unalom|Unalom]]
 - [[gyasz|Gyász]]
+- [[nosztalgia|Nosztalgia]]

@@ -5,7 +5,7 @@ Pszichológia mindenkinek: érzések, jelenségek és minták egy felfedezhető 
 - `SEMA.md`: a csomópontok felépítése
 - `tartalom/`: Obsidian-jegyzetek (egy jegyzet = egy csillag)
 
-Állapot: 39 csomópont, 14 kategóriás check-in, ovis nézet, 5 vizuális stílus (vázlat, szakmai átnézés vár).
+Állapot: 49 csomópont, 16 kategóriás check-in, ovis nézet, 5 vizuális stílus, külön telefonos elrendezés (vázlat, szakmai átnézés vár).
 
 ## Futtatás
 

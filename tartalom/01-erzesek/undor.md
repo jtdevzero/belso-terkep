@@ -7,6 +7,7 @@ megfogo: "Ez nem az én világom, kerüljön távol tőlem."
 kapcsolatok:
   - szegyen
   - megfeleles-kenyszer
+  - megvetes
 kep: "kepek/undor.svg"
 allapot: vazlat
 ---
@@ -41,3 +42,4 @@ Nem kell mindenkit szeretned, de a megvetés kapcsolatokat tesz tönkre.
 ## Hová vezet tovább?
 - [[szegyen|Szégyen]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
+- [[megvetes|Megvetés]]

@@ -9,6 +9,9 @@ kapcsolatok:
   - felelem
   - duh
   - varakozas
+  - kivancsisag
+  - csodalat
+  - zavar
 kep: "kepek/meglepetes.svg"
 allapot: vazlat
 ---
@@ -45,3 +48,6 @@ Ha valami váratlanul ért, nem kell azonnal véleményt alkotnod.
 - [[felelem|Félelem]]
 - [[duh|Düh]]
 - [[varakozas|Várakozás]]
+- [[kivancsisag|Kíváncsiság]]
+- [[csodalat|Csodálat]]
+- [[zavar|Zavar]]

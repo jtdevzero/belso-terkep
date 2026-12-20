@@ -1,6 +1,20 @@
 window.TERKEP = {
  "w": 2400,
  "h": 1000,
+ "pw": 1100,
+ "ph": 2325,
+ "layers": {
+  "land": [
+   0.16,
+   0.5,
+   0.84
+  ],
+  "port": [
+   110,
+   765,
+   1865
+  ]
+ },
  "nodes": [
   {
    "id": "bizalom",
@@ -19,7 +33,10 @@ window.TERKEP = {
     "gyasz",
     "empatia",
     "hatarok",
-    "onegyuttereze"
+    "onegyuttereze",
+    "csodalat",
+    "magabiztossag",
+    "asszertivitas"
    ],
    "kep": "kepek/bizalom.svg",
    "allapot": "vazlat",
@@ -36,7 +53,9 @@ window.TERKEP = {
    },
    "x": 450,
    "y": 850,
-   "r": 11
+   "r": 11,
+   "x2": 412,
+   "y2": 2000
   },
   {
    "id": "duh",
@@ -51,7 +70,9 @@ window.TERKEP = {
     "felelem",
     "neheztel",
     "csalodas",
-    "hatarok"
+    "hatarok",
+    "megvetes",
+    "asszertivitas"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -68,7 +89,9 @@ window.TERKEP = {
    },
    "x": 1950,
    "y": 840,
-   "r": 11
+   "r": 11,
+   "x2": 737,
+   "y2": 2175
   },
   {
    "id": "felelem",
@@ -85,7 +108,10 @@ window.TERKEP = {
     "kiegeses",
     "megkonnyebbules",
     "perfekcionizmus",
-    "halogatas"
+    "halogatas",
+    "zavar",
+    "tulterheltseg",
+    "konfliktuskerules"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -102,7 +128,9 @@ window.TERKEP = {
    },
    "x": 1350,
    "y": 852,
-   "r": 11
+   "r": 11,
+   "x2": 187,
+   "y2": 2175
   },
   {
    "id": "meglepetes",
@@ -114,7 +142,10 @@ window.TERKEP = {
     "orom",
     "felelem",
     "duh",
-    "varakozas"
+    "varakozas",
+    "kivancsisag",
+    "csodalat",
+    "zavar"
    ],
    "kep": "kepek/meglepetes.svg",
    "allapot": "vazlat",
@@ -131,7 +162,9 @@ window.TERKEP = {
    },
    "x": 750,
    "y": 861,
-   "r": 11
+   "r": 11,
+   "x2": 688,
+   "y2": 2000
   },
   {
    "id": "orom",
@@ -148,7 +181,11 @@ window.TERKEP = {
     "buszkeseg",
     "remeny",
     "empatia",
-    "megkonnyebbules"
+    "megkonnyebbules",
+    "kivancsisag",
+    "csodalat",
+    "nosztalgia",
+    "magabiztossag"
    ],
    "kep": "kepek/orom.svg",
    "allapot": "vazlat",
@@ -165,7 +202,9 @@ window.TERKEP = {
    },
    "x": 150,
    "y": 823,
-   "r": 11
+   "r": 11,
+   "x2": 138,
+   "y2": 2000
   },
   {
    "id": "szomorusag",
@@ -182,7 +221,8 @@ window.TERKEP = {
     "gyasz",
     "kiegeses",
     "empatia",
-    "csalodas"
+    "csalodas",
+    "nosztalgia"
    ],
    "kep": "kepek/szomorusag.svg",
    "allapot": "vazlat",
@@ -199,7 +239,9 @@ window.TERKEP = {
    },
    "x": 2250,
    "y": 828,
-   "r": 11
+   "r": 11,
+   "x2": 1012,
+   "y2": 2175
   },
   {
    "id": "undor",
@@ -209,7 +251,8 @@ window.TERKEP = {
    "megfogo": "Ez nem az én világom, kerüljön távol tőlem.",
    "kapcsolatok": [
     "szegyen",
-    "megfeleles-kenyszer"
+    "megfeleles-kenyszer",
+    "megvetes"
    ],
    "kep": "kepek/undor.svg",
    "allapot": "vazlat",
@@ -226,7 +269,9 @@ window.TERKEP = {
    },
    "x": 1650,
    "y": 840,
-   "r": 11
+   "r": 11,
+   "x2": 462,
+   "y2": 2175
   },
   {
    "id": "varakozas",
@@ -243,7 +288,8 @@ window.TERKEP = {
     "unalom",
     "remeny",
     "megkonnyebbules",
-    "csalodas"
+    "csalodas",
+    "kivancsisag"
    ],
    "kep": "kepek/varakozas.svg",
    "allapot": "vazlat",
@@ -260,7 +306,9 @@ window.TERKEP = {
    },
    "x": 1050,
    "y": 841,
-   "r": 11
+   "r": 11,
+   "x2": 962,
+   "y2": 2000
   },
   {
    "id": "bosszu",
@@ -282,9 +330,11 @@ window.TERKEP = {
    "tedd": "Írd le, mi sérült. Kérdezd meg: mit szeretnék igazán, jóvátételt, elismerést vagy véget? Ez általában más, mint a bosszú.",
    "szulo": "A gyerek bosszúját ('visszaütök') csillapítsd azzal, hogy elismered a sérelmet, mielőtt megoldást keresel.",
    "tini": "A bosszú gondolata normális. A tett a probléma, a vágy nem.",
-   "x": 1550,
+   "x": 1585,
    "y": 572,
-   "r": 14
+   "r": 14,
+   "x2": 1030,
+   "y2": 1380
   },
   {
    "id": "bunt",
@@ -314,9 +364,11 @@ window.TERKEP = {
     "mese": "Mazsola, a kis mókus, véletlenül letörte barátja homokvárát. A gyomra összeszorult. Elmondta: Sajnálom! Segítek újraépíteni. A bűntudat jó, ha jóvátételhez vezet, és nem kell szégyellned magad érte.",
     "egyutt": "Beszéljétek meg: mit lehet tenni, ha valakit megbántottunk? Játsszátok el a bocsánatkérést és a jóvátételt."
    },
-   "x": 1809,
+   "x": 1817,
    "y": 415,
-   "r": 14
+   "r": 14,
+   "x2": 550,
+   "y2": 1540
   },
   {
    "id": "buszkeseg",
@@ -328,7 +380,9 @@ window.TERKEP = {
     "orom",
     "gyozelmi-mamor",
     "megfeleles-kenyszer",
-    "hala"
+    "hala",
+    "magabiztossag",
+    "onertekeles"
    ],
    "kep": "kepek/buszkeseg.svg",
    "allapot": "vazlat",
@@ -343,9 +397,11 @@ window.TERKEP = {
     "mese": "Bori, a kis hód, egész délután épített egy gátat. Amikor elkészült, kiegyenesedett, és azt mondta: Ezt én csináltam! A pocakjában meleg érzés ragyogott.",
     "egyutt": "Mutasd meg a szülőnek, amire büszke vagy, és mondd el, mi volt a nehéz benne. A szülő kérdezzen vissza: hogyan csináltad?"
    },
-   "x": 150,
+   "x": 120,
    "y": 450,
-   "r": 14
+   "r": 14,
+   "x2": 110,
+   "y2": 900
   },
   {
    "id": "csalodas",
@@ -372,9 +428,42 @@ window.TERKEP = {
     "mese": "Gyöngyi, a kis kacsa, nagyon várta a kirándulást, de esett az eső. Elszomorodott: Pedig annyira vártam! Anya megölelte, aztán bent közösen kitaláltak egy másik játékot.",
     "egyutt": "Beszéljétek meg: mikor csalódtál utoljára? Mit csináltál, ami segített? Találjatok ki egy B tervet."
    },
-   "x": 1723,
+   "x": 1740,
    "y": 583,
-   "r": 14
+   "r": 14,
+   "x2": 330,
+   "y2": 1540
+  },
+  {
+   "id": "csodalat",
+   "cim": "Csodálat",
+   "reteg": "jelenseg",
+   "szin": "#5B8DEF",
+   "megfogo": "Valami nagyobb, mint én, és ettől elakad a lélegzetem.",
+   "kapcsolatok": [
+    "meglepetes",
+    "orom",
+    "kivancsisag",
+    "bizalom"
+   ],
+   "kep": "kepek/csodalat.svg",
+   "allapot": "vazlat",
+   "mi": "A csodálat (áhítat) akkor jön, amikor valami hatalmasat vagy lenyűgözőt élünk át: természetet, művészetet, kimagasló teljesítményt. Kutatások szerint növelheti a kapcsolódásérzést és a jólétet.",
+   "test": "Elakadó lélegzet, hideg futkározás a háton, tágra nyílt szem, csend.",
+   "viselkedes": "Megállás, elcsendesedés, mások megszólítása, hogy ők is lássák.",
+   "tedd": "Keress tudatosan olyan élményt, ami elámít: természet, zene, csillagos ég. Állj meg, és ne vedd rögtön elő a telefont.",
+   "szulo": "A gyerek csodálkozását ne siettesd. Hagyd, hogy elmerüljön benne.",
+   "tini": "A csodálat segít kilépni a saját gondjaid szűk köréből, és nagyobb képben látni.",
+   "gy": {
+    "mondat": "Hűűű! Ez olyan nagy és olyan szép!",
+    "mese": "Lili, a kis egér, felnézett az éjszakai égre, és megpillantotta a csillagokat. Elállt a lélegzete, és csak nézte őket sokáig. A csodálat olyan, mint egy csendes nagy öröm.",
+    "egyutt": "Menjetek ki este vagy nézzetek ki az ablakon. Maradjatok csendben egy percig, aztán mondjátok el, mit láttatok."
+   },
+   "x": 423,
+   "y": 402,
+   "r": 14,
+   "x2": 990,
+   "y2": 900
   },
   {
    "id": "empatia",
@@ -397,9 +486,11 @@ window.TERKEP = {
    "tedd": "Hallgasd meg, mielőtt tanácsot adsz. Mondd: 'ez nagyon nehéznek hangzik'. Közben figyelj magadra is, mert nem kell mindent átvenned.",
    "szulo": "Az empátiát példából tanulják: nevezd meg a saját és mások érzéseit is ('szomorú lett, mert...').",
    "tini": "Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia része.",
-   "x": 945,
-   "y": 425,
-   "r": 14
+   "x": 811,
+   "y": 575,
+   "r": 14,
+   "x2": 1030,
+   "y2": 1060
   },
   {
    "id": "felteketenyseg",
@@ -421,9 +512,11 @@ window.TERKEP = {
    "tedd": "Mondd el a félelmet vádolás nélkül: 'félek, hogy elveszítelek.' Ez közelebb visz. Vizsgáld meg, honnan jön a bizonytalanság.",
    "szulo": "A kamaszoknál a féltékenység a barátságban is megjelenik. Vedd komolyan, és ne becsüld le.",
    "tini": "Nem a szeretet mércéje, ha valaki féltékeny. Nagyobb félelem, nem nagyobb szerelem.",
-   "x": 1204,
-   "y": 577,
-   "r": 14
+   "x": 1199,
+   "y": 427,
+   "r": 14,
+   "x2": 990,
+   "y2": 1220
   },
   {
    "id": "gyasz",
@@ -435,7 +528,8 @@ window.TERKEP = {
     "szomorusag",
     "magany",
     "megbanas",
-    "bizalom"
+    "bizalom",
+    "nosztalgia"
    ],
    "kep": "kepek/gyasz.svg",
    "allapot": "ellenorzendo",
@@ -450,9 +544,11 @@ window.TERKEP = {
     "mese": "Pepi, a kis kutya, nagyon szerette a barátját, aki elköltözött. Hiányzott neki. Odabújt a gazdájához, és sírt egy kicsit. A hiányérzés azt jelenti, hogy nagyon szerettük.",
     "egyutt": "Nézzetek meg együtt egy közös képet vagy emléket. Mondd el, mi volt benne a kedvenced."
    },
-   "x": 1291,
-   "y": 442,
-   "r": 14
+   "x": 1276,
+   "y": 591,
+   "r": 14,
+   "x2": 150,
+   "y2": 1380
   },
   {
    "id": "gyozelmi-mamor",
@@ -474,9 +570,11 @@ window.TERKEP = {
    "tedd": "Élvezd, és oszd meg a segítőiddel. Figyeld meg, mi történik a győzelem után, mert az 'utána' lehet üres. Az értékedet ne csak a győzelmek adják.",
    "szulo": "A gyerek győzelmét dicsérd a munkáért, ne csak az eredményért. Így a vereség sem rombol.",
    "tini": "A versengésben a vesztes is tanul. A győzelem nem azonos azzal, hogy értékes vagy.",
-   "x": 618,
+   "x": 578,
    "y": 421,
-   "r": 14
+   "r": 14,
+   "x2": 370,
+   "y2": 1060
   },
   {
    "id": "hala",
@@ -503,9 +601,11 @@ window.TERKEP = {
     "mese": "Dió, a kis mókus, kapott egy mogyorót a barátjától. Nagyon megörült, és azt mondta: Köszönöm! A barátja is mosolygott. A hála jó érzés, és másnak is jó érzést ad.",
     "egyutt": "Mondjátok el egymásnak, mit köszöntök ma. Rajzoljatok egy képet a hálás pillanatról."
    },
-   "x": 257,
+   "x": 189,
    "y": 572,
-   "r": 14
+   "r": 14,
+   "x2": 330,
+   "y2": 900
   },
   {
    "id": "igazsagerzet",
@@ -527,9 +627,11 @@ window.TERKEP = {
    "tedd": "Kérdezd meg: ebben mi a fair, és mi nem? Mit tudok megváltoztatni? A fontos ügyekért kiállni jó, a kicsinyekért kimerülni felesleges.",
    "szulo": "A gyerek 'ez nem fair!' mondatát ne söpörd le. Kérdezd meg, mit érez igazságtalannak.",
    "tini": "Az igazságosság fontos, de a világ nem mindig az. Az a kérdés, mit teszel vele.",
-   "x": 2068,
-   "y": 577,
-   "r": 14
+   "x": 2126,
+   "y": 427,
+   "r": 14,
+   "x2": 480,
+   "y2": 1700
   },
   {
    "id": "irigyseg",
@@ -556,9 +658,11 @@ window.TERKEP = {
     "mese": "Berta, a kis őz, meglátta, hogy barátjának új sapkája van. Ő is szeretett volna olyat. Elmondta: Nagyon szép! Nekem is tetszik. Az irigység megmutatja, mit szeretnénk. Beszélhetünk róla.",
     "egyutt": "Kérdezzétek meg egymástól: mit szeretnél, ami másnak van? Mit kérhetnél érte, vagy mit tehetnél, hogy közelebb kerülj hozzá?"
    },
-   "x": 1896,
+   "x": 1894,
    "y": 566,
-   "r": 14
+   "r": 14,
+   "x2": 770,
+   "y2": 1540
   },
   {
    "id": "kiegeses",
@@ -570,7 +674,8 @@ window.TERKEP = {
     "megfeleles-kenyszer",
     "felelem",
     "szomorusag",
-    "perfekcionizmus"
+    "perfekcionizmus",
+    "tulterheltseg"
    ],
    "kep": "kepek/kiegeses.svg",
    "allapot": "ellenorzendo",
@@ -580,9 +685,42 @@ window.TERKEP = {
    "tedd": "Vedd komolyan a jeleket. Csökkentsd a terhet, ahol lehet, tarts valódi pihenőt, és beszélj a munkáltatóval vagy szakemberrel. Egy szabadság ritkán elég.",
    "szulo": "A szülői kiégés is létezik. Kérj segítséget, és ne várd magadtól a tökéletességet.",
    "tini": "A tanulási teljesítménykényszer miatt kamaszok is kiéghetnek. Ha kimerült vagy, nem vagy lusta.",
-   "x": 1982,
+   "x": 1971,
    "y": 408,
-   "r": 14
+   "r": 14,
+   "x2": 990,
+   "y2": 1540
+  },
+  {
+   "id": "kivancsisag",
+   "cim": "Kíváncsiság",
+   "reteg": "jelenseg",
+   "szin": "#2DA8C9",
+   "megfogo": "Szeretném megérteni, mi ez.",
+   "kapcsolatok": [
+    "orom",
+    "varakozas",
+    "meglepetes",
+    "csodalat"
+   ],
+   "kep": "kepek/kivancsisag.svg",
+   "allapot": "vazlat",
+   "mi": "A kíváncsiság az új információ iránti vágy. Kutatások szerint összefügg a tanulással, a jólléttel és a kapcsolatok minőségével. A szorongás gyakran elfojtja, a biztonságérzet kinyitja.",
+   "test": "Előreforduló test, tágra nyílt szem, élénk figyelem, izgatott energia.",
+   "viselkedes": "Kérdezés, kísérletezés, böngészés, felfedezés.",
+   "tedd": "Kövesd, ami érdekel, akkor is, ha nem 'hasznos'. Tegyél fel egy kérdést ma, amire nem tudod a választ.",
+   "szulo": "A gyerek kérdéseit ne söpörd le. A 'miért?' tanulási vágy, és a türelmed táplálja.",
+   "tini": "A kíváncsiság nem időpazarlás. Az új irányok többnyire innen indulnak.",
+   "gy": {
+    "mondat": "Mi ez? Hogy működik? Miért van így?",
+    "mese": "Pelyhes, a kis nyúl, talált egy furcsa követ a mezőn. Megszagolta, megfordította, és megkérdezte az öreg bagolyt: Mi ez? A kíváncsiság az, ami új dolgokat tanít.",
+    "egyutt": "Menjetek ki, és keressetek közösen valamit, amit nem ismertek. Kérdezzetek róla, ahogy csak tudtok."
+   },
+   "x": 656,
+   "y": 587,
+   "r": 14,
+   "x2": 590,
+   "y2": 1060
   },
   {
    "id": "lampalaz",
@@ -594,7 +732,9 @@ window.TERKEP = {
     "felelem",
     "varakozas",
     "megfeleles-kenyszer",
-    "szorongas"
+    "szorongas",
+    "zavar",
+    "magabiztossag"
    ],
    "kep": "kepek/lampalaz.svg",
    "allapot": "vazlat",
@@ -609,9 +749,38 @@ window.TERKEP = {
     "mese": "Gomba, a kis békakirály, először énekelt a tó partján mindenki előtt. A hasában pillangók repkedtek. Mély levegőt vett, és énekelni kezdett, és megtapsolták. Ha izgulsz, az azt jelenti, hogy fontos.",
     "egyutt": "Álljatok föl, és adjatok elő egymásnak egy dalt vagy mondókát. Közben vegyetek mély levegőt, és mondjátok: izgulok, de megcsinálom."
    },
-   "x": 1032,
+   "x": 966,
    "y": 559,
-   "r": 14
+   "r": 14,
+   "x2": 330,
+   "y2": 1220
+  },
+  {
+   "id": "magabiztossag",
+   "cim": "Magabiztosság",
+   "reteg": "jelenseg",
+   "szin": "#3F8EDC",
+   "megfogo": "Hiszem, hogy meg tudom csinálni.",
+   "kapcsolatok": [
+    "orom",
+    "buszkeseg",
+    "bizalom",
+    "lampalaz",
+    "onertekeles"
+   ],
+   "kep": "kepek/magabiztossag.svg",
+   "allapot": "vazlat",
+   "mi": "A magabiztosság az a hit, hogy képes vagy elvégezni egy konkrét feladatot (Bandura 'self-efficacy' fogalma). Sikerélményekből, mintákból és biztatásból épül. Nem azonos az önteltséggel.",
+   "test": "Egyenes tartás, nyugodt légzés, stabil hang, ellazult kéz.",
+   "viselkedes": "Vállalkozás, kérdezés, tárgyalás, hibák vállalása.",
+   "tedd": "Építsd kis sikerekből: válassz egy kicsit kihívást, csináld meg, jegyezd fel. A magabiztosság a cselekvésből nő.",
+   "szulo": "Adj a gyereknek korának megfelelő, megoldható feladatokat, és ne vedd át helyette.",
+   "tini": "A magabiztosság nem azt jelenti, hogy nem félsz. Azt jelenti, hogy megteszed félelemmel együtt.",
+   "x": 267,
+   "y": 432,
+   "r": 14,
+   "x2": 550,
+   "y2": 900
   },
   {
    "id": "magany",
@@ -624,7 +793,8 @@ window.TERKEP = {
     "bizalom",
     "kotodesi-stilusok",
     "unalom",
-    "gyasz"
+    "gyasz",
+    "nosztalgia"
    ],
    "kep": "kepek/magany.svg",
    "allapot": "vazlat",
@@ -639,9 +809,11 @@ window.TERKEP = {
     "mese": "Csöpi, a kis csiga, egyedül ült a falevélen. Hiányzott neki valaki, akivel játszhat. Odamászott egy másik csigához, és megkérdezte: Játszol velem? Ha magányos vagy, kérdezz, és kapcsolódj.",
     "egyutt": "Gondoljatok közösen három embert, akivel szívesen játszol. Rajzoljatok egy képet vele, és beszéljétek meg, mikor találkozhattok."
    },
-   "x": 1377,
-   "y": 578,
-   "r": 14
+   "x": 1353,
+   "y": 428,
+   "r": 14,
+   "x2": 370,
+   "y2": 1380
   },
   {
    "id": "megbanas",
@@ -664,9 +836,11 @@ window.TERKEP = {
    "tedd": "Kérdezd meg: mit tanít ez, és mit tehetek ma? Ha lehet, javíts. Ha nem, fogadd el, hogy akkor annyit tudtál.",
    "szulo": "A gyerek megbánását hallgasd végig, ne magyarázd el, hogy 'nem baj.' Segíts neki kimondani.",
    "tini": "A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.",
-   "x": 2250,
-   "y": 572,
-   "r": 14
+   "x": 2280,
+   "y": 422,
+   "r": 14,
+   "x2": 920,
+   "y2": 1700
   },
   {
    "id": "megkonnyebbules",
@@ -692,9 +866,37 @@ window.TERKEP = {
     "mese": "Szilvi, a kis lúd, félt az első úszástól. Amikor átért a tó másik oldalára, nagyot sóhajtott: Phű! Sikerült! A hasából eltűnt a szorítás.",
     "egyutt": "Mondjátok el: mitől féltél, és mikor múlt el? Fújjatok egy nagyot, mintha elfújnátok a félelmet."
    },
-   "x": 850,
-   "y": 580,
-   "r": 14
+   "x": 733,
+   "y": 430,
+   "r": 14,
+   "x2": 810,
+   "y2": 1060
+  },
+  {
+   "id": "megvetes",
+   "cim": "Megvetés",
+   "reteg": "jelenseg",
+   "szin": "#7D6B4F",
+   "megfogo": "Lenézem őt, mert kisebbnek látom magamnál.",
+   "kapcsolatok": [
+    "undor",
+    "duh",
+    "neheztel",
+    "szegyen"
+   ],
+   "kep": "kepek/megvetes.svg",
+   "allapot": "ellenorzendo",
+   "mi": "A megvetés a lenézés és a fölény érzése. John Gottman kutatásai szerint a kapcsolatokban az egyik legkárosabb mintázat: a tartós megvetés (gúny, szemforgatás, lekicsinylés) a szakítás egyik legerősebb előrejelzője.",
+   "test": "Felemelt áll, félmosoly, szemforgatás, hideg, merev test.",
+   "viselkedes": "Gúny, szarkazmus, lekicsinylés, hallgatás, nem figyelés.",
+   "tedd": "Vedd észre, ha lenéző vagy. Kérdezd meg: mi bánt valójában, és mit szeretnék? A megvetés alatt gyakran sérelem vagy fájdalom van.",
+   "szulo": "A gyerek a megvetést megtanulja a mintából. Figyelj arra, hogyan beszélsz a másikról.",
+   "tini": "A megvetés kapcsolatokat tesz tönkre. A tiszteletteljes nem sokkal többet ér.",
+   "x": 2049,
+   "y": 572,
+   "r": 14,
+   "x2": 260,
+   "y2": 1700
   },
   {
    "id": "neheztel",
@@ -707,7 +909,9 @@ window.TERKEP = {
     "igazsagerzet",
     "bosszu",
     "megfeleles-kenyszer",
-    "hatarok"
+    "hatarok",
+    "megvetes",
+    "konfliktuskerules"
    ],
    "kep": "kepek/neheztel.svg",
    "allapot": "vazlat",
@@ -717,9 +921,37 @@ window.TERKEP = {
    "tedd": "Mondd el, mi sértett, vádolás nélkül ('amikor ez történt, én azt éreztem'), és mondd meg, mire van szükséged. Ha nem lehet kimondani, írd le, és engedd el.",
    "szulo": "A gyerek neheztelése gyakran ott van, ahol úgy érzi, nem hallják meg. Adj teret a kimondásnak.",
    "tini": "Nem kell mindent lenyelni. A kimondott sérelem kisebb teher, mint a hordozott.",
-   "x": 2155,
-   "y": 424,
-   "r": 14
+   "x": 2203,
+   "y": 574,
+   "r": 14,
+   "x2": 700,
+   "y2": 1700
+  },
+  {
+   "id": "nosztalgia",
+   "cim": "Nosztalgia",
+   "reteg": "jelenseg",
+   "szin": "#B08968",
+   "megfogo": "Visszavágyom egy régi, szeretett időszakba.",
+   "kapcsolatok": [
+    "szomorusag",
+    "orom",
+    "gyasz",
+    "magany"
+   ],
+   "kep": "kepek/nosztalgia.svg",
+   "allapot": "vazlat",
+   "mi": "A nosztalgia a múlt kedves emlékeire való vágyakozás, keserédes érzés. Kutatások szerint többnyire erősíti a kapcsolódást, az életértelmet és a hangulatot, de elmerülhetünk benne, ha a jelen fáj.",
+   "test": "Melegség a mellkasban, kis szorítás, mosoly és könny együtt.",
+   "viselkedes": "Régi képek nézegetése, mesélés, régi zenék, emlékezés.",
+   "tedd": "Használd erőforrásként: beszélgess valakivel a közös emlékekről. Ha a múlt csak a jelen menekülése, kérdezd meg, mi hiányzik most.",
+   "szulo": "A gyerekkel közös emlékek (fotók, történetek) erősítik az összetartozást.",
+   "tini": "Nem baj, ha hiányzik valami a múltból. Az is jelzi, mi fontos neked.",
+   "x": 1044,
+   "y": 447,
+   "r": 14,
+   "x2": 550,
+   "y2": 1220
   },
   {
    "id": "remeny",
@@ -741,9 +973,11 @@ window.TERKEP = {
    "tedd": "Tűzz ki egy kis célt, és találj hozzá két lehetséges utat. Így a remény konkrétabbá válik.",
    "szulo": "A gyerek reménye abból épül, hogy látja: a nehéz helyzetekből ki lehet jutni.",
    "tini": "A remény nem naivitás. Az a döntés, hogy megteszed a következő lépést.",
-   "x": 532,
+   "x": 500,
    "y": 562,
-   "r": 14
+   "r": 14,
+   "x2": 150,
+   "y2": 1060
   },
   {
    "id": "szegyen",
@@ -758,7 +992,10 @@ window.TERKEP = {
     "belso-kritikus",
     "sema",
     "perfekcionizmus",
-    "onegyuttereze"
+    "onegyuttereze",
+    "zavar",
+    "megvetes",
+    "onertekeles"
    ],
    "kep": "kepek/szegyen.svg",
    "allapot": "vazlat",
@@ -768,9 +1005,11 @@ window.TERKEP = {
    "tedd": "Mondd el valakinek, aki biztonságos. A szégyen a titokban nő, a kimondásban kisebb lesz. Beszélj magaddal úgy, ahogy egy baráttal tennéd.",
    "szulo": "A gyereket ne szégyenítsd meg büntetésként. A szégyen nem tanít, csak elrejt.",
    "tini": "Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.",
-   "x": 1464,
+   "x": 1508,
    "y": 419,
-   "r": 14
+   "r": 14,
+   "x2": 810,
+   "y2": 1380
   },
   {
    "id": "szerelem",
@@ -794,9 +1033,11 @@ window.TERKEP = {
    "tedd": "Élvezd az elejét, és figyeld meg magad is a kapcsolatban. A tartós szerelem a közös döntésekből, nem csak az érzésből épül.",
    "szulo": "A kamasz első szerelmét vedd komolyan. A fájdalma valódi, bármilyen kicsinek tűnik kívülről.",
    "tini": "Az első szerelem intenzitása normális. A szakításnál is valódi a fájdalom.",
-   "x": 343,
-   "y": 409,
-   "r": 14
+   "x": 345,
+   "y": 559,
+   "r": 14,
+   "x2": 770,
+   "y2": 900
   },
   {
    "id": "szorongas",
@@ -809,7 +1050,8 @@ window.TERKEP = {
     "varakozas",
     "megfeleles-kenyszer",
     "sema",
-    "lampalaz"
+    "lampalaz",
+    "tulterheltseg"
    ],
    "kep": "kepek/szorongas.svg",
    "allapot": "ellenorzendo",
@@ -819,9 +1061,37 @@ window.TERKEP = {
    "tedd": "Lassítsd a kilégzést. Írd le a gondolatot, és kérdezd meg: mennyire valószínű, és mit tennék, ha bekövetkezne? A kis lépések csökkentik az elkerülést.",
    "szulo": "Ne mondd a gyereknek, hogy 'ne aggódj'. Kérdezd meg, mi a legrosszabb, ami szerinte történhet, és nézzétek meg együtt, mennyire valószínű.",
    "tini": "A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz, érdemes beszélni valakivel.",
-   "x": 1118,
-   "y": 448,
-   "r": 14
+   "x": 1121,
+   "y": 598,
+   "r": 14,
+   "x2": 770,
+   "y2": 1220
+  },
+  {
+   "id": "tulterheltseg",
+   "cim": "Túlterheltség",
+   "reteg": "jelenseg",
+   "szin": "#9B6DD0",
+   "megfogo": "Egyszerre túl sok minden zúdul rám.",
+   "kapcsolatok": [
+    "felelem",
+    "kiegeses",
+    "szorongas",
+    "halogatas"
+   ],
+   "kep": "kepek/tulterheltseg.svg",
+   "allapot": "vazlat",
+   "mi": "A túlterheltség akkor jelentkezik, ha a feladatok, ingerek vagy érzelmek meghaladják azt, amit abban a pillanatban fel tudsz dolgozni. Nem jellemhiba, hanem kapacitáshatár. Ha tartós, kiégéshez vezethet.",
+   "test": "Szűk mellkas, zsibongó fej, ingerlékenység, gondolatok lefagyása, fáradtság.",
+   "viselkedes": "Lebénulás, hirtelen düh, sírás, menekülés, mindent egyszerre kezdés és semmit befejezés.",
+   "tedd": "Állj meg, lélegezz, és írd le mindent a fejedből. Válassz egyet, a többit tedd későbbre vagy kérj segítséget. Csökkentsd az ingereket.",
+   "szulo": "Gyereknél a túlterheltség gyakran 'rossz viselkedésnek' tűnik. Csökkentsd az ingereket, és maradj mellette.",
+   "tini": "Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pihenésről van szó.",
+   "x": 1431,
+   "y": 570,
+   "r": 14,
+   "x2": 590,
+   "y2": 1380
   },
   {
    "id": "unalom",
@@ -848,9 +1118,70 @@ window.TERKEP = {
     "mese": "Mici, a kis cica, unatkozott az ablakban. Aztán meglátott egy pillangót, és elkezdte kergetni. Az unalom néha azt jelzi: ideje valami újat kitalálni.",
     "egyutt": "Írjatok egy listát: mit csinálhatunk, ha unatkozunk? Aztán válasszatok egyet, és csináljátok meg."
    },
-   "x": 1636,
+   "x": 1663,
    "y": 434,
-   "r": 14
+   "r": 14,
+   "x2": 110,
+   "y2": 1540
+  },
+  {
+   "id": "zavar",
+   "cim": "Zavar",
+   "reteg": "jelenseg",
+   "szin": "#E07A9A",
+   "megfogo": "Ott állok, mindenki néz, és szeretnék eltűnni.",
+   "kapcsolatok": [
+    "szegyen",
+    "felelem",
+    "lampalaz",
+    "meglepetes"
+   ],
+   "kep": "kepek/zavar.svg",
+   "allapot": "vazlat",
+   "mi": "A zavar (zavarba jövés) rövid, a társas helyzetekhez kötött, kellemetlen érzés, amikor úgy érzed, hibáztál vagy kiszolgáltatott vagy mások előtt. Enyhébb és múlékonyabb a szégyennél, és sokszor humorral oldódik.",
+   "test": "Kipirulás, forró arc, mosoly vagy lesütött szem, hirtelen mozdulatlanság.",
+   "viselkedes": "Nevetés, tréfa, elfordulás, magyarázkodás, vagy a helyzet elhagyása.",
+   "tedd": "Mosolyogj rá, és mondd ki: 'ez kínos volt'. A kimondás oldja. Általában kevesebben figyeltek, mint gondolod.",
+   "szulo": "A gyereket ne nevesd ki a zavarában. Mondd: 'ez bárkivel megeshet.'",
+   "tini": "A kínos pillanat gyorsan elmúlik, és mások többnyire hamarabb elfelejtik, mint te.",
+   "gy": {
+    "mondat": "Hú, zavarban vagyok, és kipirult az arcom.",
+    "mese": "Cini, a kis cica, elesett a többiek előtt. Elpirult, és el akart bújni. De a barátja azt mondta: Velem is megesett már! Aztán együtt nevettek.",
+    "egyutt": "Meséljetek egymásnak olyan pillanatról, amikor zavarban voltatok. Nevessetek együtt, de ne nevessétek ki egymást."
+   },
+   "x": 889,
+   "y": 410,
+   "r": 14,
+   "x2": 110,
+   "y2": 1220
+  },
+  {
+   "id": "asszertivitas",
+   "cim": "Asszertivitás",
+   "reteg": "minta",
+   "szin": "#2E7D6B",
+   "megfogo": "Világosan mondom, mit szeretnék, és közben tisztelem a másikat.",
+   "kapcsolatok": [
+    "hatarok",
+    "duh",
+    "bizalom",
+    "megfeleles-kenyszer",
+    "konfliktuskerules",
+    "onertekeles"
+   ],
+   "kep": "kepek/asszertivitas.svg",
+   "allapot": "vazlat",
+   "mi": "Az asszertivitás a passzív és az agresszív között van: kimondod a szükségleteidet és a határaidat, és közben a másikét is figyelembe veszed. Tanulható készség, nem személyiségvonás.",
+   "test": "Nyugodt légzés, stabil hang, kevesebb feszültség beszéd után.",
+   "viselkedes": "Én-üzenetek ('azt érzem...'), egyértelmű kérés, nemet mondás, hallgatás.",
+   "tedd": "Használd a formát: 'Amikor ez történik, én ezt érzem, és ezt szeretném.' Gyakorold kis helyzetekben, és kérj visszajelzést.",
+   "szulo": "A gyereknek mondatokat adj: 'Szeretném, ha...', 'Nem akarom, hogy...'. Így megtanul kérni agresszió nélkül.",
+   "tini": "Az asszertivitás nem udvariatlanság. A világos beszéd tiszteli a másikat is.",
+   "x": 704,
+   "y": 185,
+   "r": 17,
+   "x2": 962,
+   "y2": 230
   },
   {
    "id": "belso-kritikus",
@@ -866,7 +1197,8 @@ window.TERKEP = {
     "megfeleles-kenyszer",
     "perfekcionizmus",
     "halogatas",
-    "onegyuttereze"
+    "onegyuttereze",
+    "onertekeles"
    ],
    "kep": "kepek/belso-kritikus.svg",
    "allapot": "vazlat",
@@ -876,9 +1208,11 @@ window.TERKEP = {
    "tedd": "Nevezd meg ('ez a kritikus hang'), kérdezd meg, mit akar védeni, és válaszolj úgy, ahogy egy jó barátnak válaszolnál.",
    "szulo": "A gyerek a te belső hangodat tanulja meg. Ahogy magaddal beszélsz, úgy hallja ő a sajátját.",
    "tini": "A belső hang nem tény. Nem kell mindent elhinned, amit mond.",
-   "x": 2161,
+   "x": 2280,
    "y": 149,
-   "r": 17
+   "r": 17,
+   "x2": 962,
+   "y2": 600
   },
   {
    "id": "halogatas",
@@ -891,7 +1225,8 @@ window.TERKEP = {
     "perfekcionizmus",
     "belso-kritikus",
     "bunt",
-    "unalom"
+    "unalom",
+    "tulterheltseg"
    ],
    "kep": "kepek/halogatas.svg",
    "allapot": "vazlat",
@@ -901,9 +1236,11 @@ window.TERKEP = {
    "tedd": "Nevezd meg az érzést, amit a feladat kivált. Bontsd 10 perces első lépésre. Légy kedves magadhoz, mert a szigor ritkán segít.",
    "szulo": "A gyereknél a halogatás gyakran félelem vagy túl nagy feladat. Bontsd kisebb lépésekre.",
    "tini": "A halogatás nem a jellemed hibája. A feladat körüli érzés a valódi probléma.",
-   "x": 1753,
+   "x": 1689,
    "y": 159,
-   "r": 17
+   "r": 17,
+   "x2": 138,
+   "y2": 600
   },
   {
    "id": "hatarok",
@@ -917,7 +1254,9 @@ window.TERKEP = {
     "bizalom",
     "neheztel",
     "bunt",
-    "empatia"
+    "empatia",
+    "konfliktuskerules",
+    "asszertivitas"
    ],
    "kep": "kepek/hatarok.svg",
    "allapot": "vazlat",
@@ -927,9 +1266,38 @@ window.TERKEP = {
    "tedd": "Kezdd kis helyzetekkel: 'ezt most nem tudom vállalni'. Nem kell magyarázkodnod. Figyeld, mi történik.",
    "szulo": "A gyereknek tanítsd meg a testi határokat, és tiszteld őket: nem kell megölelnie, ha nem akarja.",
    "tini": "A határ nem önzés. A tiszteletteljes nem a kapcsolat része.",
-   "x": 1345,
+   "x": 1295,
    "y": 152,
-   "r": 17
+   "r": 17,
+   "x2": 737,
+   "y2": 415
+  },
+  {
+   "id": "konfliktuskerules",
+   "cim": "Konfliktuskerülés",
+   "reteg": "minta",
+   "szin": "#7A8B5C",
+   "megfogo": "Inkább hallgatok, csak ne legyen vita.",
+   "kapcsolatok": [
+    "felelem",
+    "megfeleles-kenyszer",
+    "neheztel",
+    "hatarok",
+    "asszertivitas"
+   ],
+   "kep": "kepek/konfliktuskerules.svg",
+   "allapot": "vazlat",
+   "mi": "A konfliktuskerülés az a minta, amikor a békét az őszinteség elé helyezed. Rövid távon békét ad, hosszú távon felgyülemlett sérelmet és távolságot. Sokszor a megfelelési kényszerből és a visszautasítástól való félelemből fakad.",
+   "test": "Gyomorszorítás vita előtt, megkönnyebbülés, ha elmarad, később feszültség.",
+   "viselkedes": "Hallgatás, téma váltása, igenek mondása, majd neheztelés vagy hirtelen kirobbanás.",
+   "tedd": "Kezdj kis dolgokkal, és mondd ki egy mondatban: 'nekem ez nem jó, szeretnék erről beszélni'. Válassz jó időpontot, és maradj a tárgynál.",
+   "szulo": "A gyerek gyakran a szülőtől tanulja, hogy a vita veszélyes. Mutasd meg, hogy lehet vitatkozni és megbékélni.",
+   "tini": "A konfliktus nem a kapcsolat vége. A kimondott dolog gyakran közelebb visz.",
+   "x": 2083,
+   "y": 171,
+   "r": 17,
+   "x2": 688,
+   "y2": 600
   },
   {
    "id": "kotodesi-stilusok",
@@ -952,9 +1320,11 @@ window.TERKEP = {
    "tedd": "Ismerd fel a saját mintád (a PSYCHE tesztje segít). Egy biztos kapcsolat, barát vagy terápia idővel átformálhatja.",
    "szulo": "A gyerek kötődését a következetes, érzékeny jelenlét építi, nem a tökéletesség.",
    "tini": "A kötődési stílusod nem a sorsod. A kapcsolataid és a munkád által változhat.",
-   "x": 733,
+   "x": 507,
    "y": 149,
-   "r": 17
+   "r": 17,
+   "x2": 688,
+   "y2": 230
   },
   {
    "id": "megfeleles-kenyszer",
@@ -973,7 +1343,9 @@ window.TERKEP = {
     "buszkeseg",
     "kiegeses",
     "perfekcionizmus",
-    "hatarok"
+    "hatarok",
+    "konfliktuskerules",
+    "asszertivitas"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -983,9 +1355,11 @@ window.TERKEP = {
    "tedd": "Gyakorold a kis nemeket. Kérdezd meg magadtól: én mit akarok? Az elfogadás nem a teljesítményen múlik.",
    "szulo": "Ha a gyerek csak teljesítményért kap elismerést, megfelelő lesz, de nem biztos, hogy boldog. Dicsérd az erőfeszítést és a személyét.",
    "tini": "Nem kötelező mindenkinek tetszened. Az igazán fontos emberek akkor is szeretnek, ha nemet mondasz.",
-   "x": 937,
+   "x": 901,
    "y": 160,
-   "r": 17
+   "r": 17,
+   "x2": 187,
+   "y2": 415
   },
   {
    "id": "onegyuttereze",
@@ -998,7 +1372,8 @@ window.TERKEP = {
     "szegyen",
     "bizalom",
     "megbanas",
-    "perfekcionizmus"
+    "perfekcionizmus",
+    "onertekeles"
    ],
    "kep": "kepek/onegyuttereze.svg",
    "allapot": "ellenorzendo",
@@ -1008,9 +1383,41 @@ window.TERKEP = {
    "tedd": "Mondd magadnak, amit egy barátodnak mondanál. Tedd a kezed a mellkasodra. Kérdezd meg: mire van most szükségem?",
    "szulo": "Mutasd meg, hogyan beszélsz magaddal a hibáid után. A gyerek ezt tanulja meg.",
    "tini": "Az önegyüttérzés nem kifogáskeresés. Ez az alap, amelyről újra lehet indulni.",
-   "x": 1141,
+   "x": 1098,
    "y": 157,
-   "r": 17
+   "r": 17,
+   "x2": 462,
+   "y2": 415
+  },
+  {
+   "id": "onertekeles",
+   "cim": "Önértékelés",
+   "reteg": "minta",
+   "szin": "#A0652D",
+   "megfogo": "Mennyire tartom magam értékesnek, akkor is, ha hibázom.",
+   "kapcsolatok": [
+    "belso-kritikus",
+    "szegyen",
+    "buszkeseg",
+    "onegyuttereze",
+    "sema",
+    "perfekcionizmus",
+    "magabiztossag",
+    "asszertivitas"
+   ],
+   "kep": "kepek/onertekeles.svg",
+   "allapot": "ellenorzendo",
+   "mi": "Az önértékelés az a belső kép, amit magadról tartasz. Stabil, feltétel nélküli és törékeny, teljesítménytől függő formája különböztethető meg. A második ingadozik a sikerekkel és kudarcokkal, ezért stabilabb alap az önegyüttérzés.",
+   "test": "A magabiztos testtartás és a lehajtott fej gyakran tükrözi az önképet.",
+   "viselkedes": "Visszajelzés keresése, dicséret elutasítása, bizonyítási vágy, vagy egészséges nyugalom.",
+   "tedd": "Gyűjts bizonyítékot arról, mit értél el és mi fontos neked. Kapcsold le a teljesítménytől független értékeidet: kapcsolataid, értékeid, jellemvonásaid.",
+   "szulo": "A gyerek önértékelését a feltétel nélküli elfogadás építi: szeretve van akkor is, ha hibázik.",
+   "tini": "Az értéked nem a mai teljesítményed. Az, hogy ki vagy, nem szavazás kérdése.",
+   "x": 310,
+   "y": 160,
+   "r": 17,
+   "x2": 412,
+   "y2": 230
   },
   {
    "id": "perfekcionizmus",
@@ -1024,7 +1431,8 @@ window.TERKEP = {
     "felelem",
     "szegyen",
     "halogatas",
-    "kiegeses"
+    "kiegeses",
+    "onertekeles"
    ],
    "kep": "kepek/perfekcionizmus.svg",
    "allapot": "ellenorzendo",
@@ -1034,9 +1442,11 @@ window.TERKEP = {
    "tedd": "Határozd meg előre az 'elég jó' szintet, és állj meg ott. Kísérletezz kis hibákkal, és figyeld meg, mi történik.",
    "szulo": "Ha a gyerek perfekcionista, dicsérd a folyamatot és a kísérletezést, és mutass saját hibákat és javításokat.",
    "tini": "A hiba a tanulás része, nem az értékedről szóló ítélet.",
-   "x": 1957,
+   "x": 1886,
    "y": 174,
-   "r": 17
+   "r": 17,
+   "x2": 412,
+   "y2": 600
   },
   {
    "id": "sema",
@@ -1051,7 +1461,8 @@ window.TERKEP = {
     "belso-kritikus",
     "megfeleles-kenyszer",
     "igazsagerzet",
-    "szorongas"
+    "szorongas",
+    "onertekeles"
    ],
    "kep": "kepek/sema.svg",
    "allapot": "ellenorzendo",
@@ -1061,9 +1472,11 @@ window.TERKEP = {
    "tedd": "Ismerd fel, mi indítja be. A PSYCHE sémateszt segíthet. Mély sémákkal terápiában a legjobb dolgozni.",
    "szulo": "A gyerekeknek nem kell tökéletes környezet. Elég, ha a szükségleteit többnyire észreveszik és kielégítik.",
    "tini": "Ha valami túl nagyot üt, érdemes megkérdezni: ez a mostani helyzet, vagy egy régi emlék?",
-   "x": 1549,
+   "x": 1492,
    "y": 166,
-   "r": 17
+   "r": 17,
+   "x2": 1012,
+   "y2": 415
   },
   {
    "id": "szeretetnyelvek",
@@ -1084,12 +1497,38 @@ window.TERKEP = {
    "tedd": "Kérdezd meg a másikat: mikor érezted utoljára, hogy igazán szeretnek? Ez többet ér, mint bármelyik teszt.",
    "szulo": "A gyerek szeretetét többféleképpen mutasd: szavakkal, idővel és érintéssel. Figyeld, melyikre reagál.",
    "tini": "Nem kell megfejteni a másikat egy tesztből. Elég megkérdezni.",
-   "x": 397,
+   "x": 120,
    "y": 174,
-   "r": 17
+   "r": 17,
+   "x2": 138,
+   "y2": 230
   }
  ],
  "edges": [
+  [
+   "asszertivitas",
+   "bizalom"
+  ],
+  [
+   "asszertivitas",
+   "duh"
+  ],
+  [
+   "asszertivitas",
+   "hatarok"
+  ],
+  [
+   "asszertivitas",
+   "konfliktuskerules"
+  ],
+  [
+   "asszertivitas",
+   "megfeleles-kenyszer"
+  ],
+  [
+   "asszertivitas",
+   "onertekeles"
+  ],
   [
    "belso-kritikus",
    "halogatas"
@@ -1112,6 +1551,10 @@ window.TERKEP = {
   ],
   [
    "belso-kritikus",
+   "onertekeles"
+  ],
+  [
+   "belso-kritikus",
    "perfekcionizmus"
   ],
   [
@@ -1121,6 +1564,10 @@ window.TERKEP = {
   [
    "belso-kritikus",
    "szegyen"
+  ],
+  [
+   "bizalom",
+   "csodalat"
   ],
   [
    "bizalom",
@@ -1145,6 +1592,10 @@ window.TERKEP = {
   [
    "bizalom",
    "kotodesi-stilusok"
+  ],
+  [
+   "bizalom",
+   "magabiztossag"
   ],
   [
    "bizalom",
@@ -1224,7 +1675,15 @@ window.TERKEP = {
   ],
   [
    "buszkeseg",
+   "magabiztossag"
+  ],
+  [
+   "buszkeseg",
    "megfeleles-kenyszer"
+  ],
+  [
+   "buszkeseg",
+   "onertekeles"
   ],
   [
    "buszkeseg",
@@ -1247,6 +1706,18 @@ window.TERKEP = {
    "varakozas"
   ],
   [
+   "csodalat",
+   "kivancsisag"
+  ],
+  [
+   "csodalat",
+   "meglepetes"
+  ],
+  [
+   "csodalat",
+   "orom"
+  ],
+  [
    "duh",
    "felelem"
   ],
@@ -1261,6 +1732,10 @@ window.TERKEP = {
   [
    "duh",
    "meglepetes"
+  ],
+  [
+   "duh",
+   "megvetes"
   ],
   [
    "duh",
@@ -1304,6 +1779,10 @@ window.TERKEP = {
   ],
   [
    "felelem",
+   "konfliktuskerules"
+  ],
+  [
+   "felelem",
    "lampalaz"
   ],
   [
@@ -1335,6 +1814,14 @@ window.TERKEP = {
    "szorongas"
   ],
   [
+   "felelem",
+   "tulterheltseg"
+  ],
+  [
+   "felelem",
+   "zavar"
+  ],
+  [
    "felteketenyseg",
    "irigyseg"
   ],
@@ -1353,6 +1840,10 @@ window.TERKEP = {
   [
    "gyasz",
    "megbanas"
+  ],
+  [
+   "gyasz",
+   "nosztalgia"
   ],
   [
    "gyasz",
@@ -1384,7 +1875,15 @@ window.TERKEP = {
   ],
   [
    "halogatas",
+   "tulterheltseg"
+  ],
+  [
+   "halogatas",
    "unalom"
+  ],
+  [
+   "hatarok",
+   "konfliktuskerules"
   ],
   [
    "hatarok",
@@ -1419,6 +1918,30 @@ window.TERKEP = {
    "szomorusag"
   ],
   [
+   "kiegeses",
+   "tulterheltseg"
+  ],
+  [
+   "kivancsisag",
+   "meglepetes"
+  ],
+  [
+   "kivancsisag",
+   "orom"
+  ],
+  [
+   "kivancsisag",
+   "varakozas"
+  ],
+  [
+   "konfliktuskerules",
+   "megfeleles-kenyszer"
+  ],
+  [
+   "konfliktuskerules",
+   "neheztel"
+  ],
+  [
    "kotodesi-stilusok",
    "magany"
   ],
@@ -1436,6 +1959,10 @@ window.TERKEP = {
   ],
   [
    "lampalaz",
+   "magabiztossag"
+  ],
+  [
+   "lampalaz",
    "megfeleles-kenyszer"
   ],
   [
@@ -1445,6 +1972,22 @@ window.TERKEP = {
   [
    "lampalaz",
    "varakozas"
+  ],
+  [
+   "lampalaz",
+   "zavar"
+  ],
+  [
+   "magabiztossag",
+   "onertekeles"
+  ],
+  [
+   "magabiztossag",
+   "orom"
+  ],
+  [
+   "magany",
+   "nosztalgia"
   ],
   [
    "magany",
@@ -1499,11 +2042,51 @@ window.TERKEP = {
    "varakozas"
   ],
   [
+   "meglepetes",
+   "zavar"
+  ],
+  [
+   "megvetes",
+   "neheztel"
+  ],
+  [
+   "megvetes",
+   "szegyen"
+  ],
+  [
+   "megvetes",
+   "undor"
+  ],
+  [
+   "nosztalgia",
+   "orom"
+  ],
+  [
+   "nosztalgia",
+   "szomorusag"
+  ],
+  [
+   "onegyuttereze",
+   "onertekeles"
+  ],
+  [
    "onegyuttereze",
    "perfekcionizmus"
   ],
   [
    "onegyuttereze",
+   "szegyen"
+  ],
+  [
+   "onertekeles",
+   "perfekcionizmus"
+  ],
+  [
+   "onertekeles",
+   "sema"
+  ],
+  [
+   "onertekeles",
    "szegyen"
   ],
   [
@@ -1539,12 +2122,20 @@ window.TERKEP = {
    "undor"
   ],
   [
+   "szegyen",
+   "zavar"
+  ],
+  [
    "szerelem",
    "szeretetnyelvek"
   ],
   [
    "szomorusag",
    "unalom"
+  ],
+  [
+   "szorongas",
+   "tulterheltseg"
   ],
   [
    "szorongas",
@@ -1772,6 +2363,38 @@ window.TERKEP = {
    ]
   },
   {
+   "id": "kivancsi",
+   "cim": "Kíváncsi és elámult",
+   "szin": "#2DA8C9",
+   "mondatok": [
+    {
+     "szoveg": "Valami nagyon érdekel, és többet akarok tudni róla.",
+     "csomopontok": [
+      "kivancsisag"
+     ]
+    },
+    {
+     "szoveg": "Elállt a lélegzetem, olyan szép volt.",
+     "csomopontok": [
+      "csodalat"
+     ]
+    },
+    {
+     "szoveg": "Visszavágyom egy régi, szép időszakba.",
+     "csomopontok": [
+      "nosztalgia"
+     ]
+    },
+    {
+     "szoveg": "Rossz volt, de közben nevetnem is kellett.",
+     "csomopontok": [
+      "zavar",
+      "meglepetes"
+     ]
+    }
+   ]
+  },
+  {
    "id": "nyugodt",
    "cim": "Nyugodt és kiegyensúlyozott",
    "szin": "#2FA36B",
@@ -1801,6 +2424,53 @@ window.TERKEP = {
      "csomopontok": [
       "meglepetes",
       "bizalom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "onkep",
+   "cim": "Önkép és kapcsolatok",
+   "szin": "#2E7D6B",
+   "mondatok": [
+    {
+     "szoveg": "Annyi minden zúdul rám egyszerre, hogy nem bírom.",
+     "csomopontok": [
+      "tulterheltseg",
+      "kiegeses"
+     ]
+    },
+    {
+     "szoveg": "Úgy érzem, meg tudom csinálni.",
+     "csomopontok": [
+      "magabiztossag"
+     ]
+    },
+    {
+     "szoveg": "Az értékem attól függ, hogyan teljesítek.",
+     "csomopontok": [
+      "onertekeles",
+      "perfekcionizmus"
+     ]
+    },
+    {
+     "szoveg": "Kerülöm a vitát, még ha fontos is lenne.",
+     "csomopontok": [
+      "konfliktuskerules",
+      "hatarok"
+     ]
+    },
+    {
+     "szoveg": "Ki tudom mondani, mit szeretnék, tisztelettel.",
+     "csomopontok": [
+      "asszertivitas"
+     ]
+    },
+    {
+     "szoveg": "Lenézek valakit, vagy úgy érzem, engem néznek le.",
+     "csomopontok": [
+      "megvetes",
+      "undor"
      ]
     }
    ]

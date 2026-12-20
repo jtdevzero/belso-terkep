@@ -9,6 +9,8 @@ kapcsolatok:
   - varakozas
   - megfeleles-kenyszer
   - szorongas
+  - zavar
+  - magabiztossag
 kep: "kepek/lampalaz.svg"
 allapot: vazlat
 ---
@@ -45,3 +47,5 @@ Az izgalom és a lámpaláz energiája ugyanaz. A jelentést te adod neki.
 - [[varakozas|Várakozás]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[szorongas|Szorongás]]
+- [[zavar|Zavar]]
+- [[magabiztossag|Magabiztosság]]

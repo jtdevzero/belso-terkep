@@ -136,7 +136,27 @@ def main():
                         "mondatok": [{"szoveg": m["szoveg"], "csomopontok": m["csomopontok"]}
                                      for m in fm["mondatok"]]})
 
-    data = {"w": W, "h": H, "nodes": out_nodes,
+    # függőleges (telefonos) elrendezés: sorokba tördelt rétegek
+    PW, PH = 1100, 2000
+    by = {r: sorted((n for n in out_nodes if n["reteg"] == r), key=lambda q: q["x"]) for r in RETEG_Y}
+    def tordel(lista, per_sor, y0, dy):
+        sorok = [lista[i:i + per_sor] for i in range(0, len(lista), per_sor)]
+        for si, sor_ in enumerate(sorok):
+            for k, nd in enumerate(sor_):
+                off = (0.5 if len(sor_) == per_sor else (per_sor - len(sor_)) / 2 + 0.5)
+                stag = 0.18 * PW / per_sor if si % 2 else 0
+                nd["x2"] = round(min(max((k + off) / per_sor * PW + (stag if k + off < per_sor else 0), 70), PW - 70))
+                nd["y2"] = round(y0 + si * dy)
+        return y0 + (len(sorok) - 1) * dy
+    ye = tordel(by["minta"], 4, 230, 185)
+    yj0 = ye + 300
+    yj = tordel(by["jelenseg"], 5, yj0, 160)
+    ee0 = yj + 300
+    yl = tordel(by["erzes"], 4, ee0, 175)
+    PH = yl + 150
+    layers = {"land": [RETEG_Y["minta"], RETEG_Y["jelenseg"], RETEG_Y["erzes"]],
+              "port": [110, yj0 - 135, ee0 - 135]}
+    data = {"w": W, "h": H, "pw": PW, "ph": PH, "layers": layers, "nodes": out_nodes,
             "edges": [list(e) for e in sorted(edges)], "checkin": checkin}
     os.makedirs(WEB, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, indent=1)

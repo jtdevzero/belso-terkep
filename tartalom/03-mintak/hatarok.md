@@ -11,6 +11,8 @@ kapcsolatok:
   - neheztel
   - bunt
   - empatia
+  - konfliktuskerules
+  - asszertivitas
 kep: "kepek/hatarok.svg"
 allapot: vazlat
 ---
@@ -44,3 +46,5 @@ A határ nem önzés. A tiszteletteljes nem a kapcsolat része.
 - [[neheztel|Neheztelés]]
 - [[bunt|Bűntudat]]
 - [[empatia|Empátia]]
+- [[konfliktuskerules|Konfliktuskerülés]]
+- [[asszertivitas|Asszertivitás]]

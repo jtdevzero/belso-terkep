@@ -13,6 +13,7 @@ kapcsolatok:
   - perfekcionizmus
   - halogatas
   - onegyuttereze
+  - onertekeles
 kep: "kepek/belso-kritikus.svg"
 allapot: vazlat
 ---
@@ -48,3 +49,4 @@ A belső hang nem tény. Nem kell mindent elhinned, amit mond.
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[halogatas|Halogatás]]
 - [[onegyuttereze|Önegyüttérzés]]
+- [[onertekeles|Önértékelés]]

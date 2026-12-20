@@ -16,6 +16,8 @@ kapcsolatok:
   - kiegeses
   - perfekcionizmus
   - hatarok
+  - konfliktuskerules
+  - asszertivitas
 kep: "kepek/megfeleles-kenyszer.svg"
 allapot: vazlat
 ---
@@ -54,3 +56,5 @@ Nem kötelező mindenkinek tetszened. Az igazán fontos emberek akkor is szeretn
 - [[kiegeses|Kiégés]]
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[hatarok|Személyes határok]]
+- [[konfliktuskerules|Konfliktuskerülés]]
+- [[asszertivitas|Asszertivitás]]

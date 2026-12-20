@@ -10,6 +10,8 @@ kapcsolatok:
   - bosszu
   - megfeleles-kenyszer
   - hatarok
+  - megvetes
+  - konfliktuskerules
 kep: "kepek/neheztel.svg"
 allapot: vazlat
 ---
@@ -42,3 +44,5 @@ Nem kell mindent lenyelni. A kimondott sérelem kisebb teher, mint a hordozott.
 - [[bosszu|Bosszú]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[hatarok|Személyes határok]]
+- [[megvetes|Megvetés]]
+- [[konfliktuskerules|Konfliktuskerülés]]

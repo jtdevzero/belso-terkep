@@ -12,6 +12,9 @@ kapcsolatok:
   - sema
   - perfekcionizmus
   - onegyuttereze
+  - zavar
+  - megvetes
+  - onertekeles
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -46,3 +49,6 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[sema|Sémák]]
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[onegyuttereze|Önegyüttérzés]]
+- [[zavar|Zavar]]
+- [[megvetes|Megvetés]]
+- [[onertekeles|Önértékelés]]

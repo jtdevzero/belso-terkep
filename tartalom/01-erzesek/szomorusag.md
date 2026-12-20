@@ -14,6 +14,7 @@ kapcsolatok:
   - kiegeses
   - empatia
   - csalodas
+  - nosztalgia
 kep: "kepek/szomorusag.svg"
 allapot: vazlat
 ---
@@ -55,3 +56,4 @@ A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra
 - [[kiegeses|Kiégés]]
 - [[empatia|Empátia]]
 - [[csalodas|Csalódottság]]
+- [[nosztalgia|Nosztalgia]]

@@ -21,7 +21,9 @@ MOTIF = {
     "szorongas": "rings", "neheztel": "turn", "hala": "petals", "buszkeseg": "burst", "unalom": "waves",
     "remeny": "ember", "gyasz": "drops", "kiegeses": "fog", "empatia": "orbit", "megkonnyebbules": "pop",
     "csalodas": "drops", "perfekcionizmus": "constel", "hatarok": "balance", "halogatas": "waves",
-    "onegyuttereze": "petals",
+    "onegyuttereze": "petals", "kivancsisag": "burst", "csodalat": "pop", "nosztalgia": "waves",
+    "zavar": "hide", "tulterheltseg": "fog", "magabiztossag": "burst", "megvetes": "turn",
+    "konfliktuskerules": "turn", "asszertivitas": "balance", "onertekeles": "orbit",
 }
 
 

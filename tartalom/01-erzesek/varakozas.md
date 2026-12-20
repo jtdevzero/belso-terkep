@@ -14,6 +14,7 @@ kapcsolatok:
   - remeny
   - megkonnyebbules
   - csalodas
+  - kivancsisag
 kep: "kepek/varakozas.svg"
 allapot: vazlat
 ---
@@ -55,3 +56,4 @@ A várakozás lehet izgalom és szorongás is egyszerre. Mindkettő normális.
 - [[remeny|Remény]]
 - [[megkonnyebbules|Megkönnyebbülés]]
 - [[csalodas|Csalódottság]]
+- [[kivancsisag|Kíváncsiság]]
