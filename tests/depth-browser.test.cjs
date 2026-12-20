@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:375,height:667}]){
  const page=await browser.newPage({viewport,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -29,8 +29,8 @@ const path=require('node:path');
  await page.screenshot({path:'test-output/roots-'+viewport.width+'.png'});
  await page.locator('#dive').evaluate(e=>e.scrollTop=0);await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
  
- const worlds=['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia','szulo-kamasz'];
- assert.equal(await page.locator('#dive-world-pick option').count(),9);
+ const worlds=await page.evaluate(()=>window.TERKEP.temak.map(t=>t.id));
+ assert.equal(await page.locator('#dive-world-pick option').count(),worlds.length+1);
  for(const id of worlds){
    await page.locator('#dive-world-pick').selectOption(id);
    assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),id);
@@ -54,7 +54,7 @@ const path=require('node:path');
  await page.locator('#tour-end').click();assert.equal(await page.locator('.exhibit-tour').count(),0);await page.locator('#xd').click();
  await page.locator('#dive-world-pick').selectOption('');assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),'atlas');
  await page.locator('#bmuzeum').click();assert.ok(await page.locator('#museum-dialog').isVisible());
- for(const key of ['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia']){
+ for(const key of worlds){
   await page.locator('#lab-model').selectOption(key);const x=await page.locator('#lab-explanation').innerText();await page.locator('#lab-options button').nth(1).click();assert.notEqual(await page.locator('#lab-explanation').innerText(),x);
   await page.locator('#lab-stages button').last().click();assert.equal(await page.locator('#lab-stages button').last().getAttribute('aria-pressed'),'true');
   assert.ok(await page.locator('#lab-canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
@@ -87,8 +87,20 @@ const path=require('node:path');
  assert.equal(await page.locator('#universe-canvas').getAttribute('data-flying'),'false');
  assert.ok(await page.locator('#universe-canvas').evaluate(c=>{const gl=c.getContext('webgl'),px=new Uint8Array(4),colors=new Set();for(let x=1;x<8;x++)for(let y=1;y<8;y++){gl.readPixels(Math.floor(c.width*x/8),Math.floor(c.height*y/8),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);colors.add([...px].join(','));}return colors.size>8;}),'GPU gallery renders varied pixels');
  await page.screenshot({path:'test-output/room-'+viewport.width+'.png'});
+ assert.ok(await page.locator('#room-motion').isDisabled(),'reduced motion preference respected');
+ assert.equal(await page.locator('#universe-canvas').getAttribute('data-motion'),'false');
+ assert.ok(await page.locator('#universe-canvas').getAttribute('data-signature'));
+ await page.locator('#room-quality').selectOption('eco');await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.quality==='eco');
+ await page.locator('#room-quality').selectOption('full');await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.quality==='full');
+ await page.locator('#room-quality').selectOption('auto');
+ await page.locator('#room-depth-rail [data-level=gyoker]').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.mode==='links');
+ const filtered=await page.locator('#room-link-list button').count();assert.ok(filtered>0);await page.waitForFunction(n=>+document.getElementById('universe-canvas').dataset.links===n,filtered);
+ assert.ok(await page.locator('#room-link-list small').evaluateAll(ls=>ls.every(e=>e.textContent==='Gyökér')));
+ await page.locator('#room-depth-rail [data-level=gyoker]').click();await page.waitForFunction(n=>+document.getElementById('universe-canvas').dataset.links>n,filtered);
+ await page.locator('#room-form').click();
+
  const roomYaw=await page.locator('#universe-canvas').getAttribute('data-yaw');await page.locator('#room-right').click();await page.waitForFunction(y=>document.getElementById('universe-canvas').dataset.yaw!==y,roomYaw);
- await page.locator('#room-walk').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.camera==='walk');const pos=await page.locator('#universe-canvas').getAttribute('data-position');await page.locator('#room-walk-forward').click();await page.waitForFunction(x=>document.getElementById('universe-canvas').dataset.position!==x,pos);await page.screenshot({path:'test-output/room-walk-'+viewport.width+'.png'});
+ await page.locator('#room-walk').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.camera==='walk');assert.equal(await page.locator('#universe-canvas').getAttribute('data-cutaway'),'false');const pos=await page.locator('#universe-canvas').getAttribute('data-position');await page.locator('#room-walk-forward').click();await page.waitForFunction(x=>document.getElementById('universe-canvas').dataset.position!==x,pos);await page.screenshot({path:'test-output/room-walk-'+viewport.width+'.png'});
  await page.locator('#room-reset').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.camera==='orbit');
  await page.locator('#room-process').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.mode==='process');const processText=await page.locator('#room-process-text').innerText();await page.locator('#room-process-options button').nth(1).click();assert.notEqual(await page.locator('#room-process-text').innerText(),processText);await page.locator('#room-process-stages button').last().click();assert.equal(await page.locator('#room-process-stages button').last().getAttribute('aria-pressed'),'true');await page.screenshot({path:'test-output/room-process-'+viewport.width+'.png'});
  await page.locator('#room-links-mode').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.mode==='links');assert.equal(+await page.locator('#universe-canvas').getAttribute('data-links'),await page.locator('#room-link-list button').count());
@@ -105,14 +117,31 @@ const path=require('node:path');
  await page.locator('#bkid').click();assert.equal(await page.locator('#dive').isVisible(),false);await page.locator('#bkid').click();
  assert.deepEqual(errors,[]);await page.close();console.log('PASS',viewport);
  }
+ // Render one real WebGL representative from each architectural family, including new concepts.
+ const gallery=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});const galleryErrors=[];gallery.on('pageerror',e=>galleryErrors.push(e.message));
+ await gallery.goto(pathToFileURL(path.resolve('docs/index.html')).href);await gallery.locator('#w2').click();
+ const galleryIds=['fuggetlenedes','kibekules','felelem','orom','elengedes','szuloi-kimerultseg','identitas'],gallerySignatures=new Set();
+ for(const id of galleryIds){await gallery.evaluate(id=>window.__terkep.openNode(id,true),id);await gallery.locator('#room-enter').click();await gallery.waitForFunction(id=>document.getElementById('universe-canvas').dataset.concept===id,id);
+  assert.equal(await gallery.locator('#mind-room').getAttribute('data-renderer'),'webgl');gallerySignatures.add(await gallery.locator('#universe-canvas').getAttribute('data-signature'));assert.equal(await gallery.locator('#universe-canvas').getAttribute('data-cutaway'),'true');
+  await gallery.screenshot({path:'test-output/gallery11-'+id+'.png'});await gallery.locator('#room-close').click();await gallery.locator('#xd').click();
+ }
+ assert.equal(gallerySignatures.size,7);assert.deepEqual(galleryErrors,[]);await gallery.close();console.log('PASS seven rendered architectural families, including five new concepts');
  const flat=await browser.newPage({viewport:{width:390,height:844}});await flat.addInitScript(()=>{const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl'?null:orig.call(this,t,...a);};});
- await flat.goto(pathToFileURL(path.resolve('docs/index.html')).href);await flat.locator('#w2').click();assert.equal(await flat.evaluate(()=>window.__terkep.depth.renderer),'projected');assert.ok(await flat.locator('#dive-grid button').first().isVisible());await flat.waitForTimeout(150);assert.ok(await flat.locator('#dive-scene canvas').first().evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));await flat.locator('#dive-world-pick').selectOption('kapcsolatok');assert.equal(await flat.locator('#dive-stage').getAttribute('data-world'),'kapcsolatok');await flat.locator('#dive-down').click();assert.equal(await flat.locator('#dive-title').innerText(),'Jelenségek');await flat.screenshot({path:'test-output/software-390.png'});await flat.locator('#dive-grid button').first().click();await flat.locator('#room-enter').click();assert.equal(await flat.locator('#mind-room').getAttribute('data-renderer'),'projected');assert.equal(await flat.locator('#room-walk').isEnabled(),false);await flat.waitForFunction(()=>+document.getElementById('room-canvas').dataset.facets>1000);await flat.locator('#room-process').click();assert.ok(await flat.locator('#universe-process').isVisible());await flat.locator('#room-process-stages button').last().click();await flat.locator('#room-form').click();assert.ok(await flat.locator('#room-canvas').isVisible());await flat.screenshot({path:'test-output/room-fallback-390.png'});await flat.locator('#room-close').click();await flat.close();console.log('PASS no WebGL spatial fallback');
+ await flat.goto(pathToFileURL(path.resolve('docs/index.html')).href);await flat.locator('#w2').click();assert.equal(await flat.evaluate(()=>window.__terkep.depth.renderer),'projected');assert.ok(await flat.locator('#dive-grid button').first().isVisible());await flat.waitForTimeout(150);assert.ok(await flat.locator('#dive-scene canvas').first().evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));await flat.locator('#dive-world-pick').selectOption('kapcsolatok');assert.equal(await flat.locator('#dive-stage').getAttribute('data-world'),'kapcsolatok');await flat.locator('#dive-down').click();assert.equal(await flat.locator('#dive-title').innerText(),'Jelenségek');await flat.screenshot({path:'test-output/software-390.png'});await flat.locator('#dive-grid button').first().click();await flat.locator('#room-enter').click();assert.equal(await flat.locator('#mind-room').getAttribute('data-renderer'),'projected');assert.equal(await flat.locator('#room-walk').isEnabled(),false);await flat.waitForFunction(()=>+document.getElementById('room-canvas').dataset.facets>1000);await flat.locator('#room-links-mode').click();const choices=await flat.locator('#room-depth-rail button').evaluateAll(bs=>bs.map(b=>({id:b.dataset.level,n:parseInt(b.querySelector('small').textContent)})).filter(b=>b.n>0));assert.ok(choices.length);await flat.locator('#room-depth-rail [data-level='+choices[0].id+']').click();await flat.waitForFunction(n=>+document.getElementById('room-canvas').dataset.links===n,choices[0].n);await flat.locator('#room-process').click();assert.ok(await flat.locator('#universe-process').isVisible());await flat.locator('#room-process-stages button').last().click();await flat.locator('#room-form').click();assert.ok(await flat.locator('#room-canvas').isVisible());await flat.screenshot({path:'test-output/room-fallback-390.png'});await flat.locator('#room-close').click();await flat.close();console.log('PASS no WebGL spatial fallback');
  const cinematic=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});await cinematic.goto(pathToFileURL(path.resolve('docs/index.html')).href);await cinematic.locator('#w2').click();await cinematic.locator('#dive-world-pick').selectOption('energia');assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.flying),true);await cinematic.waitForFunction(()=>window.__terkep.depth.flying===false);await cinematic.locator('#dive-down').click();await cinematic.waitForFunction(()=>window.__terkep.depth.current===1);await cinematic.waitForFunction(()=>Math.abs(window.__terkep.depth.cameraDepth-1)<.01);assert.ok(await cinematic.locator('#dive-stage').evaluate(e=>parseFloat(e.style.getPropertyValue('--journey-progress'))>32));assert.equal(await cinematic.locator('#dive-title').innerText(),'Jelenségek');await cinematic.screenshot({path:'test-output/museum-journey.png'});
  const id=await cinematic.locator('#dive-grid button').first().getAttribute('data-node');await cinematic.locator('#dive-grid button').first().click();assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.focus),id);
  await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount>.95);assert.ok(await cinematic.locator('#concept-art').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
- await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#room-enter').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.flying==='false');await cinematic.screenshot({path:'test-output/room-cinematic.png'});await cinematic.locator('#room-close').click();await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
+ await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#room-enter').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.flying==='false');await cinematic.screenshot({path:'test-output/room-cinematic.png'});
+ const currentTime=+await cinematic.locator('#universe-canvas').getAttribute('data-animation-time');await cinematic.waitForFunction(t=>+document.getElementById('universe-canvas').dataset.animationTime>t,currentTime);
+ await cinematic.locator('#room-motion').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.motion==='false');
+ const paused=await cinematic.locator('#universe-canvas').getAttribute('data-draw');await cinematic.waitForTimeout(300);assert.equal(await cinematic.locator('#universe-canvas').getAttribute('data-draw'),paused);
+ await cinematic.locator('#room-motion').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.motion==='true');
+ await cinematic.locator('#room-links-mode').click();await cinematic.locator('#room-link-list button').first().click();assert.ok(await cinematic.locator('#room-route').isVisible());await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.flying==='false');
+ await cinematic.screenshot({path:'test-output/room-transition.png'});
+ await cinematic.locator('#room-close').click();await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
 
 
