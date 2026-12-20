@@ -40,6 +40,11 @@ A gyerek "rossz viselkedése" gyakran védekezés: a dac harc, a bújás menekü
 ## Tiniknek és fiatal felnőtteknek
 Nem vagy "gyenge", ha lefagysz, és nem vagy "rossz", ha kiabálsz. A tested védeni akart. Amit most tanulhatsz: észrevenni, és másik lépést választani.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Ha ijedős vagyok, a testem gyorsan reagál.
+- Mese: Habók, a medve, megijedt a nagy hangtól. A szíve nagyon dobogott. Volt, hogy elszaladt volna, volt, hogy lefagyott, és volt, hogy dühösen morgott. Az anyukája azt mondta: 'A tested vigyáz rád. Vegyünk együtt három lassú levegőt.' Habók megnyugodott.
+- Együtt: Mutassátok meg egymásnak: hogyan néz ki, amikor megijedtek? Aztán vegyetek együtt három lassú levegőt, mintha egy lufit fújnátok fel, és nagyon lassan engednétek ki.
+
 ## Hová vezet tovább?
 - [[idegrendszer|Az idegrendszer és a biztonság érzete]]
 - [[felelem|Félelem]]

@@ -39,6 +39,11 @@ A gyereknek a kimaradás, a nem hívták meg ugyanúgy fájhat. Ne kicsinyítsd 
 ## Tiniknek és fiatal felnőtteknek
 Nem kellesz mindenkinek, és ez nem jelenti, hogy értéktelen vagy. Attól, hogy valaki nemet mond, még nem ő dönti el, mennyit érsz.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Néha nem hívnak játszani, és az szomorú.
+- Mese: Pötty, a sün, látta, hogy a többiek a homokozóban játszanak, de őt nem hívták. Összeszorult a pocakja. Anyukája megölelte, és azt mondta: 'Látom, hogy ez rossz érzés.' Aztán Pötty elment, és megkérdezte a kis Habókot: 'Építünk együtt valamit?' Habók igent mondott.
+- Együtt: Beszélgessetek róla, mikor maradtál ki valamiből, és hogyan esett jól. Aztán gondoljatok ki együtt egy mondatot, amivel legközelebb meg tudod kérdezni: 'Játszhatok veletek?'
+
 ## Hová vezet tovább?
 - [[szegyen]]
 - [[magany]]

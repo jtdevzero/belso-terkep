@@ -217,9 +217,9 @@ window.TERKEP = {
     "csodalat",
     "magabiztossag",
     "asszertivitas",
-    "magany",
     "alapszuksegletek",
     "koragi-kotodes",
+    "magany",
     "sebezhetoseg",
     "hovatartozas"
    ],
@@ -259,9 +259,9 @@ window.TERKEP = {
     "megvetes",
     "asszertivitas",
     "stresszvalasz",
+    "erzelmi-tanulas",
     "idegrendszer",
-    "meglepetes",
-    "erzelmi-tanulas"
+    "meglepetes"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -301,20 +301,20 @@ window.TERKEP = {
     "zavar",
     "tulterheltseg",
     "konfliktuskerules",
-    "bosszu",
-    "idegrendszer",
-    "koragi-kotodes",
-    "sebezhetoseg",
-    "duh",
-    "bunt",
     "kontroll",
-    "alapszuksegletek",
-    "tarsas-szorongas",
+    "duh",
+    "felteketenyseg",
+    "bizalom",
     "stresszvalasz",
     "meglepetes",
+    "bosszu",
+    "koragi-kotodes",
     "irigyseg",
-    "bizalom",
-    "felteketenyseg"
+    "alapszuksegletek",
+    "sebezhetoseg",
+    "tarsas-szorongas",
+    "idegrendszer",
+    "bunt"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -427,9 +427,9 @@ window.TERKEP = {
     "empatia",
     "csalodas",
     "nosztalgia",
-    "erzelmi-tanulas",
     "elutasitas",
-    "irigyseg"
+    "irigyseg",
+    "erzelmi-tanulas"
    ],
    "kep": "kepek/szomorusag.svg",
    "allapot": "vazlat",
@@ -704,6 +704,11 @@ window.TERKEP = {
    "tedd": "Nevezd meg: 'ez az elutasítás fájdalma'. Írd le külön, mi történt, és mit mond ez rólad szerinted. Utána kérdezd meg, mit mondanál egy barátodnak ugyanebben a helyzetben.",
    "szulo": "A gyereknek a kimaradás, a nem hívták meg ugyanúgy fájhat. Ne kicsinyítsd le: 'ez tényleg rossz érzés'. Utána lehet közösen keresni a következő lépést.",
    "tini": "Nem kellesz mindenkinek, és ez nem jelenti, hogy értéktelen vagy. Attól, hogy valaki nemet mond, még nem ő dönti el, mennyit érsz.",
+   "gy": {
+    "mondat": "Néha nem hívnak játszani, és az szomorú.",
+    "mese": "Pötty, a sün, látta, hogy a többiek a homokozóban játszanak, de őt nem hívták. Összeszorult a pocakja. Anyukája megölelte, és azt mondta: 'Látom, hogy ez rossz érzés.' Aztán Pötty elment, és megkérdezte a kis Habókot: 'Építünk együtt valamit?' Habók igent mondott.",
+    "egyutt": "Beszélgessetek róla, mikor maradtál ki valamiből, és hogyan esett jól. Aztán gondoljatok ki együtt egy mondatot, amivel legközelebb meg tudod kérdezni: 'Játszhatok veletek?'"
+   },
    "x": 2213,
    "y": 571,
    "r": 14,
@@ -722,8 +727,8 @@ window.TERKEP = {
     "orom",
     "hatarok",
     "hala",
-    "sebezhetoseg",
-    "hovatartozas"
+    "hovatartozas",
+    "sebezhetoseg"
    ],
    "kep": "kepek/empatia.svg",
    "allapot": "vazlat",
@@ -864,8 +869,8 @@ window.TERKEP = {
     "bizalom",
     "szerelem",
     "empatia",
-    "ertekek",
-    "buszkeseg"
+    "buszkeseg",
+    "ertekek"
    ],
    "kep": "kepek/hala.svg",
    "allapot": "vazlat",
@@ -958,8 +963,8 @@ window.TERKEP = {
     "szomorusag",
     "perfekcionizmus",
     "tulterheltseg",
-    "idegrendszer",
-    "stresszvalasz"
+    "stresszvalasz",
+    "idegrendszer"
    ],
    "kep": "kepek/kiegeses.svg",
    "allapot": "ellenorzendo",
@@ -1082,12 +1087,12 @@ window.TERKEP = {
     "unalom",
     "gyasz",
     "nosztalgia",
+    "idegrendszer",
+    "elutasitas",
     "fomo",
     "sebezhetoseg",
-    "elutasitas",
-    "koragi-kotodes",
     "hovatartozas",
-    "idegrendszer"
+    "koragi-kotodes"
    ],
    "kep": "kepek/magany.svg",
    "allapot": "vazlat",
@@ -1300,6 +1305,11 @@ window.TERKEP = {
    "tedd": "Ne az legyen a kérdés, melyik \"típus\" vagy. Inkább: ebben a helyzetben mit tett a testem, és mit védett? Ha észreveszed, egy lassú kilégzés és egy rövid szünet már teret ad a választásnak. Ha a stresszreakciók tartósak vagy elborítanak, érdemes szakemberrel beszélni.",
    "szulo": "A gyerek \"rossz viselkedése\" gyakran védekezés: a dac harc, a bújás menekülés, a lemerevedés lefagyás, a túlzott jóság megfelelés. Előbb nyugtasd meg, aztán magyarázz.",
    "tini": "Nem vagy \"gyenge\", ha lefagysz, és nem vagy \"rossz\", ha kiabálsz. A tested védeni akart. Amit most tanulhatsz: észrevenni, és másik lépést választani.",
+   "gy": {
+    "mondat": "Ha ijedős vagyok, a testem gyorsan reagál.",
+    "mese": "Habók, a medve, megijedt a nagy hangtól. A szíve nagyon dobogott. Volt, hogy elszaladt volna, volt, hogy lefagyott, és volt, hogy dühösen morgott. Az anyukája azt mondta: 'A tested vigyáz rád. Vegyünk együtt három lassú levegőt.' Habók megnyugodott.",
+    "egyutt": "Mutassátok meg egymásnak: hogyan néz ki, amikor megijedtek? Aztán vegyetek együtt három lassú levegőt, mintha egy lufit fújnátok fel, és nagyon lassan engednétek ki."
+   },
    "x": 1613,
    "y": 426,
    "r": 14,
@@ -1326,8 +1336,8 @@ window.TERKEP = {
     "sebezhetoseg",
     "elutasitas",
     "erzelmi-tanulas",
-    "hovatartozas",
-    "tarsas-szorongas"
+    "tarsas-szorongas",
+    "hovatartozas"
    ],
    "kep": "kepek/szegyen.svg",
    "allapot": "vazlat",
@@ -1446,9 +1456,9 @@ window.TERKEP = {
     "kiegeses",
     "szorongas",
     "halogatas",
-    "idegrendszer",
-    "fomo",
     "stresszvalasz",
+    "fomo",
+    "idegrendszer",
     "kontroll"
    ],
    "kep": "kepek/tulterheltseg.svg",
@@ -1603,8 +1613,8 @@ window.TERKEP = {
     "bunt",
     "unalom",
     "tulterheltseg",
-    "stresszvalasz",
     "kontroll",
+    "stresszvalasz",
     "idegrendszer"
    ],
    "kep": "kepek/halogatas.svg",
@@ -1696,9 +1706,9 @@ window.TERKEP = {
     "felteketenyseg",
     "sema",
     "szeretetnyelvek",
-    "alapszuksegletek",
+    "koragi-kotodes",
     "magany",
-    "koragi-kotodes"
+    "alapszuksegletek"
    ],
    "kep": "kepek/kotodesi-stilusok.svg",
    "allapot": "ellenorzendo",
@@ -1734,12 +1744,12 @@ window.TERKEP = {
     "hatarok",
     "konfliktuskerules",
     "asszertivitas",
-    "alapszuksegletek",
-    "hovatartozas",
     "undor",
-    "stresszvalasz",
+    "alapszuksegletek",
+    "erzelmi-tanulas",
+    "hovatartozas",
     "gyozelmi-mamor",
-    "erzelmi-tanulas"
+    "stresszvalasz"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -1768,8 +1778,8 @@ window.TERKEP = {
     "megbanas",
     "perfekcionizmus",
     "onertekeles",
-    "erzelmi-tanulas",
-    "sebezhetoseg"
+    "sebezhetoseg",
+    "erzelmi-tanulas"
    ],
    "kep": "kepek/onegyuttereze.svg",
    "allapot": "ellenorzendo",
@@ -1801,10 +1811,10 @@ window.TERKEP = {
     "magabiztossag",
     "asszertivitas",
     "alapszuksegletek",
-    "fomo",
     "elutasitas",
-    "hovatartozas",
-    "tarsas-szorongas"
+    "fomo",
+    "tarsas-szorongas",
+    "hovatartozas"
    ],
    "kep": "kepek/onertekeles.svg",
    "allapot": "ellenorzendo",
@@ -1866,8 +1876,8 @@ window.TERKEP = {
     "igazsagerzet",
     "szorongas",
     "onertekeles",
-    "koragi-kotodes",
-    "alapszuksegletek"
+    "alapszuksegletek",
+    "koragi-kotodes"
    ],
    "kep": "kepek/sema.svg",
    "allapot": "ellenorzendo",
@@ -2016,8 +2026,8 @@ window.TERKEP = {
     "konfliktuskerules",
     "tarsas-szorongas",
     "fomo",
-    "elutasitas",
-    "alapszuksegletek"
+    "alapszuksegletek",
+    "elutasitas"
    ],
    "kep": "kepek/hovatartozas.svg",
    "allapot": "vazlat",
@@ -2140,8 +2150,8 @@ window.TERKEP = {
     "magany",
     "onegyuttereze",
     "empatia",
-    "elutasitas",
-    "tarsas-szorongas"
+    "tarsas-szorongas",
+    "elutasitas"
    ],
    "kep": "kepek/sebezhetoseg.svg",
    "allapot": "vazlat",

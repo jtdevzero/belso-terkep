@@ -155,6 +155,7 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
   <h2>Összes csillag</h2>
   <p style="font-size:13.5px;color:var(--mute);margin:0">Billentyűzettel és képernyőolvasóval is böngészhető lista.</p>
   <p class="jel"><b>Jelek:</b> kör = érzés, gyűrűs kör = jelenség, nyolcágú csillag = minta, hatágú csillag = gyökér. Lent a gyökerek, fent a minták: lefelé haladva a mélyebb okok felé mész.</p>
+  <input id="lsearch" type="search" placeholder="Keress: pl. szégyen, határ, alvás…" aria-label="Keresés a csillagok között" style="width:100%;box-sizing:border-box;font:15px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;margin-top:10px">
   <div id="llist"></div>
 </aside>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
@@ -492,8 +493,13 @@ document.getElementById('bstyle').onclick=()=>{ sp.classList.toggle('open'); };
 document.getElementById('xstyle').onclick=()=>sp.classList.remove('open');
 const lp=document.getElementById('listp'), ll=document.getElementById('llist');
 (function(){ const groups=[['erzes','Érzések'],['jelenseg','Jelenségek'],['minta','Minták'],['gyoker','Gyökerek']];
-  ll.innerHTML=groups.map(([k,t])=>`<h3>${t}</h3><div class="chips">${[...D.nodes].filter(n=>n.reteg===k).sort((a,b)=>a.cim.localeCompare(b.cim,'hu')).map(n=>`<button class="chip" data-go="${n.id}"><i style="background:${n.szin}"></i>${n.cim}</button>`).join('')}</div>`).join('');
-  ll.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); lp.classList.remove('open'); }); })();
+  const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const hay={}; D.nodes.forEach(n=>hay[n.id]=norm([n.cim,n.megfogo,n.mi].join(' ')));
+  function render(q){ q=norm(q.trim()); let any=false;
+    ll.innerHTML=groups.map(([k,t])=>{ const ns=[...D.nodes].filter(n=>n.reteg===k&&(!q||hay[n.id].includes(q))).sort((a,b)=>a.cim.localeCompare(b.cim,'hu')); if(!ns.length) return ''; any=true;
+      return `<h3>${t}</h3><div class="chips">${ns.map(n=>`<button class="chip" data-go="${n.id}"><i style="background:${n.szin}"></i>${n.cim}</button>`).join('')}</div>`; }).join('')||'<p style="font-size:14px;color:var(--mute)">Nincs találat. Próbálj rövidebb szót.</p>';
+    ll.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); lp.classList.remove('open'); }); }
+  const s=document.getElementById('lsearch'); s.addEventListener('input',()=>render(s.value)); render(''); })();
 (function(){ const box=document.getElementById('layers'); const L=[[null,'Mind'],['minta','Minták'],['jelenseg','Jelenségek'],['erzes','Érzések'],['gyoker','Gyökerek']];
   box.innerHTML=L.map(([k,t])=>`<button data-l="${k||''}" aria-pressed="${k===null}">${t}</button>`).join('');
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ lay=b.dataset.l||null; box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); }); })();
