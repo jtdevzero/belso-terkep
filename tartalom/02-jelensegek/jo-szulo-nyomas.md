@@ -13,6 +13,10 @@ kapcsolatok:
   - onegyuttereze
   - megfeleles-kenyszer
   - sema
+  - iskolai-nyomas
+  - kepernyoido-es-figyelem
+  - testverfeltekenyseg
+  - szulo-valas-es-kapcsolat
 kep: "kepek/jo-szulo-nyomas.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +52,7 @@ Ha úgy érzed, a szüleid elvárásai túl nagyok, lehet, hogy ők is egy ilyen
 - [[onegyuttereze]]
 - [[megfeleles-kenyszer]]
 - [[sema]]
+- [[iskolai-nyomas|Iskolai nyomás]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
+- [[testverfeltekenyseg|Testvérféltékenység]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

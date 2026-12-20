@@ -13,6 +13,7 @@ kapcsolatok:
   - zavar
   - kivancsisag
   - magabiztossag
+  - testkep-es-onkep
 kep: "kepek/identitas.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Nem kell most mindent tudnod magadról. A „még nem tudom” teljes értékű 
 - [[zavar]]
 - [[kivancsisag]]
 - [[magabiztossag]]
+- [[testkep-es-onkep|Testkép és önkép]]

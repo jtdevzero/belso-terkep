@@ -13,6 +13,7 @@ kapcsolatok:
   - onertekeles
   - szuloi-kimerultseg
   - jo-szulo-nyomas
+  - testkep-es-onkep
 kep: "kepek/onegyuttereze.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Az önegyüttérzés nem kifogáskeresés. Ez az alap, amelyről újra lehet ind
 - [[onertekeles|Önértékelés]]
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[testkep-es-onkep|Testkép és önkép]]

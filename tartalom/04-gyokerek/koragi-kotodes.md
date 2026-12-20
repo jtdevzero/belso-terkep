@@ -14,6 +14,8 @@ kapcsolatok:
 - belso-kritikus
 - erzelmi-tanulas
 - fuggetlenedes
+- testverfeltekenyseg
+- szulo-valas-es-kapcsolat
 kep: "kepek/koragi-kotodes.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +52,5 @@ Hogy mit kaptál vagy mit nem, nem a te hibád. Hogy mit kezdesz vele felnőttk�
 - [[belso-kritikus]]
 - [[erzelmi-tanulas]]
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
+- [[testverfeltekenyseg|Testvérféltékenység]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

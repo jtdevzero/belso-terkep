@@ -15,6 +15,8 @@ kapcsolatok:
 - sema
 - hovatartozas
 - hangulatingadozas
+- testverfeltekenyseg
+- szulo-valas-es-kapcsolat
 kep: "kepek/alapszuksegletek.svg"
 allapot: ellenorzendo
 ---
@@ -51,3 +53,5 @@ Amit nagyon erősen akarsz vagy amitől nagyon felhúzod magad, az gyakran egy s
 - [[sema]]
 - [[hovatartozas]]
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
+- [[testverfeltekenyseg|Testvérféltékenység]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

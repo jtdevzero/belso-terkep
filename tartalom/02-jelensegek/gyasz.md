@@ -11,6 +11,8 @@ kapcsolatok:
   - bizalom
   - nosztalgia
   - elengedes
+  - vesztes-beletorodes
+  - szulo-valas-es-kapcsolat
 kep: "kepek/gyasz.svg"
 allapot: ellenorzendo
 ---
@@ -49,3 +51,5 @@ A gyász mindenkinél másképp néz ki. Nem kell 'jól lenned', és nem vagy eg
 - [[bizalom|Bizalom és szeretet]]
 - [[nosztalgia|Nosztalgia]]
 - [[elengedes|Elengedés]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

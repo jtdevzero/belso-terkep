@@ -16,6 +16,8 @@ kapcsolatok:
   - tarsas-szorongas
   - szorongas-formak
   - hangulatingadozas
+  - alvas-es-hangulat
+  - iskolai-nyomas
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -54,3 +56,5 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[tarsas-szorongas|Társas szorongás]]
 - [[szorongas-formak|A szorongás különböző formái]]
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
+- [[alvas-es-hangulat|Alvás és hangulat]]
+- [[iskolai-nyomas|Iskolai nyomás]]

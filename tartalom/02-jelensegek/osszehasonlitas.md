@@ -13,6 +13,9 @@ kapcsolatok:
   - identitas
   - hala
   - magabiztossag
+  - testkep-es-onkep
+  - kepernyoido-es-figyelem
+  - testverfeltekenyseg
 kep: "kepek/osszehasonlitas.svg"
 allapot: ellenorzendo
 ---
@@ -53,3 +56,6 @@ Amit mások mutatnak, nem az egész élet. Ha egy fiók miatt rendszeresen rossz
 - [[identitas]]
 - [[hala]]
 - [[magabiztossag]]
+- [[testkep-es-onkep|Testkép és önkép]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
+- [[testverfeltekenyseg|Testvérféltékenység]]

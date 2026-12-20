@@ -15,6 +15,7 @@ kapcsolatok:
 - bizalom
 - konfliktuskerules
 - identitas
+- baratsag-es-kirekesztes
 kep: "kepek/hovatartozas.svg"
 allapot: vazlat
 ---
@@ -51,3 +52,4 @@ A valódi hovatartozás nem 'mindenkinek tetszeni'. Inkább megtalálni azokat, 
 - [[bizalom]]
 - [[konfliktuskerules]]
 - [[identitas|Identitás keresése]]
+- [[baratsag-es-kirekesztes|Barátság és kirekesztés]]

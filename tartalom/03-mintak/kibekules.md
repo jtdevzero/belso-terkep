@@ -14,6 +14,7 @@ kapcsolatok:
   - fuggetlenedes
   - megallas
   - hala
+  - vesztes-beletorodes
 kep: "kepek/kibekules.svg"
 allapot: ellenorzendo
 ---
@@ -55,3 +56,4 @@ Nem kell kivárnod, hogy a másik lépjen. Egy „sajnálom, szeretnék beszéln
 - [[fuggetlenedes]]
 - [[megallas]]
 - [[hala]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]

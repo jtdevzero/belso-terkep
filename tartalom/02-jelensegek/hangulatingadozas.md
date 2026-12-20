@@ -13,6 +13,7 @@ kapcsolatok:
   - szorongas
   - alapszuksegletek
   - stresszvalasz
+  - alvas-es-hangulat
 kep: "kepek/hangulatingadozas.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Nem vagy „túl érzékeny”. Ilyenkor az érzések tényleg erősebbek lehetn
 - [[szorongas]]
 - [[alapszuksegletek]]
 - [[stresszvalasz]]
+- [[alvas-es-hangulat|Alvás és hangulat]]

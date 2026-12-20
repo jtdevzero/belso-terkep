@@ -13,6 +13,7 @@ kapcsolatok:
   - jo-szulo-nyomas
   - stresszvalasz
   - magany
+  - szulo-valas-es-kapcsolat
 kep: "kepek/szuloi-kimerultseg.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Ha a szüleid fáradtnak, ingerlékenynek tűnnek, az ritkán rólad szól, és 
 - [[jo-szulo-nyomas]]
 - [[stresszvalasz]]
 - [[magany]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

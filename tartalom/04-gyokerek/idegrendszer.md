@@ -15,6 +15,8 @@ kapcsolatok:
 - halogatas
 - stresszvalasz
 - hangulatingadozas
+- alvas-es-hangulat
+- kepernyoido-es-figyelem
 kep: "kepek/idegrendszer.svg"
 allapot: ellenorzendo
 ---
@@ -52,3 +54,5 @@ Ha leblokkolsz vagy elönt valami, az nem gyengeség. A tested védeni akart. El
 - [[halogatas]]
 - [[stresszvalasz|Stresszválaszok]]
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
+- [[alvas-es-hangulat|Alvás és hangulat]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]

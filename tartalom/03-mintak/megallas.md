@@ -15,6 +15,8 @@ kapcsolatok:
 - konfliktuskerules
 - erzelmi-tanulas
 - kibekules
+- alvas-es-hangulat
+- kepernyoido-es-figyelem
 kep: "kepek/megallas.svg"
 allapot: vazlat
 ---
@@ -52,3 +54,5 @@ Nem kell tökéletesnek lenned, és nem baj, ha nem sikerül. Már az is előrel
 - [[konfliktuskerules]]
 - [[erzelmi-tanulas]]
 - [[kibekules|Konfliktus utáni kibékülés]]
+- [[alvas-es-hangulat|Alvás és hangulat]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]

@@ -10,6 +10,7 @@ kapcsolatok:
   - meglepetes
   - csodalat
   - identitas
+  - kepernyoido-es-figyelem
 kep: "kepek/kivancsisag.svg"
 allapot: vazlat
 ---
@@ -47,3 +48,4 @@ A kíváncsiság nem időpazarlás. Az új irányok többnyire innen indulnak.
 - [[meglepetes|Meglepetés]]
 - [[csodalat|Csodálat]]
 - [[identitas|Identitás keresése]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]

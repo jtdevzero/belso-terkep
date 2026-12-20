@@ -13,6 +13,7 @@ kapcsolatok:
   - megkonnyebbules
   - bunt
   - remeny
+  - vesztes-beletorodes
 kep: "kepek/elengedes.svg"
 allapot: ellenorzendo
 ---
@@ -53,3 +54,4 @@ Elengedni nem gyengeség. Lehet lassan, részekben is. Ha valami nagyon nyomaszt
 - [[megkonnyebbules]]
 - [[bunt]]
 - [[remeny]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]

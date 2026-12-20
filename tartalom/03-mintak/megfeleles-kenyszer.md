@@ -19,6 +19,8 @@ kapcsolatok:
   - konfliktuskerules
   - asszertivitas
   - jo-szulo-nyomas
+  - testkep-es-onkep
+  - iskolai-nyomas
 kep: "kepek/megfeleles-kenyszer.svg"
 allapot: vazlat
 ---
@@ -60,3 +62,5 @@ Nem kötelező mindenkinek tetszened. Az igazán fontos emberek akkor is szeretn
 - [[konfliktuskerules|Konfliktuskerülés]]
 - [[asszertivitas|Asszertivitás]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[testkep-es-onkep|Testkép és önkép]]
+- [[iskolai-nyomas|Iskolai nyomás]]

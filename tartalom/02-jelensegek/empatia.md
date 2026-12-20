@@ -11,6 +11,7 @@ kapcsolatok:
   - hatarok
   - hala
   - kibekules
+  - baratsag-es-kirekesztes
 kep: "kepek/empatia.svg"
 allapot: vazlat
 ---
@@ -49,3 +50,4 @@ Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia rés
 - [[hatarok|Személyes határok]]
 - [[hala|Hála]]
 - [[kibekules|Konfliktus utáni kibékülés]]
+- [[baratsag-es-kirekesztes|Barátság és kirekesztés]]

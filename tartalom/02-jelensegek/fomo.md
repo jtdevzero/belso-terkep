@@ -14,6 +14,7 @@ kapcsolatok:
 - szorongas
 - unalom
 - osszehasonlitas
+- kepernyoido-es-figyelem
 kep: "kepek/fomo.svg"
 allapot: vazlat
 ---
@@ -50,3 +51,4 @@ Amit mások feltesznek, a legjobb húsz másodpercük. Nem kell mindent látnod 
 - [[szorongas]]
 - [[unalom]]
 - [[osszehasonlitas|Összehasonlítás]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
