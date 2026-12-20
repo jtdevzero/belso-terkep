@@ -29,8 +29,8 @@ const path=require('node:path');
  await page.screenshot({path:'test-output/roots-'+viewport.width+'.png'});
  await page.locator('#dive').evaluate(e=>e.scrollTop=0);await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
  
- const worlds=['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia'];
- assert.equal(await page.locator('#dive-world-pick option').count(),8);
+ const worlds=await page.evaluate(()=>window.TERKEP.temak.map(t=>t.id));
+ assert.equal(await page.locator('#dive-world-pick option').count(),worlds.length+1);
  for(const id of worlds){
    await page.locator('#dive-world-pick').selectOption(id);
    assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),id);
@@ -54,7 +54,7 @@ const path=require('node:path');
  await page.locator('#tour-end').click();assert.equal(await page.locator('.exhibit-tour').count(),0);await page.locator('#xd').click();
  await page.locator('#dive-world-pick').selectOption('');assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),'atlas');
  await page.locator('#bmuzeum').click();assert.ok(await page.locator('#museum-dialog').isVisible());
- for(const key of ['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia']){
+ for(const key of worlds){
   await page.locator('#lab-model').selectOption(key);const x=await page.locator('#lab-explanation').innerText();await page.locator('#lab-options button').nth(1).click();assert.notEqual(await page.locator('#lab-explanation').innerText(),x);
   await page.locator('#lab-stages button').last().click();assert.equal(await page.locator('#lab-stages button').last().getAttribute('aria-pressed'),'true');
   assert.ok(await page.locator('#lab-canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
