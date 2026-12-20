@@ -51,3 +51,15 @@ assert.equal(works.size,window.TERKEP.nodes.length);assert.equal(seeds.size,work
 assert.ok(S.sculptureGeometry('orbit',0,24,6).length<S.sculptureGeometry('orbit',0).length);
 for(const t of window.TERKEP.temak)assert.ok(t.seta.length>1&&t.seta.every(id=>window.TERKEP.nodes.some(n=>n.id===id)));
 console.log('PASS: unique concept exhibits, adaptive geometry and all curated walks');
+
+const L=require('../docs/living-psychology.js'),ids=new Set(window.TERKEP.nodes.map(n=>n.id));
+assert.equal(Object.keys(L.MODELS).length,7);
+for(const [id,m] of Object.entries(L.MODELS)){
+ assert.ok(S.WORLDS[id]&&m.options.length===2&&m.stages.length===3);
+ for(const step of m.stages)assert.ok(ids.has(step.id)&&step.texts.length===2&&step.texts.every(t=>t.length>10));
+}
+assert.deepEqual(L.cleanRoute(['bizalom','bizalom','unknown','duh',null],ids),['bizalom','duh']);
+assert.equal(L.cleanRoute([...ids],ids).length,8);
+assert.deepEqual(L.cleanRoute(null,ids),[]);
+for(let layer=0;layer<4;layer++){const c=S.materialShade([.4,.6,.8],layer,{x:0,y:0,z:0},{x:1,y:0,z:0},{x:0,y:1,z:0});assert.ok(c.every(v=>Number.isFinite(v)&&v>=0&&v<=1));}
+console.log('PASS: seven teaching models, 42 stage/variant explanations, valid concept references, route safeguards and four material families');

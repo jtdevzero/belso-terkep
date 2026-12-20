@@ -1,6 +1,6 @@
 // Verzió: minden kiadásnál emeld, hogy a régi gyorsítótár törlődjön.
-const V = 'bt-v6';
-const MAG = ['./', 'index.html', 'data.js', 'depth-3d.js?v=6', 'manifest.webmanifest', 'ikon-192.png'];
+const V = 'bt-v7';
+const MAG = ['./', 'index.html', 'data.js', 'depth-3d.js?v=7', 'living-psychology.js?v=7', 'manifest.webmanifest', 'ikon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(MAG)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -12,5 +12,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; })));
   }
 });
+
 
 

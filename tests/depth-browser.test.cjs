@@ -52,6 +52,20 @@ const path=require('node:path');
  await page.screenshot({path:'test-output/tour-'+viewport.width+'.png'});
  await page.locator('#tour-end').click();assert.equal(await page.locator('.exhibit-tour').count(),0);await page.locator('#xd').click();
  await page.locator('#dive-world-pick').selectOption('');assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),'atlas');
+ await page.locator('#bmuzeum').click();assert.ok(await page.locator('#museum-dialog').isVisible());
+ for(const key of ['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia']){
+  await page.locator('#lab-model').selectOption(key);const x=await page.locator('#lab-explanation').innerText();await page.locator('#lab-options button').nth(1).click();assert.notEqual(await page.locator('#lab-explanation').innerText(),x);
+  await page.locator('#lab-stages button').last().click();assert.equal(await page.locator('#lab-stages button').last().getAttribute('aria-pressed'),'true');
+  assert.ok(await page.locator('#lab-canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
+ }
+ await page.screenshot({path:'test-output/lab-'+viewport.width+'.png'});
+ await page.locator('#museum-route-tab').click();await page.locator('#custom-search').fill('bizalom');await page.locator('#custom-pick').selectOption('bizalom');await page.locator('#custom-add').click();await page.locator('#custom-search').fill('düh');await page.locator('#custom-pick').selectOption('duh');await page.locator('#custom-add').click();
+ assert.equal(await page.locator('#custom-list li').count(),2);await page.locator('#custom-list li').last().getByRole('button',{name:'Düh feljebb'}).click();assert.equal(await page.locator('#custom-list li strong').first().innerText(),'Düh');
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bt_custom_route'))),['duh','bizalom']);await page.screenshot({path:'test-output/custom-'+viewport.width+'.png'});
+ await page.locator('#custom-start').click();assert.equal(await page.locator('#detail h2').innerText(),'Düh');await page.locator('#tour-next').click();assert.equal(await page.locator('#detail h2').innerText(),'Bizalom és szeretet');await page.locator('#tour-end').click();await page.locator('#xd').click();
+ await page.locator('#bmuzeum').click();await page.locator('#museum-full').click();assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('museum-view')));await page.screenshot({path:'test-output/immersive-'+viewport.width+'.png'});
+ await page.locator('#bmuzeum').click();assert.ok(await page.locator('body').evaluate(e=>!e.classList.contains('museum-view')));
+
  await page.locator('#dive-rail button').first().click();
  await page.locator('#bview').click();assert.equal(await page.locator('#dive').isVisible(),false);await page.locator('#bview').click();assert.ok(await page.locator('#dive').isVisible());
  await page.locator('#blist').click();await page.locator('#lsearch').fill('szegyen');assert.ok(await page.locator('#llist button').count()>0);await page.locator('#xlist').click();
@@ -67,5 +81,6 @@ const path=require('node:path');
  await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
 
