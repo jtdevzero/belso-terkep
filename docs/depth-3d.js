@@ -45,8 +45,8 @@ function sculpturePoint(pattern,layer,t,side,track=1){
  return {x:x+Math.sin(a*2+layer)*.18,y:y*Math.cos(tilt)-base.z*Math.sin(tilt)*.48,
  z:layer*STEP+2.6+y*Math.sin(tilt)+base.z*Math.cos(tilt)+Math.sin(b)*r+weave*.26};
 }
-function sculptureGeometry(pattern,layer){
- const out=[],segments=48,sides=8;
+function sculptureGeometry(pattern,layer,segments=48,sides=8){
+ const out=[];
  // Facets are given physical normals so the highlight is coherent, not random.
  const sub=(a,b)=>[a.x-b.x,a.y-b.y,a.z-b.z];
  const shade=(a,b,c)=>{const u=sub(b,a),v=sub(c,a),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n)||1;
@@ -59,6 +59,44 @@ function sculptureGeometry(pattern,layer){
  return out;
 }
 function journeyCamera(z){const p=clamp((z+DIST)/STEP,0,3),phase=p%1,s=Math.sin(phase*Math.PI);return{x:Math.sin(p*Math.PI)*.34*s,y:Math.sin(phase*Math.PI*2)*.13*s,zoom:1-.12*s};}
+
+// Deterministic exhibit geometry. Family denotes exploration layer; variations
+// identify a concept, not its seriousness, diagnosis or psychological ranking.
+function conceptSeed(id){let h=2166136261;for(const c of String(id)){h=Math.imul(h^c.charCodeAt(0),16777619);}return h>>>0;}
+function conceptMesh(id,layer,res=16){
+ const seed=conceptSeed(id),a=hash(seed),b=hash(seed+17),lobes=3+Math.floor(hash(seed+23)*5),tilt=(a-.5)*1.5;
+ const out=[],sides=Math.max(6,Math.round(res/2));
+ function shape(u,v){
+  const t=u*Math.PI*2,p=v*Math.PI*2;let x,y,z;
+  if(layer===0){const lat=p/2,r=.70+.24*Math.cos(t*lobes+lat*3)*Math.sin(lat)**2+.13*b;x=r*Math.sin(lat)*Math.cos(t);y=r*Math.cos(lat);z=r*Math.sin(lat)*Math.sin(t);}
+  else if(layer===1){const rr=.63+.12*Math.cos(lobes*t)+(.22+.07*b)*Math.cos(p);x=rr*Math.cos(t);y=rr*Math.sin(t);z=(.22+.07*b)*Math.sin(p)+.16*Math.sin(t*lobes+a*6);}
+  else if(layer===2){const rr=.59+.22*Math.cos(t*2+a*6)+.19*Math.cos(p);x=rr*Math.cos(t);y=rr*Math.sin(t);z=.31*Math.sin(t*2+a*6)+.19*Math.sin(p);}
+  else{const lat=p/2,rr=(.58+.18*Math.cos(t*lobes)+.12*b)*Math.sin(lat);x=rr*Math.cos(t);y=Math.cos(lat)*(.88+.24*a);z=rr*Math.sin(t);}
+  const c=Math.cos(tilt),q=Math.sin(tilt);return{x:x*c-z*q,y:y*(.85+.22*b),z:x*q+z*c};
+ }
+ const tri=(a,b,c)=>{const u=[b.x-a.x,b.y-a.y,b.z-a.z],v=[c.x-a.x,c.y-a.y,c.z-a.z],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;out.push({a,b,c,light:.22+.78*Math.abs((n[0]*-.45+n[1]*.70+n[2]*-.55)/l)});};
+ for(let i=0;i<res;i++)for(let j=0;j<sides;j++){
+  const a=shape(i/res,j/sides),b=shape((i+1)/res,j/sides),c=shape((i+1)/res,(j+1)/sides),d=shape(i/res,(j+1)/sides);tri(a,b,c);tri(a,c,d);
+ }
+ return out;
+}
+// Compact, accessible exhibit canvas uses the same mesh and true perspective.
+function drawExhibit(canvas,id,layer,hex){
+ const ctx=canvas.getContext('2d');if(!ctx)return()=>{};
+ const mesh=conceptMesh(id,layer,28),rgb=color(hex),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const size=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));};
+ let raf=0,start=null,stopped=false,angle=.32;
+ function draw(a){const w=canvas.width,h=canvas.height,center={x:w*.5,y:h*.5},scale=Math.min(w,h)*.42,ca=Math.cos(a),sa=Math.sin(a);
+  ctx.clearRect(0,0,w,h);const glow=ctx.createRadialGradient(center.x,center.y,0,center.x,center.y,h*.58);glow.addColorStop(0,'rgba('+rgb.map(v=>Math.round(v*255)).join(',')+',.25)');glow.addColorStop(1,'rgba(4,11,22,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  const rotate=p=>{const x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca, y=p.y*.94-z*.34,zz=p.y*.34+z*.94,k=3.4/(3.4+zz);return{x:center.x+x*scale*k,y:center.y-y*scale*k,z:zz};};
+  const faces=mesh.map(f=>{const a=rotate(f.a),b=rotate(f.b),c=rotate(f.c);return{a,b,c,z:(a.z+b.z+c.z)/3,l:f.light};}).sort((a,b)=>b.z-a.z);
+  for(const f of faces){const shade=.34+.66*f.l, col=rgb.map(v=>Math.round(30+v*205*shade));ctx.beginPath();ctx.moveTo(f.a.x,f.a.y);ctx.lineTo(f.b.x,f.b.y);ctx.lineTo(f.c.x,f.c.y);ctx.closePath();ctx.fillStyle='rgba('+col.join(',')+',.86)';ctx.fill();ctx.strokeStyle='rgba('+col.map(v=>Math.min(255,v+30)).join(',')+',.22)';ctx.lineWidth=.6;ctx.stroke();}
+  ctx.strokeStyle='rgba('+rgb.map(v=>Math.round(v*255)).join(',')+',.35)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(center.x,center.y+h*.31,scale*.92,h*.08,0,0,Math.PI*2);ctx.stroke();
+ }
+ function tick(now){if(stopped||!canvas.isConnected)return;if(start===null)start=now;const t=clamp((now-start)/1350,0,1);angle=.32+t*1.05;draw(angle);if(t<1&&!reduce.matches)raf=requestAnimationFrame(tick);}
+ const observer=new ResizeObserver(()=>{size();draw(angle);});observer.observe(canvas);size();draw(angle);if(!reduce.matches)raf=requestAnimationFrame(tick);
+ return()=>{stopped=true;cancelAnimationFrame(raf);observer.disconnect();};
+}
 
 function project(p,camera,width,height){
  const z=p.z-camera.z, x=p.x-camera.x, y=p.y-camera.y;
@@ -100,7 +138,7 @@ function makeGL(canvas){
 }
 function create(canvas,grid){
  const scene=canvas.parentElement;
- let gpu=null, lost=false, request=0, data=null, width=0,height=0,dpr=1,points=0,lines=0, facets=0, mist=0, pointValues=[],lineValues=[],facetValues=[],mistValues=[], nodes=[], labels=new Map(), depth=0, target={x:0,y:0,z:-DIST}, cam={...target}, renderCam={...target,zoom:1}, flightStart=null, lastFrame=0, visible=false, reduced=matchMedia('(prefers-reduced-motion: reduce)'), drag=null;
+ let gpu=null, lost=false, request=0, data=null, width=0,height=0,dpr=1,points=0,lines=0, facets=0, mist=0, pointValues=[],lineValues=[],facetValues=[],mistValues=[], nodes=[], labels=new Map(), depth=0, target={x:0,y:0,z:-DIST}, cam={...target}, renderCam={...target,zoom:1}, flightStart=null, lastFrame=0, visible=false, reduced=matchMedia('(prefers-reduced-motion: reduce)'), drag=null, focusId=null, focusAmount=0, focusX=0, focusY=0, quality="auto", resolvedQuality="full", exhibits=0;
  const fallback=document.createElement('canvas');fallback.setAttribute('aria-hidden','true');scene.insertBefore(fallback,canvas);
  let cpu=null;try{cpu=fallback.getContext('2d');}catch(e){}
  const mode=()=>gpu&&!lost?'webgl':cpu?'projected':'flat';
@@ -111,7 +149,8 @@ function create(canvas,grid){
  function rebuild(){
   if(!data||!visible)return;
   width=scene.clientWidth;height=scene.clientHeight;if(!width||!height)return;
-  dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);fallback.width=canvas.width;fallback.height=canvas.height;
+  resolvedQuality=quality==="auto"?(mode()==="projected"||width<480||(navigator.hardwareConcurrency||8)<4?"eco":"full"):quality;
+  scene.dataset.quality=resolvedQuality;dpr=Math.min(devicePixelRatio||1,resolvedQuality==="eco"?1.25:2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);fallback.width=canvas.width;fallback.height=canvas.height;
   nodes=data.layers.flatMap((layer,i)=>positions(layer,i,width,height,data.cols,data.world));
   labels=new Map(Array.from(grid.querySelectorAll('[data-node]')).map(b=>[b.dataset.node,b]));
   if(mode()==='flat')return;
@@ -119,7 +158,7 @@ function create(canvas,grid){
   const put=(arr,p,c,alpha,size)=>arr.push(p.x,p.y,p.z,c[0],c[1],c[2],alpha,size);
   // The environment is decorative; only data edges connect the real concepts.
   const w=getWorld(data.world), accent=color(w.accent), secondary=color(w.secondary);
-  for(let i=0;i<420;i++){
+  for(let i=0;i<(resolvedQuality==="eco"?220:420);i++){
    const k=i+w.seed*101, tone=hash(k+4000), z=-2+hash(k+1000)*33, x=(hash(k+2000)-.5)*30,y=(hash(k+3000)-.5)*21;
    const c=accent.map((v,j)=>v*.35+secondary[j]*.35+.16*tone);
    put(ps,{x,y,z},c,.18+hash(k+5000)*.35,2.1+hash(k+6000)*3.5);
@@ -128,14 +167,14 @@ function create(canvas,grid){
   // Large soft depth-billboards approximate illuminated mist without an expensive ray marcher.
   for(let layer=0;layer<4;layer++){
    if(Math.abs(layer-data.index)>1)continue;
-   for(let j=0;j<20;j++){
+   for(let j=0;j<(resolvedQuality==="eco"?12:20);j++){
     const seed=w.seed*503+layer*151+j*7,a=hash(seed)*Math.PI*2,r=1.2+hash(seed+1)*3.2;
     const c=accent.map((v,k)=>(v*.48+secondary[k]*.52)*.85);
     put(ms,{x:Math.cos(a)*r,y:Math.sin(a)*r*.64,z:layer*STEP+1.2+hash(seed+2)*3},c,.10+hash(seed+3)*.10,84+hash(seed+4)*76);
    }
-   for(const f of sculptureGeometry(w.pattern,layer)){
+   for(const f of sculptureGeometry(w.pattern,layer,resolvedQuality==="eco"?24:48,resolvedQuality==="eco"?6:8)){
     const c=accent.map((v,k)=>(v*.65+secondary[k]*.35)*(.44+.56*f.light));
-    const opacity=(layer===data.index?.13:.05)*(.45+.55*f.light);
+    const opacity=(layer===data.index?.10:.035)*(.45+.55*f.light);
     for(const v of [f.a,f.b,f.c])put(fs,v,c,opacity,1);
    }
   }
@@ -152,13 +191,23 @@ function create(canvas,grid){
     const alpha=emphasized?.50:on?.21:.035;
     for(let i=0;i<6;i++){const t=i/6,u=(i+1)/6;put(ls,curve(A,B,t),A.c.map((v,j)=>v+(B.c[j]-v)*t),alpha,1);put(ls,curve(A,B,u),A.c.map((v,j)=>v+(B.c[j]-v)*u),alpha,1);}
   }
-  for(const p of nodes){const active=p.layer===data.index;put(ps,p,p.highlight?accent:p.c,active?1:.53,active?(p.highlight?77:62):34);}
+  exhibits=0;
+  for(const p of nodes){const active=p.layer===data.index,c=p.highlight?accent:p.c;put(ps,p,c,active?.68:.36,active?58:25);
+   if(!active)continue;
+   exhibits++;
+   const scale=(DIST+p.z-data.index*STEP)/(Math.min(width,height)*FOCAL)*Math.min(23,height/Math.ceil(data.layers[data.index].length/data.cols)*.19);
+   const vtx=v=>({x:p.x+v.x*scale,y:p.y+v.y*scale,z:p.z+v.z*scale});
+   for(const f of conceptMesh(p.id,p.layer,resolvedQuality==="eco"?10:16)){
+    const col=c.map(v=>Math.min(1,.17+v*(.35+.65*f.light)));
+    for(const v of [f.a,f.b,f.c])put(fs,vtx(v),col,.48+.28*f.light,1);
+   }
+  }
   points=ps.length/8;lines=ls.length/8;facets=fs.length/8;mist=ms.length/8;pointValues=ps;lineValues=ls;facetValues=fs;mistValues=ms;if(gpu&&!lost){gpu.upload(0,ps);gpu.upload(1,ls);gpu.upload(2,fs);gpu.upload(3,ms);gpu.gl.viewport(0,0,canvas.width,canvas.height);}
  }
  function updateLabels(){
   if(mode()==='flat')return;
-  for(const n of nodes){const label=labels.get(n.id);if(!label)continue;const p=project(n,renderCam,width,height);if(!p){label.style.visibility='hidden';continue;}
-   label.style.visibility='visible';const hw=Math.min(width/2,label.offsetWidth/2+3),hh=Math.min(height/2,label.offsetHeight/2+3);label.style.left=clamp(p.x,hw,width-hw)+'px';label.style.top=clamp(p.y+28,hh,height-hh)+'px';
+  for(const n of nodes){const label=labels.get(n.id);if(!label)continue;const settled=!focusId&&focusAmount<.01&&flightStart===null&&Math.abs(cam.z-(data.index*STEP-DIST))<.035;const labelCamera=settled?{x:cam.x*.25,y:cam.y*.25,z:data.index*STEP-DIST,zoom:1}:{x:0,y:0,z:data.index*STEP-DIST,zoom:1};const p=project(n,labelCamera,width,height);if(!p){label.style.visibility='hidden';continue;}
+   label.style.visibility='visible';label.dataset.focus=String(n.id===focusId);const hw=Math.min(width/2,label.offsetWidth/2+3),hh=Math.min(height/2,label.offsetHeight/2+3);label.style.left=clamp(p.x,hw,width-hw)+'px';label.style.top=clamp(p.y+28,hh,height-hh)+'px';
   }
  }
  // Software projection uses the same scene, camera and geometry as WebGL.
@@ -178,8 +227,11 @@ function create(canvas,grid){
   const progress=flightStart===null||reduced.matches?1:clamp((now-flightStart)/1050,0,1), envelope=Math.sin(Math.PI*progress);
   const travel=reduced.matches?{x:0,y:0,zoom:1}:journeyCamera(cam.z);renderCam={x:cam.x+travel.x+envelope*.26,y:cam.y+travel.y+envelope*.12,z:cam.z,zoom:travel.zoom*(1-.17*envelope)};
   if(progress===1)flightStart=null;
+  const focal=nodes.find(n=>n.id===focusId&&n.layer===data.index),desired=focal&&!reduced.matches?1:0;focusAmount+=(desired-focusAmount)*(reduced.matches?1:k);
+  if(focal){focusX=focal.x*.38+width/Math.min(width,height)*.26;focusY=focal.y*.24;}if(focusAmount>.001){renderCam.x+=focusX*focusAmount;renderCam.y+=focusY*focusAmount;renderCam.zoom*=1+.20*focusAmount;}
+  scene.style.setProperty('--label-settle',String(reduced.matches?1:1-.42*Math.sin(Math.PI*((clamp((cam.z+DIST)/STEP,0,3))%1))));
   if(gpu&&!lost){const gl=gpu.gl;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gpu.draw(3,mist,gl.POINTS,renderCam,width,height,dpr,2);gpu.draw(2,facets,gl.TRIANGLES,renderCam,width,height,dpr);gpu.draw(1,lines,gl.LINES,renderCam,width,height,dpr);gpu.draw(0,points,gl.POINTS,renderCam,width,height,dpr,1);}else drawProjected();updateLabels();
-  if(Math.abs(cam.x-target.x)+Math.abs(cam.y-target.y)+Math.abs(cam.z-target.z)>.002||flightStart!==null)schedule();
+  if(Math.abs(cam.x-target.x)+Math.abs(cam.y-target.y)+Math.abs(cam.z-target.z)>.002||flightStart!==null||Math.abs(desired-focusAmount)>.002)schedule();
  }
  function schedule(){if(!request&&visible&&mode()!=='flat')request=requestAnimationFrame(frame);}
  function setDepth(p,snap=false){depth=clamp(p,0,3);target.z=depth*STEP-DIST;if(snap||reduced.matches){cam.z=target.z;lastFrame=0;}schedule();}
@@ -188,16 +240,19 @@ function create(canvas,grid){
   if(changed&&!reduced.matches)flightStart=performance.now();else if(reduced.matches)flightStart=null;
   data=value;rebuild();schedule();
  }
+ function setFocus(id){focusId=id||null;scene.dataset.focus=focusId||"";if(!id){target.x=target.y=0;}schedule();}
+ function setQuality(q){quality=["auto","full","eco"].includes(q)?q:"auto";rebuild();schedule();}
  function setVisible(v){visible=v;if(v){rebuild();schedule();}else{cancelAnimationFrame(request);request=0;}}
- function rotate(dx,dy){if(reduced.matches)return;target.x=clamp(dx,-.65,.65);target.y=clamp(dy,-.40,.40);schedule();}
+ function rotate(dx,dy){if(reduced.matches||focusId)return;target.x=clamp(dx,-.65,.65);target.y=clamp(dy,-.40,.40);schedule();}
  canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!drag){const r=canvas.getBoundingClientRect();rotate((e.clientX-r.left-r.width/2)/r.width*.75,-(e.clientY-r.top-r.height/2)/r.height*.5);}else if(drag&&e.pointerId===drag.id){rotate(drag.x+(e.clientX-drag.sx)*.005,drag.y-(e.clientY-drag.sy)*.005);}});
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag={id:e.pointerId,x:target.x,y:target.y,sx:e.clientX,sy:e.clientY};canvas.setPointerCapture(e.pointerId);}});
  function release(){drag=null;rotate(0,0);}canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('pointerleave',()=>{if(!drag)release();});
  new ResizeObserver(()=>{rebuild();schedule();}).observe(scene);
  reduced.addEventListener('change',()=>{if(reduced.matches){target.x=target.y=0;cam={...target};}schedule();});
- return {setData,setDepth,setVisible,mode,project,get flying(){return flightStart!==null;},get depth(){return depth;},get cameraDepth(){return (cam.z+DIST)/STEP;},get sceneStats(){return {facets:facets/3,mist,points,lines:lines/2};}};
+ return {setData,setDepth,setVisible,setFocus,setQuality,mode,project,get flying(){return flightStart!==null;},get depth(){return depth;},get cameraDepth(){return (cam.z+DIST)/STEP;},get sceneStats(){return {facets:facets/3,mist,points,lines:lines/2,exhibits,quality:resolvedQuality};},get focus(){return focusId;},get focusAmount(){return focusAmount;}};
 }
-root.DepthScene={create,project,positions,color,STEP,DIST,WORLDS,getWorld,worldPath,curve,sculpturePoint,sculptureGeometry,journeyCamera};
+root.DepthScene={create,project,positions,color,STEP,DIST,WORLDS,getWorld,worldPath,curve,sculpturePoint,sculptureGeometry,journeyCamera,conceptMesh,conceptSeed,drawExhibit};
 if(typeof module!=='undefined')module.exports=root.DepthScene;
 })(typeof window!=='undefined'?window:globalThis);
+
 
