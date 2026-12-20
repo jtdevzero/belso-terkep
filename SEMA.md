@@ -46,7 +46,7 @@ A későbbi gyerekes, mesés nézet új szakaszként kerül ide (`## Gyerekeknek
 1. Szakmai átnézés és szövegfinomítás (te).
 2. `build.py`: a jegyzetekből `terkep.json`.
 3. 2D canvas térkép a három réteggel és a repüléssel.
-4. A "Most mit érzek" mondatválasztó (check-in).
+4. Kész: első működő térkép (`web/index.html`) és check-in. Következő: szakmai átnézés, képek/videók (`kep` mező), GitHub Pages beállítás.
 
 ## "Most mit érzek" (check-in)
 
