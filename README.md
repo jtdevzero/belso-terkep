@@ -19,3 +19,7 @@ A `build.py` hibával áll le, ha törött kapcsolat, árva csomópont, ismeretl
 ## Napi kártya
 
 `python3 tools/napi_kartya.py` elkészíti a mai csillag megosztható képét (1080×1350 PNG) a `docs/napi/` mappába (ez nincs verziókövetve). Alapértelmezésben csak átnézett (`felulvizsgalt` vagy `kesz`) csomópontot választ; előnézethez `--engedd-vazlat`. Függőség: `pip install pillow pyyaml fonttools brotli`. A `legfrissebb.txt` kész magyar képaláírást ad hashtagekkel és a segélyvonalakkal (posztolás előtt olvasd át). A GitHub Actions `Napi kártya` munkafolyamata kézzel indítható, és a képet letölthető artefaktumként adja.
+
+## Helyzetből indulok
+
+A `tartalom/helyzetek.yml` hétköznapi mondatokhoz (pl. „A kamaszom becsapja az ajtót”) rendel csomópontokat. A build ellenőrzi, hogy minden hivatkozott csomópont létezik. A Témák panelben jelennek meg, onnan a csomópontok megnyithatók vagy a térképen megjelölhetők.
