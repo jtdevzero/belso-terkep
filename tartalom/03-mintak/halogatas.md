@@ -11,6 +11,8 @@ kapcsolatok:
   - bunt
   - unalom
   - tulterheltseg
+  - iskolai-nyomas
+  - kepernyoido-es-figyelem
 kep: "kepek/halogatas.svg"
 allapot: vazlat
 ---
@@ -44,3 +46,5 @@ A halogatás nem a jellemed hibája. A feladat körüli érzés a valódi probl�
 - [[bunt|Bűntudat]]
 - [[unalom|Unalom]]
 - [[tulterheltseg|Túlterheltség]]
+- [[iskolai-nyomas|Iskolai nyomás]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]

@@ -11,6 +11,7 @@ kapcsolatok:
   - belso-kritikus
   - fomo
   - osszehasonlitas
+  - testverfeltekenyseg
 kep: "kepek/irigyseg.svg"
 allapot: vazlat
 ---
@@ -49,3 +50,4 @@ A közösségi média szépített képet mutat. Az összehasonlítás sosem fair
 - [[belso-kritikus|Belső kritikus]]
 - [[fomo|Kimaradástól való félelem]]
 - [[osszehasonlitas|Összehasonlítás]]
+- [[testverfeltekenyseg|Testvérféltékenység]]

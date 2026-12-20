@@ -9,6 +9,7 @@ kapcsolatok:
   - bosszu
   - sema
   - neheztel
+  - testverfeltekenyseg
 kep: "kepek/igazsagerzet.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ Az igazságosság fontos, de a világ nem mindig az. Az a kérdés, mit teszel v
 - [[bosszu|Bosszú]]
 - [[sema|Sémák]]
 - [[neheztel|Neheztelés]]
+- [[testverfeltekenyseg|Testvérféltékenység]]

@@ -14,6 +14,9 @@ kapcsolatok:
   - onertekeles
   - jo-szulo-nyomas
   - osszehasonlitas
+  - testkep-es-onkep
+  - iskolai-nyomas
+  - vesztes-beletorodes
 kep: "kepek/perfekcionizmus.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +53,6 @@ A hiba a tanulás része, nem az értékedről szóló ítélet.
 - [[onertekeles|Önértékelés]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
 - [[osszehasonlitas|Összehasonlítás]]
+- [[testkep-es-onkep|Testkép és önkép]]
+- [[iskolai-nyomas|Iskolai nyomás]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]

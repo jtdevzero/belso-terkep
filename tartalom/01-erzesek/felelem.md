@@ -17,6 +17,7 @@ kapcsolatok:
   - zavar
   - tulterheltseg
   - konfliktuskerules
+  - szulo-valas-es-kapcsolat
 kep: "kepek/felelem.svg"
 allapot: vazlat
 ---
@@ -61,3 +62,4 @@ A félelem nem azt jelenti, hogy nem vagy elég jó. Azt jelenti, hogy fontos va
 - [[zavar|Zavar]]
 - [[tulterheltseg|Túlterheltség]]
 - [[konfliktuskerules|Konfliktuskerülés]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

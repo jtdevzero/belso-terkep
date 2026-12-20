@@ -9,6 +9,7 @@ kapcsolatok:
   - varakozas
   - duh
   - remeny
+  - vesztes-beletorodes
 kep: "kepek/csalodas.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ A csalódás nem végleges ítélet. Néha új irányt mutat.
 - [[varakozas|Várakozás]]
 - [[duh|Düh]]
 - [[remeny|Remény]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]

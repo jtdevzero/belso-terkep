@@ -13,6 +13,7 @@ kapcsolatok:
   - megallas
   - elengedes
   - kibekules
+  - vesztes-beletorodes
 kep: "kepek/megbanas.svg"
 allapot: vazlat
 ---
@@ -53,3 +54,4 @@ A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.
 - [[megallas|A megállás]]
 - [[elengedes|Elengedés]]
 - [[kibekules|Konfliktus utáni kibékülés]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]

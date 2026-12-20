@@ -9,6 +9,7 @@ kapcsolatok:
   - szerelem
   - kotodesi-stilusok
   - irigyseg
+  - testverfeltekenyseg
 kep: "kepek/felteketenyseg.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ Nem a szeretet mércéje, ha valaki féltékeny. Nagyobb félelem, nem nagyobb s
 - [[szerelem|Szerelem]]
 - [[kotodesi-stilusok|Kötődési stílusok]]
 - [[irigyseg|Irigység]]
+- [[testverfeltekenyseg|Testvérféltékenység]]

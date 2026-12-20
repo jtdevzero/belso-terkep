@@ -10,6 +10,7 @@ kapcsolatok:
   - felteketenyseg
   - sema
   - szeretetnyelvek
+  - szulo-valas-es-kapcsolat
 kep: "kepek/kotodesi-stilusok.svg"
 allapot: ellenorzendo
 ---
@@ -42,3 +43,4 @@ A kötődési stílusod nem a sorsod. A kapcsolataid és a munkád által válto
 - [[felteketenyseg|Féltékenység]]
 - [[sema|Sémák]]
 - [[szeretetnyelvek|Szeretetnyelvek]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

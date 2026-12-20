@@ -10,6 +10,8 @@ kapcsolatok:
   - szorongas
   - halogatas
   - szuloi-kimerultseg
+  - alvas-es-hangulat
+  - iskolai-nyomas
 kep: "kepek/tulterheltseg.svg"
 allapot: vazlat
 ---
@@ -47,3 +49,5 @@ Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pih
 - [[szorongas|Szorongás]]
 - [[halogatas|Halogatás]]
 - [[szuloi-kimerultseg|Szülői kimerültség]]
+- [[alvas-es-hangulat|Alvás és hangulat]]
+- [[iskolai-nyomas|Iskolai nyomás]]

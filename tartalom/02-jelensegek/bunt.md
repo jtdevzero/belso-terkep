@@ -17,6 +17,7 @@ kapcsolatok:
   - jo-szulo-nyomas
   - elengedes
   - kibekules
+  - szulo-valas-es-kapcsolat
 kep: "kepek/bunt.svg"
 allapot: vazlat
 ---
@@ -61,3 +62,4 @@ A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy seg�
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
 - [[elengedes|Elengedés]]
 - [[kibekules|Konfliktus utáni kibékülés]]
+- [[szulo-valas-es-kapcsolat|Válás és a gyerek]]

@@ -14,6 +14,7 @@ kapcsolatok:
 - elutasitas
 - onertekeles
 - szorongas-formak
+- baratsag-es-kirekesztes
 kep: "kepek/tarsas-szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +51,4 @@ Mások sokkal kevesebbet figyelnek rád, mint hiszed, mert ők is magukkal vanna
 - [[elutasitas]]
 - [[onertekeles]]
 - [[szorongas-formak|A szorongás különböző formái]]
+- [[baratsag-es-kirekesztes|Barátság és kirekesztés]]

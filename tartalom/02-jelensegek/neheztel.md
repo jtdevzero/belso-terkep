@@ -13,6 +13,7 @@ kapcsolatok:
   - megvetes
   - konfliktuskerules
   - elengedes
+  - testverfeltekenyseg
 kep: "kepek/neheztel.svg"
 allapot: vazlat
 ---
@@ -48,3 +49,4 @@ Nem kell mindent lenyelni. A kimondott sérelem kisebb teher, mint a hordozott.
 - [[megvetes|Megvetés]]
 - [[konfliktuskerules|Konfliktuskerülés]]
 - [[elengedes|Elengedés]]
+- [[testverfeltekenyseg|Testvérféltékenység]]

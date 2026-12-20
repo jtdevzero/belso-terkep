@@ -10,6 +10,7 @@ kapcsolatok:
   - magany
   - halogatas
   - fomo
+  - kepernyoido-es-figyelem
 kep: "kepek/unalom.svg"
 allapot: vazlat
 ---
@@ -47,3 +48,4 @@ Ha mindig unatkozol, kérdezd meg magadtól, mi hiányzik: kihívás, kapcsolat 
 - [[magany|Magány]]
 - [[halogatas|Halogatás]]
 - [[fomo|Kimaradástól való félelem]]
+- [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]

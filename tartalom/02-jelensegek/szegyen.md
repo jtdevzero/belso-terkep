@@ -18,6 +18,8 @@ kapcsolatok:
   - sebezhetoseg
   - elutasitas
   - jo-szulo-nyomas
+  - testkep-es-onkep
+  - baratsag-es-kirekesztes
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -63,3 +65,5 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[sebezhetoseg|Sebezhetőség és bátorság]]
 - [[elutasitas|Elutasítás fájdalma]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[testkep-es-onkep|Testkép és önkép]]
+- [[baratsag-es-kirekesztes|Barátság és kirekesztés]]

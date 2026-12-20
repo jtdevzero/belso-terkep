@@ -15,6 +15,7 @@ kapcsolatok:
   - asszertivitas
   - szuloi-kimerultseg
   - fuggetlenedes
+  - baratsag-es-kirekesztes
 kep: "kepek/hatarok.svg"
 allapot: vazlat
 ---
@@ -52,3 +53,4 @@ A határ nem önzés. A tiszteletteljes nem a kapcsolat része.
 - [[asszertivitas|Asszertivitás]]
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
+- [[baratsag-es-kirekesztes|Barátság és kirekesztés]]

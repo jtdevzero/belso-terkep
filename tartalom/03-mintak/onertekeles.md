@@ -16,6 +16,8 @@ kapcsolatok:
   - alapszuksegletek
   - identitas
   - osszehasonlitas
+  - testkep-es-onkep
+  - iskolai-nyomas
 kep: "kepek/onertekeles.svg"
 allapot: ellenorzendo
 ---
@@ -54,3 +56,5 @@ Az értéked nem a mai teljesítményed. Az, hogy ki vagy, nem szavazás kérdé
 - [[alapszuksegletek|Alapvető lelki szükségletek]]
 - [[identitas|Identitás keresése]]
 - [[osszehasonlitas|Összehasonlítás]]
+- [[testkep-es-onkep|Testkép és önkép]]
+- [[iskolai-nyomas|Iskolai nyomás]]

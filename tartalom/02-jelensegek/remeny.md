@@ -10,6 +10,7 @@ kapcsolatok:
   - bizalom
   - csalodas
   - elengedes
+  - vesztes-beletorodes
 kep: "kepek/remeny.svg"
 allapot: vazlat
 ---
@@ -47,3 +48,4 @@ A remény nem naivitás. Az a döntés, hogy megteszed a következő lépést.
 - [[bizalom|Bizalom és szeretet]]
 - [[csalodas|Csalódottság]]
 - [[elengedes|Elengedés]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]

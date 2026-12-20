@@ -11,6 +11,8 @@ W, H = 640, 360
 CX, CY = W / 2, H / 2
 
 MOTIF = {
+    "testkep-es-onkep": "hide", "alvas-es-hangulat": "waves", "iskolai-nyomas": "constel", "baratsag-es-kirekesztes": "lone",
+    "kepernyoido-es-figyelem": "rings", "vesztes-beletorodes": "drops", "testverfeltekenyseg": "twin", "szulo-valas-es-kapcsolat": "orbit",
     "szuloi-kimerultseg": "fog", "jo-szulo-nyomas": "constel", "fuggetlenedes": "orbit", "identitas": "petals",
     "osszehasonlitas": "twin", "hangulatingadozas": "waves", "elengedes": "drops", "kibekules": "orbit",
     "orom": "burst", "bizalom": "orbit", "felelem": "rings", "meglepetes": "pop",

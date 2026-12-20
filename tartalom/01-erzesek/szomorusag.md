@@ -16,6 +16,8 @@ kapcsolatok:
   - csalodas
   - nosztalgia
   - hangulatingadozas
+  - alvas-es-hangulat
+  - vesztes-beletorodes
 kep: "kepek/szomorusag.svg"
 allapot: vazlat
 ---
@@ -59,3 +61,5 @@ A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra
 - [[csalodas|Csalódottság]]
 - [[nosztalgia|Nosztalgia]]
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
+- [[alvas-es-hangulat|Alvás és hangulat]]
+- [[vesztes-beletorodes|Veszteség és kudarc]]
