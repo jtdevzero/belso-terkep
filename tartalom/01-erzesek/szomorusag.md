@@ -1,0 +1,42 @@
+---
+id: szomorusag
+cim: Szomorúság
+reteg: erzes
+szin: "#2E6BD6"
+megfogo: "A veszteség hangja: valami fontos volt, és most hiányzik."
+kapcsolatok:
+  - bunt
+  - megbanas
+  - duh
+  - magany
+kep: ""
+allapot: vazlat
+---
+
+# Szomorúság
+
+> A veszteség hangja: valami fontos volt, és most hiányzik.
+
+## Mi ez?
+A szomorúság azt mondja, hogy valami számított. Árnyalatai: bánat, csalódottság, magány, gyász, kedvetlenség.
+
+## A testben
+Nehéz test, lassú mozgás, gombóc a torokban, könny, kevesebb energia.
+
+## A viselkedésben
+Visszahúzódás, csend, kevesebb kedv a dolgokhoz, vágy a közelségre vagy az egyedüllétre.
+
+## Mit lehet vele kezdeni?
+Engedd meg magadnak. Beszélj róla valakivel, mozogj egy keveset, aludj és egyél rendesen. Ha hetekig nem enyhül és elnyomja az életed, fordulj szakemberhez.
+
+## Szülőknek
+A gyereknek ne mondd, hogy 'ne sírj'. Mondd: 'látom, hogy szomorú vagy, itt vagyok.'
+
+## Tiniknek és fiatal felnőtteknek
+A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra, ami történt.
+
+## Hová vezet tovább?
+- [[bunt|Bűntudat]]
+- [[megbanas|Megbánás]]
+- [[duh|Düh]]
+- [[magany|Magány]]

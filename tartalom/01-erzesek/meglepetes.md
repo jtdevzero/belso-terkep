@@ -1,0 +1,42 @@
+---
+id: meglepetes
+cim: Meglepetés
+reteg: erzes
+szin: "#1E9BD7"
+megfogo: "Egy pillanat, amikor a világ nem úgy alakult, ahogy vártad."
+kapcsolatok:
+  - orom
+  - felelem
+  - duh
+  - varakozas
+kep: ""
+allapot: vazlat
+---
+
+# Meglepetés
+
+> Egy pillanat, amikor a világ nem úgy alakult, ahogy vártad.
+
+## Mi ez?
+A meglepetés rövid, átmeneti érzés, amely a váratlan eseményre reagál. Utána gyakran átvált örömbe, félelembe vagy dühbe.
+
+## A testben
+Felszaladó szemöldök, hirtelen belégzés, megdermedés egy pillanatra.
+
+## A viselkedésben
+Megállás, kérdezés, újraértékelés: mi történt, és mi most a dolgom?
+
+## Mit lehet vele kezdeni?
+Hagyj magadnak pár másodpercet, mielőtt reagálsz. Az első reakció a váratlanra ritkán a legjobb.
+
+## Szülőknek
+A gyerek meglepetésénél ne siess a magyarázattal, hagyd, hogy ő mondja ki először, mit érzett.
+
+## Tiniknek és fiatal felnőtteknek
+Ha valami váratlanul ért, nem kell azonnal véleményt alkotnod.
+
+## Hová vezet tovább?
+- [[orom|Öröm]]
+- [[felelem|Félelem]]
+- [[duh|Düh]]
+- [[varakozas|Várakozás]]

@@ -1,0 +1,42 @@
+---
+id: irigyseg
+cim: Irigység
+reteg: jelenseg
+szin: "#3F7F5E"
+megfogo: "Neki megvan az, amire nekem is vágyom."
+kapcsolatok:
+  - felelem
+  - szomorusag
+  - felteketenyseg
+  - belso-kritikus
+kep: ""
+allapot: vazlat
+---
+
+# Irigység
+
+> Neki megvan az, amire nekem is vágyom.
+
+## Mi ez?
+Az irigység ritkán a másikról szól, inkább arról, mit szeretnél magadnak. Információt ad a vágyaidról. Nem azonos a féltékenységgel.
+
+## A testben
+Szúró érzés a mellkasban vagy gyomorban, csalódottság, összehasonlítás, fáradt tekintet.
+
+## A viselkedésben
+Összehasonlítás, kritizálás, lekicsinylés, vagy motiváció és tanulás.
+
+## Mit lehet vele kezdeni?
+Kérdezd meg: mit akarok valójában? Használd térképnek. Ha a közösségi média táplálja, szabj korlátot.
+
+## Szülőknek
+A testvérek közti irigységet ne tiltsd, nevezd meg: 'ő kapott valamit, és te is szeretnél.'
+
+## Tiniknek és fiatal felnőtteknek
+A közösségi média szépített képet mutat. Az összehasonlítás sosem fair.
+
+## Hová vezet tovább?
+- [[felelem|Félelem]]
+- [[szomorusag|Szomorúság]]
+- [[felteketenyseg|Féltékenység]]
+- [[belso-kritikus|Belső kritikus]]

@@ -1,0 +1,38 @@
+---
+id: undor
+cim: Undor
+reteg: erzes
+szin: "#6B8E23"
+megfogo: "Ez nem az én világom, kerüljön távol tőlem."
+kapcsolatok:
+  - szegyen
+  - megfeleles-kenyszer
+kep: ""
+allapot: vazlat
+---
+
+# Undor
+
+> Ez nem az én világom, kerüljön távol tőlem.
+
+## Mi ez?
+Az undor eredetileg védelem a romlott dolgoktól. Társas formája az erkölcsi undor: elutasítjuk, amit tisztességtelennek érzünk.
+
+## A testben
+Összehúzódó orr, felgyűrt ajak, hányinger, elfordulás, a testtől távol tartott kéz.
+
+## A viselkedésben
+Elfordulás, távolság, elutasítás, néha megvetés.
+
+## Mit lehet vele kezdeni?
+Kérdezd meg, mi váltotta ki, és hogy valóban veszélyes-e. A megvetés sokat árt a kapcsolatnak, ezért érdemes észrevenni.
+
+## Szülőknek
+Az undor tanulható: a gyerek a környezetétől vesz mintát. Figyelj, mit mutatsz neki.
+
+## Tiniknek és fiatal felnőtteknek
+Nem kell mindenkit szeretned, de a megvetés kapcsolatokat tesz tönkre.
+
+## Hová vezet tovább?
+- [[szegyen|Szégyen]]
+- [[megfeleles-kenyszer|Megfelelési kényszer]]
