@@ -203,6 +203,30 @@ body.depth-view .panel.open{visibility:visible}
 @media(max-height:650px){#dive-main{gap:6px}#dive-desc{font-size:12px}#dive-title{font-size:34px}.depth-node{min-height:42px;padding:6px 8px}#dive-stage{padding-top:8px;padding-bottom:8px}#dive-hint{display:none}}
 @media(prefers-reduced-motion:reduce){#dive-atmosphere:before,#dive-atmosphere:after,#dive-grid{transform:none}}
 
+
+/* Spatial exhibit: accessible HTML labels over the real perspective scene. */
+#dive{background:#050a14}
+#dive-atmosphere{background:radial-gradient(ellipse at 68% 50%,var(--halo,#154d5a) 0%,transparent 66%),linear-gradient(180deg,#071222,#03060c)}
+#dive-atmosphere:before,#dive-atmosphere:after{opacity:.25}
+#dive-stage{grid-template-columns:150px minmax(0,1fr)}
+#dive-main{max-width:1160px}
+#dive-scene{position:relative;isolation:isolate;border:1px solid rgba(145,188,213,.24);border-radius:24px;min-height:180px;height:clamp(210px,calc(100dvh - 380px),540px);background:radial-gradient(ellipse at 50% 50%,rgba(82,153,180,.12),rgba(4,11,22,.75));overflow:hidden}
+#dive-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#dive-scene canvas:active{cursor:grabbing}
+#dive-scene[data-renderer=webgl] #dive-grid{position:absolute;inset:0;display:block;transform:none;pointer-events:none}
+#dive-scene[data-renderer=webgl] .depth-node{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-height:44px;max-width:31%;width:max-content;padding:6px 12px;justify-content:center;text-align:center;border-radius:20px;line-height:1.15;background:rgba(8,21,34,.86);border:1px solid rgba(173,207,225,.34);box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:clamp(12px,1.1vw,15px)}
+#dive-scene[data-renderer=webgl] .depth-node i{display:none}
+#dive-scene[data-renderer=webgl] .depth-node:hover,#dive-scene[data-renderer=webgl] .depth-node:focus-visible{border-color:var(--accent);background:#19364a}
+#dive-scene[data-renderer=webgl] .depth-node[data-highlight=true]{border-color:#e5c27c;box-shadow:0 0 16px rgba(229,194,124,.3)}
+#dive-scene[data-renderer=flat]{height:auto;min-height:0;border:0;background:none;overflow:visible}
+#dive-scene[data-renderer=flat] canvas{display:none}
+#dive-scene[data-renderer=flat] #dive-grid{padding:0}
+#dive-hint{max-width:240px}
+@media(min-width:1000px){#dive-stage{padding-left:clamp(22px,6vw,90px);padding-right:clamp(22px,6vw,90px)}}
+@media(max-width:700px){#dive-stage{grid-template-columns:1fr}#dive-scene{height:clamp(155px,calc(100dvh - 410px),430px);border-radius:18px}#dive-scene[data-renderer=webgl] .depth-node{max-width:46%;font-size:12px;padding:5px 8px;min-height:40px}}
+@media(max-height:650px){#dive-scene{height:clamp(130px,calc(100dvh - 375px),300px)}}
+@media(prefers-reduced-motion:reduce){#dive-scene[data-renderer=webgl] .depth-node{transition:none}}
+
 </style>
 </head>
 <body>
@@ -219,7 +243,7 @@ body.depth-view .panel.open{visibility:visible}
   <main id="dive-main">
    <div id="dive-head"><div id="dive-kicker"></div><h2 id="dive-title"></h2></div>
    <p id="dive-desc"></p>
-   <div id="dive-grid" aria-label="A réteg fogalmai"></div>
+   <div id="dive-scene" data-renderer="flat"><canvas id="depth-gl" aria-hidden="true"></canvas><div id="dive-grid" aria-label="A réteg fogalmai"></div></div>
    <div id="dive-pages"><button id="dive-p-prev" type="button">‹ Előző</button><span id="dive-count"></span><button id="dive-p-next" type="button">Következő ›</button></div>
    <div id="dive-nav"><button id="dive-up" type="button">↑ Felszín felé</button><span id="dive-hint">Görgess a mélyebb réteghez</span><button id="dive-down" type="button">Mélyebbre ↓</button></div>
   </main>
@@ -284,6 +308,7 @@ body.depth-view .panel.open{visibility:visible}
 </aside>
 
 <script src="data.js"></script>
+<script src="depth-3d.js"></script>
 <script>
 (function(){
 const D = window.TERKEP;
@@ -629,8 +654,9 @@ const DEPTHS=[
 const dive=document.getElementById('dive'), stage=document.getElementById('dive-stage'), rail=document.getElementById('dive-rail'), grid=document.getElementById('dive-grid'), viewBtn=document.getElementById('bview');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let depthMode=false, depthIndex=0, depthPage=0, requestedDepth=null, depthFrame=0;
+const spatial=window.DepthScene?window.DepthScene.create(document.getElementById("depth-gl"),grid):null;
 function depthCapacity(){return innerWidth<=700?(innerHeight<680?4:6):(innerHeight<680?6:9);}
-function depthNodes(){return D.nodes.filter(n=>n.reteg===DEPTHS[depthIndex].id).sort((a,b)=>((weights[b.id]||0)-(weights[a.id]||0))||a.cim.localeCompare(b.cim,'hu'));}
+function depthNodes(index=depthIndex){return D.nodes.filter(n=>n.reteg===DEPTHS[index].id).sort((a,b)=>((weights[b.id]||0)-(weights[a.id]||0))||a.cim.localeCompare(b.cim,'hu'));}
 function renderDepth(){
  if(!depthMode)return;
  const d=DEPTHS[depthIndex], ns=depthNodes(), cap=depthCapacity(), pages=Math.max(1,Math.ceil(ns.length/cap)); depthPage=Math.min(depthPage,pages-1);
@@ -647,11 +673,13 @@ function renderDepth(){
  document.getElementById('dive-pages').hidden=pages===1;document.getElementById('dive-count').textContent=(depthPage+1)+' / '+pages+' oldal';
  document.getElementById('dive-p-prev').disabled=depthPage===0;document.getElementById('dive-p-next').disabled=depthPage>=pages-1;
  document.getElementById('dive-up').disabled=depthIndex===0;document.getElementById('dive-down').disabled=depthIndex===DEPTHS.length-1;
+ if(spatial){spatial.setData({index:depthIndex,cols:innerWidth<=700?2:3,colors:DEPTHS.map(d=>d.accent),edges:D.edges,layers:DEPTHS.map((_,i)=>depthNodes(i).slice(i===depthIndex?depthPage*cap:0,i===depthIndex?(depthPage+1)*cap:cap).map(n=>({id:n.id,szin:n.szin,highlight:!!weights[n.id]})))});}
+
 }
 DEPTHS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='depth-stop';const number=document.createElement('span');number.textContent='0'+(i+1);b.append(number,document.createTextNode(d.title));b.onclick=()=>goDepth(i,true);rail.append(b);});
 function goDepth(i,smooth,keepPage=false){
  if(!depthMode)return; i=Math.min(3,Math.max(0,i));if(!keepPage)depthPage=0;depthIndex=i;renderDepth();
- const animated=smooth&&!reduced.matches&&Math.abs(dive.scrollTop-i*dive.clientHeight)>2;requestedDepth=animated?i:null;dive.scrollTo({top:i*dive.clientHeight,behavior:animated?'smooth':'instant'});
+ const animated=smooth&&!reduced.matches&&Math.abs(dive.scrollTop-i*dive.clientHeight)>2;requestedDepth=animated?i:null;if(spatial&&!animated)spatial.setDepth(i,true);dive.scrollTo({top:i*dive.clientHeight,behavior:animated?'smooth':'instant'});
 }
 function syncDepthNode(id){
  if(!depthMode)return;
@@ -661,6 +689,7 @@ function syncDepthNode(id){
 dive.addEventListener('scroll',()=>{if(depthFrame)return;depthFrame=requestAnimationFrame(()=>{
  depthFrame=0;if(!depthMode||!dive.clientHeight)return;
  const p=Math.max(0,Math.min(3,dive.scrollTop/dive.clientHeight)), i=Math.round(p);
+ if(spatial)spatial.setDepth(p);
  if(!reduced.matches){stage.style.setProperty('--orbit-scale',String(1+p*.22));stage.style.setProperty('--node-scale',String(1-Math.abs(p-i)*.055));}
  if(requestedDepth!==null){if(Math.abs(p-requestedDepth)<.025)requestedDepth=null;else return;}
  if(i!==depthIndex){depthIndex=i;depthPage=0;renderDepth();}
@@ -674,7 +703,7 @@ document.getElementById('dive-down').onclick=()=>goDepth(depthIndex+1,true);
 document.getElementById('dive-p-prev').onclick=()=>{depthPage--;renderDepth();};
 document.getElementById('dive-p-next').onclick=()=>{depthPage++;renderDepth();};
 function setDepthMode(on,persist=true){
- depthMode=!!on&&!kid;document.body.classList.toggle('depth-view',depthMode);viewBtn.textContent=depthMode?'Csillagtérkép':'Mélység';viewBtn.setAttribute('aria-pressed',String(depthMode));
+ depthMode=!!on&&!kid;document.body.classList.toggle('depth-view',depthMode);viewBtn.textContent=depthMode?'Csillagtérkép':'Mélység';viewBtn.setAttribute('aria-pressed',String(depthMode));if(spatial)spatial.setVisible(depthMode);
  if(depthMode){goDepth(depthIndex,false,true);if(sel)syncDepthNode(sel);}else{if(sel){const id=sel;openNode(id);}else fit(false);}
  if(persist)try{localStorage.setItem('bt_view',depthMode?'depth':'map');}catch(e){}
 }
@@ -691,7 +720,7 @@ setDepthMode(initialDepth,false);
 
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);
-window.__terkep={cam,N,openNode};
+window.__terkep={cam,N,openNode,depth:{get renderer(){return spatial?spatial.mode():'flat';},get current(){return depthIndex;}}};
 })();
 </script>
 </body>
