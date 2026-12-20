@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A tartalom/ jegyzeteiből web/terkep.json és web/data.js készül.
+"""A tartalom/ jegyzeteiből docs/terkep.json és docs/data.js készül.
 
 Használat: python3 build.py
 Hibával áll le, ha törött link, árva csomópont vagy ismeretlen check-in hivatkozás van.
@@ -9,7 +9,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TARTALOM = os.path.join(ROOT, "tartalom")
-WEB = os.path.join(ROOT, "web")
+WEB = os.path.join(ROOT, "docs")
 W, H = 1600, 1000
 SZEKCIOK = {
     "Mi ez?": "mi", "A testben": "test", "A viselkedésben": "viselkedes",
@@ -130,7 +130,7 @@ def main():
     open(os.path.join(WEB, "terkep.json"), "w", encoding="utf-8").write(js)
     open(os.path.join(WEB, "data.js"), "w", encoding="utf-8").write("window.TERKEP = " + js + ";\n")
     print(f"{len(out_nodes)} csomópont, {len(edges)} kapcsolat, "
-          f"{sum(len(c['mondatok']) for c in checkin)} check-in mondat -> web/")
+          f"{sum(len(c['mondatok']) for c in checkin)} check-in mondat -> docs/")
 
 
 if __name__ == "__main__":

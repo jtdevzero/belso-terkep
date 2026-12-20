@@ -10,8 +10,8 @@ Pszichológia mindenkinek: érzések, jelenségek és minták egy felfedezhető 
 ## Futtatás
 
 ```
-python3 build.py        # tartalom/ -> web/terkep.json + web/data.js
-open web/index.html     # vagy bármilyen statikus szerverrel
+python3 build.py        # tartalom/ -> docs/terkep.json + docs/data.js
+open docs/index.html     # vagy bármilyen statikus szerverrel
 ```
 
 A `build.py` hibával áll le, ha törött kapcsolat, árva csomópont vagy ismeretlen check-in hivatkozás van.
