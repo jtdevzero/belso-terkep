@@ -6,8 +6,6 @@
 <title>Belső térkép – érzések, jelenségek, minták</title>
 <meta name="description" content="Felfedezhető csillagtérkép érzésekről, lelki jelenségekről és mintákról. Rövid, érthető magyarázatok felnőtteknek, tinédzsereknek és szülőknek, ovis mesékkel.">
 <meta name="theme-color" content="#f1f5f9">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="ikon-192.png">
 <meta property="og:title" content="Belső térkép">
 <meta property="og:description" content="Pszichológia mindenkinek: érzések, jelenségek és minták egy csillagtérképen.">
 <meta property="og:type" content="website">
@@ -216,19 +214,19 @@ body.depth-view .panel.open{visibility:visible}
 #dive-scene{position:relative;isolation:isolate;border:1px solid rgba(145,188,213,.24);border-radius:24px;min-height:130px;max-height:540px;flex:1 1 0;height:auto;background:radial-gradient(ellipse at 50% 50%,rgba(82,153,180,.12),rgba(4,11,22,.75));overflow:hidden}
 #dive-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #dive-scene canvas:active{cursor:grabbing}
-#dive-scene[data-renderer=webgl] #dive-grid{position:absolute;inset:0;display:block;transform:none;pointer-events:none}
-#dive-scene[data-renderer=webgl] .depth-node{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-height:44px;max-width:31%;width:max-content;padding:6px 12px;justify-content:center;text-align:center;border-radius:20px;line-height:1.15;background:rgba(8,21,34,.86);border:1px solid rgba(173,207,225,.34);box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:clamp(12px,1.1vw,15px)}
-#dive-scene[data-renderer=webgl] .depth-node i{display:none}
-#dive-scene[data-renderer=webgl] .depth-node:hover,#dive-scene[data-renderer=webgl] .depth-node:focus-visible{border-color:var(--accent);background:#19364a}
-#dive-scene[data-renderer=webgl] .depth-node[data-highlight=true]{border-color:#e5c27c;box-shadow:0 0 16px rgba(229,194,124,.3)}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) #dive-grid{position:absolute;inset:0;display:block;transform:none;pointer-events:none}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-height:44px;max-width:31%;width:max-content;padding:6px 12px;justify-content:center;text-align:center;border-radius:20px;line-height:1.15;background:rgba(8,21,34,.86);border:1px solid rgba(173,207,225,.34);box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:clamp(12px,1.1vw,15px)}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node i{display:none}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node:hover,#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node:focus-visible{border-color:var(--accent);background:#19364a}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node[data-highlight=true]{border-color:#e5c27c;box-shadow:0 0 16px rgba(229,194,124,.3)}
 #dive-scene[data-renderer=flat]{flex:0 0 auto;height:auto;min-height:0;border:0;background:none;overflow:visible}
 #dive-scene[data-renderer=flat] canvas{display:none}
 #dive-scene[data-renderer=flat] #dive-grid{padding:0}
 #dive-hint{max-width:240px}
 @media(min-width:1000px){#dive-stage{padding-left:clamp(22px,6vw,90px);padding-right:clamp(22px,6vw,90px)}}
-@media(max-width:700px){#dive-stage{grid-template-columns:1fr}#dive-scene{height:auto;max-height:430px;min-height:125px;border-radius:18px}#dive-scene[data-renderer=webgl] .depth-node{max-width:42%;font-size:12px;padding:5px 8px;min-height:40px}}
+@media(max-width:700px){#dive-stage{grid-template-columns:1fr}#dive-scene{height:auto;max-height:430px;min-height:125px;border-radius:18px}#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node{max-width:42%;font-size:12px;padding:5px 8px;min-height:40px}}
 @media(max-height:650px){#dive-scene{max-height:300px;min-height:110px}}
-@media(prefers-reduced-motion:reduce){#dive-scene[data-renderer=webgl] .depth-node{transition:none}}
+@media(prefers-reduced-motion:reduce){#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node{transition:none}}
 
 </style>
 </head>
@@ -651,7 +649,6 @@ bk.onclick=()=>{ kid=!kid; if(kid)setDepthMode(false,false); bk.classList.toggle
   document.getElementById('w2').onclick=close;
   document.getElementById('w3').onclick=()=>{ close(); bk.click(); };
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&!w.hidden) close(); }); })();
-if('serviceWorker' in navigator && location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 resize(); applyLayout(); fit(false);
 
 /* Depth view uses the existing graph data and detail dialog. */
