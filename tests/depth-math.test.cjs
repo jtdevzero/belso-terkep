@@ -63,3 +63,12 @@ assert.equal(L.cleanRoute([...ids],ids).length,8);
 assert.deepEqual(L.cleanRoute(null,ids),[]);
 for(let layer=0;layer<4;layer++){const c=S.materialShade([.4,.6,.8],layer,{x:0,y:0,z:0},{x:1,y:0,z:0},{x:0,y:1,z:0});assert.ok(c.every(v=>Number.isFinite(v)&&v>=0&&v<=1));}
 console.log('PASS: seven teaching models, 42 stage/variant explanations, valid concept references, route safeguards and four material families');
+
+const A=require('../docs/atlas-nexus.js'),G=window.TERKEP,points=A.layout(G.nodes),edgeSet=new Set(G.edges.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
+assert.equal(points.length,G.nodes.length);assert.equal(new Set(points.map(p=>p.id)).size,G.nodes.length);
+for(const [w,h] of [[860,330],[320,220]])for(const yaw of [-3,-1,0,1,3])for(const point of points){const p=A.project(point,w,h,yaw,.29,1);assert.ok(p&&[p.x,p.y,p.z,p.scale].every(Number.isFinite)&&p.z>0);}
+const p0=A.shortestPath(G.nodes,G.edges,'duh','onertekeles');assert.equal(p0[0],'duh');assert.equal(p0.at(-1),'onertekeles');assert.ok(p0.every((id,i)=>i===0||edgeSet.has(p0[i-1]+'|'+id)));
+assert.deepEqual(A.shortestPath(G.nodes,G.edges,'duh','duh'),['duh']);assert.deepEqual(A.shortestPath(G.nodes,G.edges,'bad','duh'),[]);
+for(const a of G.nodes)for(const b of G.nodes){const p=A.shortestPath(G.nodes,G.edges,a.id,b.id);if(p.length){assert.equal(p[0],a.id);assert.equal(p.at(-1),b.id);assert.equal(new Set(p).size,p.length);assert.ok(p.every((id,i)=>i===0||edgeSet.has(p[i-1]+'|'+id)));}}
+assert.deepEqual(A.cleanIds(['duh','duh','bad','bizalom'],G.nodes),['duh','bizalom']);
+console.log('PASS: full 3D atlas, all ordered node-pair paths, real edge integrity and journal ID validation');

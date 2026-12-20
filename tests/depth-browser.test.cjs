@@ -63,7 +63,18 @@ const path=require('node:path');
  assert.equal(await page.locator('#custom-list li').count(),2);await page.locator('#custom-list li').last().getByRole('button',{name:'Düh feljebb'}).click();assert.equal(await page.locator('#custom-list li strong').first().innerText(),'Düh');
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bt_custom_route'))),['duh','bizalom']);await page.screenshot({path:'test-output/custom-'+viewport.width+'.png'});
  await page.locator('#custom-start').click();assert.equal(await page.locator('#detail h2').innerText(),'Düh');await page.locator('#tour-next').click();assert.equal(await page.locator('#detail h2').innerText(),'Bizalom és szeretet');await page.locator('#tour-end').click();await page.locator('#xd').click();
- await page.locator('#bmuzeum').click();await page.locator('#museum-full').click();assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('museum-view')));await page.screenshot({path:'test-output/immersive-'+viewport.width+'.png'});
+ await page.locator('#bmuzeum').click();await page.locator('#museum-atlas-tab').click();await page.waitForFunction(()=>+document.getElementById('atlas-canvas').dataset.nodes===window.TERKEP.nodes.length);
+ assert.equal(await page.locator('#atlas-canvas').getAttribute('data-edges'),String(await page.evaluate(()=>window.TERKEP.edges.length)));
+ const yaw=await page.locator('#atlas-canvas').getAttribute('data-yaw');await page.locator('#atlas-right').click();await page.waitForFunction(y=>document.getElementById('atlas-canvas').dataset.yaw!==y,yaw);
+ await page.locator('#atlas-from').selectOption('duh');await page.locator('#atlas-to').selectOption('onertekeles');await page.locator('#atlas-find').click();assert.ok(await page.locator('#atlas-path li').count()>=2);assert.match(await page.locator('#atlas-path li').first().innerText(),/Düh/);
+ await page.screenshot({path:'test-output/atlas-'+viewport.width+'.png'});
+ await page.locator('#museum-journal-tab').click();assert.equal(await page.locator('#journal-toggle').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('#journal-visited .journal-item').count(),0);
+ await page.locator('#journal-toggle').click();assert.equal(await page.locator('#journal-toggle').getAttribute('aria-pressed'),'true');
+ await page.locator('#museum-atlas-tab').click();await page.locator('#atlas-start').click();assert.equal(await page.locator('#detail h2').innerText(),'Düh');assert.ok(await page.locator('#dive-grid button[data-route=true]').count()>=1);
+ await page.locator('#journal-bookmark').click();assert.equal(await page.locator('#journal-bookmark').getAttribute('aria-pressed'),'true');await page.locator('#tour-next').click();await page.locator('#tour-end').click();await page.locator('#xd').click();
+ await page.locator('#bmuzeum').click();await page.locator('#museum-journal-tab').click();assert.equal(await page.locator('#journal-favorites .journal-item').count(),1);assert.equal(await page.locator('#journal-visited .journal-item').count(),2);assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('bt_journal')).favorites.includes('duh')));
+ await page.screenshot({path:'test-output/journal-'+viewport.width+'.png'});await page.locator('#journal-clear').click();assert.equal(await page.locator('#journal-visited .journal-item').count(),0);await page.locator('#journal-toggle').click();assert.equal(await page.locator('#journal-toggle').getAttribute('aria-pressed'),'false');
+ await page.locator('#museum-full').click();assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('museum-view')));await page.screenshot({path:'test-output/immersive-'+viewport.width+'.png'});
  await page.locator('#bmuzeum').click();assert.ok(await page.locator('body').evaluate(e=>!e.classList.contains('museum-view')));
 
  await page.locator('#dive-rail button').first().click();
@@ -81,6 +92,7 @@ const path=require('node:path');
  await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
 
 

@@ -165,7 +165,7 @@ function create(canvas,grid){
   const ps=[],ls=[],fs=[],ms=[],os=[],map=new Map(nodes.map(n=>[n.id,n]));
   const put=(arr,p,c,alpha,size)=>arr.push(p.x,p.y,p.z,c[0],c[1],c[2],alpha,size);
   // The environment is decorative; only data edges connect the real concepts.
-  const w=getWorld(data.world), accent=color(w.accent), secondary=color(w.secondary);
+  const w=getWorld(data.world), accent=color(w.accent), secondary=color(w.secondary), routeIndex=new Map((data.route||[]).map((id,i)=>[id,i])), routeColor=color("#efcd85");
   for(let i=0;i<(resolvedQuality==="eco"?220:420);i++){
    const k=i+w.seed*101, tone=hash(k+4000), z=-2+hash(k+1000)*33, x=(hash(k+2000)-.5)*30,y=(hash(k+3000)-.5)*21;
    const c=accent.map((v,j)=>v*.35+secondary[j]*.35+.16*tone);
@@ -182,7 +182,7 @@ function create(canvas,grid){
    }
    for(const f of sculptureGeometry(w.pattern,layer,resolvedQuality==="eco"?24:48,resolvedQuality==="eco"?6:8)){
     const c=accent.map((v,k)=>(v*.65+secondary[k]*.35)*(.44+.56*f.light));
-    const opacity=(layer===data.index?.10:.035)*(.45+.55*f.light);
+    const opacity=(layer===data.index?.085:.028)*(.45+.55*f.light);
     for(const v of [f.a,f.b,f.c])put(fs,v,c,opacity,1);
    }
   }
@@ -196,11 +196,11 @@ function create(canvas,grid){
      put(ls,a,c,i===data.index?.16:.035,1);put(ls,b,c,i===data.index?.16:.035,1);}}
   }
   for(const [a,b] of data.edges){const A=map.get(a),B=map.get(b);if(!A||!B)continue;const on=A.layer===data.index||B.layer===data.index, emphasized=A.highlight&&B.highlight;
-    const alpha=emphasized?.50:on?.21:.035;
-    for(let i=0;i<6;i++){const t=i/6,u=(i+1)/6;put(ls,curve(A,B,t),A.c.map((v,j)=>v+(B.c[j]-v)*t),alpha,1);put(ls,curve(A,B,u),A.c.map((v,j)=>v+(B.c[j]-v)*u),alpha,1);}
+    const ai=routeIndex.get(a),bi=routeIndex.get(b),onRoute=ai!==undefined&&bi!==undefined&&Math.abs(ai-bi)===1;const alpha=onRoute?.92:emphasized?.50:on?.21:.035;
+    for(let i=0;i<6;i++){const t=i/6,u=(i+1)/6;put(ls,curve(A,B,t),onRoute?routeColor:A.c.map((v,j)=>v+(B.c[j]-v)*t),alpha,1);put(ls,curve(A,B,u),onRoute?routeColor:A.c.map((v,j)=>v+(B.c[j]-v)*u),alpha,1);}
   }
   exhibits=0;
-  for(const p of nodes){const active=p.layer===data.index,c=p.highlight?accent:p.c;put(ps,p,c,active?.68:.36,active?58:25);
+  for(const p of nodes){const active=p.layer===data.index,c=routeIndex.has(p.id)?routeColor:p.highlight?accent:p.c;put(ps,p,c,active?.68:.36,active?58:25);
    if(!active)continue;
    exhibits++;
    const scale=(DIST+p.z-data.index*STEP)/(Math.min(width,height)*FOCAL)*Math.min(23,height/Math.ceil(data.layers[data.index].length/data.cols)*.19);
@@ -264,6 +264,7 @@ function create(canvas,grid){
 root.DepthScene={create,project,positions,color,STEP,DIST,WORLDS,getWorld,worldPath,curve,sculpturePoint,sculptureGeometry,journeyCamera,conceptMesh,conceptSeed,drawExhibit,materialShade};
 if(typeof module!=='undefined')module.exports=root.DepthScene;
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
