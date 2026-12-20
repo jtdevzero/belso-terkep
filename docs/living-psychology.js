@@ -30,7 +30,12 @@ const MODELS=Object.freeze({
  energia:{title:'Feladatok és rendelkezésre álló idő',intro:'A példa egy naptár két lehetséges felosztását mutatja, nem méri az energiaszintet vagy a kiégést.',options:['Minden feladat egyszerre','Egyeztetett prioritások'],stages:[
  {label:'Feladatok',id:'tulterheltseg',texts:['Három külön feladat ugyanarra az időszakra kerül.','Ugyanaz a három feladat kerül a naptárba.']},
  {label:'Időkeret',id:'hatarok',texts:['A szereplő még nem egyeztetett a feladatok sorrendjéről vagy határidejéről.','A szereplő egyezteti a sorrendet és a határidőket.']},
- {label:'Lehetséges válasz',id:'megallas',texts:['A modellben a feladatok versengenek ugyanazért az időért.','A modellben a feladatok időben elkülöníthetők; a terhelés ettől még nem feltétlenül szűnik meg.']}]}
+ {label:'Lehetséges válasz',id:'megallas',texts:['A modellben a feladatok versengenek ugyanazért az időért.','A modellben a feladatok időben elkülöníthetők; a terhelés ettől még nem feltétlenül szűnik meg.']}]},
+ 'szulo-kamasz':{title:'Egy becsapott ajtó után',intro:'Egy hétköznapi, kitalált családi helyzet két lehetséges olvasata. A kamasz érzéseit és szándékait egyik változat sem állapítja meg.',options:['Gyors következtetés','Nyitott megfigyelés'],stages:[
+ {label:'Helyzet',id:'hangulatingadozas',texts:['A szülő egy váratlan, indulatos reakciót észlel egy beszélgetés után.','A szülő ugyanazt az indulatos reakciót veszi észre, és különválasztja a viselkedést a feltételezett indítéktól.']},
+ {label:'Értelmezés',id:'fuggetlenedes',texts:['A jelenetben a szülő rögtön személyes elutasításnak értelmezi a történteket, bár nem ismeri a másik okait.','A jelenetben több értelmezés marad nyitva, köztük az önálló tér igénye is.']},
+ {label:'Kapcsolódás',id:'kibekules',texts:['A konfliktus folytatódhat vagy csillapodhat; ezt a példa nem tudja megjósolni.','A kitalált helyzetben egy későbbi, nyugodt egyeztetés lehetősége jelenik meg; a másik reakciója nincs előre meghatározva.']}]}
+
 });
 function cleanRoute(ids,known,max=8){const set=new Set();return(Array.isArray(ids)?ids:[]).filter(id=>typeof id==='string'&&known.has(id)&&!set.has(id)&&(set.add(id),true)).slice(0,max);}
 function modelScene(canvas,world,stage,option,reduced){
