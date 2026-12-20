@@ -15,7 +15,7 @@ const WORLDS=Object.freeze({
  veszteseg:{name:'Nyitott pályák',short:'Veszteség és újrakezdés',accent:'#c9d6ff',secondary:'#d8b8ec',fog:'#2b3456',pattern:'spiral',seed:83},
  'ertelem-orom':{name:'Fénykert',short:'Öröm és értelem',accent:'#a8edbd',secondary:'#f4d786',fog:'#1a523d',pattern:'bloom',seed:97},
  energia:{name:'Áramlási mező',short:'Energia és kiégés',accent:'#d2b4ff',secondary:'#ff9fce',fog:'#43296a',pattern:'helix',seed:113},
-'szulo-kamasz':{name:'Nemzedékek csillagívei',short:'Családban, kamasszal',accent:'#8de6bd',secondary:'#edc58e',fog:'#174d46',pattern:'kinship',seed:131}
+ 'szulo-kamasz':{name:'Összekötő nyolcas',short:'Szülő és kamasz',accent:'#8fe3c2',secondary:'#f4c68a',fog:'#173f3a',pattern:'lemniscate',seed:131}
 });
 const getWorld=id=>WORLDS[id]||WORLDS.atlas;
 function worldPath(kind,t,track=1){
@@ -27,7 +27,7 @@ function worldPath(kind,t,track=1){
  case 'wave':return {x:(t-.5)*11,y:Math.sin(a+track*.75)*r*.37+(track-2)*.9,z:Math.cos(a*1.5+track)*.9};
  case 'spiral':{const a=t*Math.PI*3.2+track*.4;const rr=.5+t*r*1.4;return{x:Math.cos(a)*rr,y:Math.sin(a)*rr*.74,z:(t-.5)*1.7};}
  case 'bloom':{const rr=r*(.76+.24*Math.cos(a*5+track*.7));return{x:Math.cos(a)*rr,y:Math.sin(a)*rr*.83,z:Math.sin(a*5)*.45};}
- case 'kinship':{const q=a+track*.36,rr=1.3+.32*track;return{x:(track%2?-.9:.9)+rr*Math.cos(q)+.42*Math.cos(2*q),y:rr*Math.sin(q)*.77+.30*Math.sin(3*q),z:Math.sin(q*2+track)*.62+track*.19};}
+ case 'lemniscate':{const d=1+Math.sin(a)*Math.sin(a);return {x:Math.cos(a)*r*1.25/d,y:Math.sin(a)*Math.cos(a)*r*1.15/d,z:Math.sin(a*2)*.42};}
  case 'helix':return {x:(t-.5)*10,y:Math.sin(a*1.8+track*Math.PI*.7)*r*.43,z:Math.cos(a*1.8+track*Math.PI*.7)*1.15};
  default:{const rr=r*(.94+.06*Math.sin(a*3+track));return{x:Math.cos(a)*rr,y:Math.sin(a)*rr*.77,z:Math.sin(a+track)*.33};}
  }

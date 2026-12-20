@@ -48,4 +48,4 @@ A közösségi média szépített képet mutat. Az összehasonlítás sosem fair
 - [[felteketenyseg|Féltékenység]]
 - [[belso-kritikus|Belső kritikus]]
 - [[fomo|Kimaradástól való félelem]]
-- [[osszehasonlitas|Összehasonlítás és közösségi média]]
+- [[osszehasonlitas|Összehasonlítás]]

@@ -1048,7 +1048,7 @@ window.TERKEP = {
   },
   {
    "id": "identitas",
-   "cim": "Ki vagyok én? Az identitás keresése",
+   "cim": "Identitás keresése",
    "reteg": "jelenseg",
    "szin": "#7A3E9D",
    "megfogo": "Próbálgatom, ki lehetnék, és még nem tudom.",
@@ -1496,7 +1496,7 @@ window.TERKEP = {
   },
   {
    "id": "osszehasonlitas",
-   "cim": "Összehasonlítás és közösségi média",
+   "cim": "Összehasonlítás",
    "reteg": "jelenseg",
    "szin": "#B45F06",
    "megfogo": "Mások kirakatát látom, a sajátom hátsó helyiségeit.",

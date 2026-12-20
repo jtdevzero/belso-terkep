@@ -50,4 +50,4 @@ A valódi hovatartozás nem 'mindenkinek tetszeni'. Inkább megtalálni azokat, 
 - [[empatia]]
 - [[bizalom]]
 - [[konfliktuskerules]]
-- [[identitas|Ki vagyok én? Az identitás keresése]]
+- [[identitas|Identitás keresése]]

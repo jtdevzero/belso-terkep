@@ -1,6 +1,6 @@
 ---
 id: identitas
-cim: Ki vagyok én? Az identitás keresése
+cim: Identitás keresése
 reteg: jelenseg
 szin: "#7A3E9D"
 megfogo: "Próbálgatom, ki lehetnék, és még nem tudom."
@@ -17,7 +17,7 @@ kep: "kepek/identitas.svg"
 allapot: ellenorzendo
 ---
 
-# Ki vagyok én? Az identitás keresése
+# Identitás keresése
 
 > Próbálgatom, ki lehetnék, és még nem tudom.
 

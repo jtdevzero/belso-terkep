@@ -1,6 +1,6 @@
 ---
 id: osszehasonlitas
-cim: Összehasonlítás és közösségi média
+cim: Összehasonlítás
 reteg: jelenseg
 szin: "#B45F06"
 megfogo: "Mások kirakatát látom, a sajátom hátsó helyiségeit."
@@ -17,7 +17,7 @@ kep: "kepek/osszehasonlitas.svg"
 allapot: ellenorzendo
 ---
 
-# Összehasonlítás és közösségi média
+# Összehasonlítás
 
 > Mások kirakatát látom, a sajátom hátsó helyiségeit.
 
