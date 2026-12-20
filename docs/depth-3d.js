@@ -17,7 +17,7 @@ function positions(items,layer,width,height,cols){
  const rows=Math.ceil(items.length/cols), f=Math.min(width,height)*FOCAL;
  return items.map((n,i)=>{
   const row=Math.floor(i/cols), col=i%cols, count=Math.min(cols,items.length-row*cols);
-  const x=(col-(count-1)/2)*width/cols*.89, y=((rows-1)/2-row)*height/Math.max(1,rows)*.78+Math.min(16,height*.055);
+  const x=(col-(count-1)/2)*width/cols*.89, y=((rows-1)/2-row)*height/Math.max(1,rows)*.78+Math.min(16,height*.075);
   const z=layer*STEP+(hash(i+layer*31)-.5)*.8, scale=(DIST+z-layer*STEP)/f;
   return {id:n.id,x:x*scale,y:y*scale,z,c:color(n.szin),layer,highlight:!!n.highlight};
  });
@@ -25,12 +25,12 @@ function positions(items,layer,width,height,cols){
 const VS='attribute vec3 aPos;attribute vec4 aColor;attribute float aSize;uniform vec3 uCamera;uniform vec2 uSize;uniform float uDpr;varying vec4 vColor;void main(){vec3 p=aPos-uCamera;float z=p.z;float focal=min(uSize.x,uSize.y)*1.15;vec2 screen=p.xy*focal/max(z,.45);gl_Position=vec4(screen.x/(uSize.x*.5),screen.y/(uSize.y*.5),clamp(z/90.,0.,.99),1.);float fade=smoothstep(.45,1.8,z);vColor=vec4(aColor.rgb,aColor.a*fade);if(z<=.45){gl_Position=vec4(3.,3.,1.,1.);}gl_PointSize=clamp(aSize*5.8/max(z,.45)*uDpr,1.,96.); }';
 const FS='precision mediump float;varying vec4 vColor;uniform float uPoints;void main(){if(uPoints>.5){vec2 xy=gl_PointCoord-.5;float r=length(xy)*2.;if(r>1.)discard;float glow=exp(-r*r*5.)*(1.-smoothstep(.72,1.,r));float core=1.-smoothstep(.07,.22,r);gl_FragColor=vec4(mix(vColor.rgb,vec3(.95,.99,1.),core*.9),vColor.a*max(glow*.72,core));}else{gl_FragColor=vColor;}}';
 function makeGL(canvas){
- const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false});
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:false});
  if(!gl)return null;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const a=shader(gl.VERTEX_SHADER,VS),b=shader(gl.FRAGMENT_SHADER,FS),p=gl.createProgram();gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.deleteShader(a);gl.deleteShader(b);gl.useProgram(p);
  const attrs=['aPos','aColor','aSize'].map(k=>gl.getAttribLocation(p,k));const unis=['uCamera','uSize','uDpr','uPoints'].map(k=>gl.getUniformLocation(p,k));const buffers=[gl.createBuffer(),gl.createBuffer()];
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.disable(gl.DEPTH_TEST);
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
  function upload(which,values){gl.bindBuffer(gl.ARRAY_BUFFER,buffers[which]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);}
  function draw(which,count,mode,cam,w,h,dpr){
   if(!count)return;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,buffers[which]);
@@ -57,21 +57,21 @@ function create(canvas,grid){
   const ps=[],ls=[],map=new Map(nodes.map(n=>[n.id,n]));
   const put=(arr,p,c,alpha,size)=>arr.push(p.x,p.y,p.z,c[0],c[1],c[2],alpha,size);
   // A deterministic star field occupying the same 3D volume as the graph.
-  for(let i=0;i<850;i++){const z=-2+hash(i+1000)*33, x=(hash(i+2000)-.5)*32,y=(hash(i+3000)-.5)*24;const tone=hash(i+4000);put(ps,{x,y,z},[.32+tone*.36,.49+tone*.36,.68+tone*.24],.13+hash(i+5000)*.32,2+hash(i+6000)*3);}
+  for(let i=0;i<850;i++){const z=-2+hash(i+1000)*33, x=(hash(i+2000)-.5)*32,y=(hash(i+3000)-.5)*24;const tone=hash(i+4000);put(ps,{x,y,z},[.32+tone*.36,.49+tone*.36,.68+tone*.24],.28+hash(i+5000)*.40,2.4+hash(i+6000)*4);}
   // Each plane is outlined without suggesting causal hierarchy.
   const palette=data.colors.map(color);
   for(let i=0;i<4;i++){const c=palette[i],z=i*STEP;
-   for(let ring=1;ring<=3;ring++){const r=ring*1.65;for(let j=0;j<90;j++){const a=j*Math.PI*2/90,b=(j+1)*Math.PI*2/90;put(ls,{x:Math.cos(a)*r,y:Math.sin(a)*r*.78,z},c,.10,1);put(ls,{x:Math.cos(b)*r,y:Math.sin(b)*r*.78,z},c,.10,1);}}
+   for(let ring=1;ring<=3;ring++){const r=ring*1.65;for(let j=0;j<90;j++){const a=j*Math.PI*2/90,b=(j+1)*Math.PI*2/90;put(ls,{x:Math.cos(a)*r,y:Math.sin(a)*r*.78,z},c,i===data.index?.36:.15,1);put(ls,{x:Math.cos(b)*r,y:Math.sin(b)*r*.78,z},c,i===data.index?.36:.15,1);}}
   }
-  for(const [a,b] of data.edges){const A=map.get(a),B=map.get(b);if(!A||!B)continue;const on=A.layer===data.index||B.layer===data.index;const alpha=on?.22:.07;put(ls,A,A.c,alpha,1);put(ls,B,B.c,alpha,1);}
-  for(const p of nodes){const active=p.layer===data.index;put(ps,p,p.highlight?[1,.8,.42]:p.c,active?.97:.35,active?(p.highlight?63:45):24);}
+  for(const [a,b] of data.edges){const A=map.get(a),B=map.get(b);if(!A||!B)continue;const on=A.layer===data.index||B.layer===data.index;const alpha=on?.48:.12;put(ls,A,A.c,alpha,1);put(ls,B,B.c,alpha,1);}
+  for(const p of nodes){const active=p.layer===data.index;put(ps,p,p.highlight?[1,.8,.42]:p.c,active?1:.53,active?(p.highlight?77:62):34);}
   points=ps.length/8;lines=ls.length/8;gpu.upload(0,ps);gpu.upload(1,ls);
   gpu.gl.viewport(0,0,canvas.width,canvas.height);
  }
  function updateLabels(){
   if(!gpu||lost)return;
   for(const n of nodes){const label=labels.get(n.id);if(!label)continue;const p=project(n,cam,width,height);if(!p){label.style.visibility='hidden';continue;}
-   label.style.visibility='visible';label.style.left=clamp(p.x,Math.min(62,width*.22),width-Math.min(62,width*.22))+'px';label.style.top=clamp(p.y+14,18,height-25)+'px';
+   label.style.visibility='visible';label.style.left=clamp(p.x,Math.min(62,width*.22),width-Math.min(62,width*.22))+'px';label.style.top=clamp(p.y+28,24,height-25)+'px';
   }
  }
  function frame(){
