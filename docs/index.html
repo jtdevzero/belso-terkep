@@ -6,6 +6,8 @@
 <title>Belső térkép – érzések, jelenségek, minták</title>
 <meta name="description" content="Felfedezhető csillagtérkép érzésekről, lelki jelenségekről és mintákról. Rövid, érthető magyarázatok felnőtteknek, tinédzsereknek és szülőknek, ovis mesékkel.">
 <meta name="theme-color" content="#f1f5f9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-192.png">
 <meta property="og:title" content="Belső térkép">
 <meta property="og:description" content="Pszichológia mindenkinek: érzések, jelenségek és minták egy csillagtérképen.">
 <meta property="og:type" content="website">
@@ -536,6 +538,7 @@ bk.onclick=()=>{ kid=!kid; bk.classList.toggle('on',kid); bk.textContent=kid?'Fe
   document.getElementById('w2').onclick=close;
   document.getElementById('w3').onclick=()=>{ close(); bk.click(); };
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&!w.hidden) close(); }); })();
+if('serviceWorker' in navigator && location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 resize(); applyLayout(); fit(false);
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);
