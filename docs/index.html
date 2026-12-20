@@ -107,6 +107,14 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 .to b{display:block;font:600 14px var(--sans);color:var(--ink)}.to span{font-size:12.5px;color:var(--mute)}
 .to.on{outline:2px solid var(--gold);background:#fffdf5}
 .themeb{bottom:calc(112px + env(safe-area-inset-bottom))}
+#kt{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#kt h3{margin-top:0}.kin input{width:100%;box-sizing:border-box;font:15px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px}
+.kbtn{display:flex;gap:8px;margin:8px 0}.kbtn button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);font:600 13.5px var(--sans);cursor:pointer;background:#fff;color:var(--ink2)}
+#ktk{border-color:#0F5C4A;color:#0F5C4A}#ktn{border-color:#475569}
+.kcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kcols b{font:600 12px var(--sans);color:var(--mute)}
+.kcols ul{list-style:none;margin:6px 0 0;padding:0}.kcols li{font-size:13.5px;padding:6px 8px;border-radius:8px;background:#f1f5f9;margin-bottom:5px;display:flex;justify-content:space-between;gap:6px}
+.kcols li button{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;min-width:28px;color:var(--mute)}
+.khint{font-size:13.5px;color:#0F5C4A;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -358,10 +366,10 @@ function openNode(id){
   det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
-    ${kid&&n.gy?kidBody(n):adultBody(n)}
+    ${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}
     <h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
     <div class="note" style="${kid?'display:none':''}">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
-  det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
+  initKontroll(); det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
@@ -369,6 +377,21 @@ function openNode(id){
   target.y = n.y + (wide?0:(vh*.18)/target.s);
   history.replaceState(null,'','#'+id);
 }
+function kontrollTool(){ return `<div class="ktool" id="kt"><h3>Próbáld ki: Mi van a kezemben?</h3>
+  <p style="font-size:13.5px;margin:4px 0 8px">Írd be, ami most foglalkoztat, és válaszd ki, hová tartozik. Semmi nem kerül sehová, csak a böngésződben marad, és bezáráskor eltűnik.</p>
+  <div class="kin"><input id="kti" maxlength="80" placeholder="pl. Hogy mit szól majd a főnököm" aria-label="Mi foglalkoztat?"></div>
+  <div class="kbtn"><button id="ktk">Kezemben van</button><button id="ktn">Nincs a kezemben</button></div>
+  <div class="kcols"><div><b>Kezemben van</b><ul id="kul"></ul></div><div><b>Nincs a kezemben</b><ul id="kur"></ul></div></div>
+  <p class="khint" id="khint"></p></div>`; }
+function initKontroll(){ const kt=document.getElementById('kt'); if(!kt) return; const L=[],R=[];
+  const inp=document.getElementById('kti'), hint=document.getElementById('khint');
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function draw(){ const f=(a,k)=>a.map((t,i)=>`<li>${esc(t)}<button data-k="${k}" data-i="${i}" aria-label="Törlés">&times;</button></li>`).join('');
+    document.getElementById('kul').innerHTML=f(L,'l'); document.getElementById('kur').innerHTML=f(R,'r');
+    hint.textContent = L.length&&R.length ? 'Az elsőből válassz egyet, és tegyél érte ma egy nagyon kis lépést. A másodikat próbáld ma elengedni: nem megoldani, csak letenni.' : (L.length||R.length ? 'Írj még valamit, hogy lásd a különbséget.' : '');
+    kt.querySelectorAll('li button').forEach(b=>b.onclick=()=>{ (b.dataset.k==='l'?L:R).splice(+b.dataset.i,1); draw(); }); }
+  const add=a=>{ const v=inp.value.trim(); if(!v) return; a.push(v); inp.value=''; inp.focus(); draw(); };
+  document.getElementById('ktk').onclick=()=>add(L); document.getElementById('ktn').onclick=()=>add(R); }
 function closeDetail(){ det.classList.remove('open'); sel=null; if(history.replaceState) history.replaceState(null,'',location.pathname+location.search); if(!hasW) fit(true); }
 
 // --- check-in ---
