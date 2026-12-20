@@ -72,3 +72,17 @@ assert.deepEqual(A.shortestPath(G.nodes,G.edges,'duh','duh'),['duh']);assert.dee
 for(const a of G.nodes)for(const b of G.nodes){const p=A.shortestPath(G.nodes,G.edges,a.id,b.id);if(p.length){assert.equal(p[0],a.id);assert.equal(p.at(-1),b.id);assert.equal(new Set(p).size,p.length);assert.ok(p.every((id,i)=>i===0||edgeSet.has(p[i-1]+'|'+id)));}}
 assert.deepEqual(A.cleanIds(['duh','duh','bad','bizalom'],G.nodes),['duh','bizalom']);
 console.log('PASS: full 3D atlas, all ordered node-pair paths, real edge integrity and journal ID validation');
+const M=require('../docs/living-mind.js');
+assert.equal(Object.keys(M.titles).length,G.nodes.length);
+assert.equal(new Set(M.groups.flat()).size,G.nodes.length);
+const profiles=G.nodes.map(n=>M.profile(n));assert.equal(new Set(profiles.map(p=>p.seed)).size,G.nodes.length);
+assert.equal(new Set(profiles.map(p=>p.title)).size,G.nodes.length);
+const meshSignatures=new Set();
+for(const n of G.nodes){const p=M.profile(n);assert.ok(M.titles[n.id]&&M.groups[p.group].includes(n.id));const mesh=M.geometry(p,20,8);assert.equal(mesh.length,320);
+ assert.ok(mesh.flat().every(v=>[v.x,v.y,v.z].every(Number.isFinite)));meshSignatures.add(JSON.stringify(mesh));
+ for(const tri of mesh.slice(0,20))for(const v of tri)assert.ok(M.project(v,400,300,.4,.15,1).z>0);
+ const links=M.neighbors(G.nodes,G.edges,n.id);assert.ok(links.every(b=>edgeSet.has(n.id+'|'+b.id)));assert.ok(M.neighbors(G.nodes,G.edges,n.id,'deep').every(b=>M.LEVELS.indexOf(b.reteg)>M.LEVELS.indexOf(n.reteg)));
+ for(const mode of ['deep','variety','new'])for(const len of [3,5,8]){const route=M.plan(G.nodes,G.edges,n.id,len,mode,['duh','onertekeles']);assert.equal(route[0],n.id);assert.equal(route.length,len);assert.equal(new Set(route).size,route.length);assert.ok(route.every((id,i)=>!i||edgeSet.has(route[i-1]+'|'+id)));}
+}
+assert.equal(meshSignatures.size,G.nodes.length);assert.deepEqual(M.plan(G.nodes,G.edges,'unknown',5),[]);
+console.log('PASS: 63 concept art profiles, unique finite 3D meshes, all direct/deeper links, 567 generated routes');
