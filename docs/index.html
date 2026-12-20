@@ -123,6 +123,11 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 .layers button{border:1px solid var(--line);background:var(--card);color:var(--ink2);font:600 12.5px var(--sans);padding:0 12px;min-height:34px;border-radius:999px;cursor:pointer}
 .layers button[aria-pressed="true"]{outline:2px solid var(--gold);background:#fffdf5}
 @media (max-width:700px){.layers{display:none}}
+.welcome{position:fixed;inset:0;z-index:30;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}.welcome[hidden]{display:none}
+.wcard{background:#f8fafc;border-radius:20px;max-width:460px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(15,23,42,.35);max-height:92vh;overflow:auto}
+.wcard h2{font-family:var(--serif);font-size:28px;margin:0 0 8px;color:var(--sapphire)}.wcard p{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 14px}
+.wd{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;min-height:56px}
+.wd b{display:block;font:600 15.5px var(--sans);color:var(--ink)}.wd span{font-size:13.5px;color:var(--mute)}.wd:hover,.wd:focus-visible{border-color:var(--gold);background:#fffdf5}
 </style>
 </head>
 <body>
@@ -145,6 +150,15 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
   <p style="font-size:13.5px;color:var(--mute);margin:0">Billentyűzettel és képernyőolvasóval is böngészhető lista.</p>
   <div id="llist"></div>
 </aside>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
+  <div class="wcard">
+    <h2 id="wt">Üdv a Belső térképen</h2>
+    <p>Ez egy csillagtérkép az érzésekről, a lelki jelenségekről és a mintákról, amelyek mögöttük vannak. Nem teszt és nem diagnózis, csak felfedezés. Honnan indulnál?</p>
+    <button class="wd" id="w1"><b>Most mit érzek?</b><span>Mondatokat jelölsz be, a térkép megmutatja, merre érdemes menni.</span></button>
+    <button class="wd" id="w2"><b>Csak böngészek</b><span>Húzd, nagyítsd, kattints egy csillagra.</span></button>
+    <button class="wd" id="w3"><b>Szülőként jöttem</b><span>Rövid mesék és közös gyakorlatok a kisebbeknek.</span></button>
+  </div>
+</div>
 <aside class="panel" id="temap" aria-label="Témák">
   <button class="x" id="xtema" aria-label="Bezár">&times;</button>
   <h2>Témák</h2>
@@ -494,6 +508,14 @@ document.getElementById('bhelp').onclick=()=>hp.classList.toggle('open');
 document.getElementById('xhelp').onclick=()=>hp.classList.remove('open');
 const bk=document.getElementById('bkid');
 bk.onclick=()=>{ kid=!kid; bk.classList.toggle('on',kid); bk.textContent=kid?'Felnőtteknek':'Gyerekeknek'; closeDetail(); closeCheck(); document.getElementById('bcheck').style.display=kid?'none':''; };
+(function(){ const w=document.getElementById('welcome'); let seen=false; try{ seen=localStorage.getItem('bt_udv')==='1'; }catch(e){}
+  const hasHash=location.hash.length>1||/[?&]stilus=/.test(location.search);
+  function close(){ w.hidden=true; try{localStorage.setItem('bt_udv','1');}catch(e){} }
+  if(!seen&&!hasHash){ w.hidden=false; setTimeout(()=>document.getElementById('w1').focus(),50); }
+  document.getElementById('w1').onclick=()=>{ close(); openCheck(); };
+  document.getElementById('w2').onclick=close;
+  document.getElementById('w3').onclick=()=>{ close(); bk.click(); };
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!w.hidden) close(); }); })();
 resize(); applyLayout(); fit(false);
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);
