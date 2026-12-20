@@ -1,6 +1,6 @@
 // Verzió: minden kiadásnál emeld, hogy a régi gyorsítótár törlődjön.
-const V = 'bt-v10';
-const MAG = ['./', 'index.html', 'data.js', 'depth-3d.js?v=10', 'living-psychology.js?v=10', 'atlas-nexus.js?v=10', 'living-mind.js?v=10', 'immersive-universe.js?v=10', 'manifest.webmanifest', 'ikon-192.png'];
+const V = 'bt-v11';
+const MAG = ['./', 'index.html', 'data.js', 'depth-3d.js?v=11', 'living-psychology.js?v=11', 'atlas-nexus.js?v=11', 'living-mind.js?v=11', 'immersive-universe.js?v=11', 'manifest.webmanifest', 'ikon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(MAG)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -12,6 +12,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; })));
   }
 });
+
 
 
 
