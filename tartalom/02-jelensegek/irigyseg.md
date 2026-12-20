@@ -9,6 +9,7 @@ kapcsolatok:
   - szomorusag
   - felteketenyseg
   - belso-kritikus
+  - fomo
 kep: "kepek/irigyseg.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ A közösségi média szépített képet mutat. Az összehasonlítás sosem fair
 - [[szomorusag|Szomorúság]]
 - [[felteketenyseg|Féltékenység]]
 - [[belso-kritikus|Belső kritikus]]
+- [[fomo|Kimaradástól való félelem]]

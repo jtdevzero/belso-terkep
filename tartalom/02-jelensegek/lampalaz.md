@@ -11,6 +11,7 @@ kapcsolatok:
   - szorongas
   - zavar
   - magabiztossag
+  - tarsas-szorongas
 kep: "kepek/lampalaz.svg"
 allapot: vazlat
 ---
@@ -49,3 +50,4 @@ Az izgalom és a lámpaláz energiája ugyanaz. A jelentést te adod neki.
 - [[szorongas|Szorongás]]
 - [[zavar|Zavar]]
 - [[magabiztossag|Magabiztosság]]
+- [[tarsas-szorongas|Társas szorongás]]

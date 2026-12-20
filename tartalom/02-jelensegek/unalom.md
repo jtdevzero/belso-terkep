@@ -9,6 +9,7 @@ kapcsolatok:
   - szomorusag
   - magany
   - halogatas
+  - fomo
 kep: "kepek/unalom.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ Ha mindig unatkozol, kérdezd meg magadtól, mi hiányzik: kihívás, kapcsolat 
 - [[szomorusag|Szomorúság]]
 - [[magany|Magány]]
 - [[halogatas|Halogatás]]
+- [[fomo|Kimaradástól való félelem]]

@@ -8,7 +8,7 @@
   cim: Kapcsolatok és kötődés
   szin: "#9F1239"
   leiras: Hogyan kötődünk, szeretünk, és mitől távolodunk el.
-  csomopontok: [kotodesi-stilusok, szeretetnyelvek, bizalom, szerelem, felteketenyseg, magany, empatia, hala, koragi-kotodes, hovatartozas, sebezhetoseg]
+  csomopontok: [kotodesi-stilusok, szeretetnyelvek, bizalom, szerelem, felteketenyseg, magany, empatia, hala, koragi-kotodes, hovatartozas, sebezhetoseg, elutasitas, fomo]
 - id: hatarok-duh
   cim: Határok és düh
   szin: "#C2410C"
@@ -18,7 +18,7 @@
   cim: Szorongás és biztonság
   szin: "#1E40AF"
   leiras: Amikor a test és az elme készenlétben van.
-  csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, stresszvalasz, idegrendszer, kontroll, alapszuksegletek]
+  csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, stresszvalasz, tarsas-szorongas, idegrendszer, kontroll, alapszuksegletek]
 - id: veszteseg
   cim: Veszteség és újrakezdés
   szin: "#475569"

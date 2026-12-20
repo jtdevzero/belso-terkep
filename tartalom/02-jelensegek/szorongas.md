@@ -13,6 +13,7 @@ kapcsolatok:
   - tulterheltseg
   - idegrendszer
   - kontroll
+  - tarsas-szorongas
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[tulterheltseg|Túlterheltség]]
 - [[idegrendszer|Az idegrendszer és a biztonság érzete]]
 - [[kontroll|Kontroll és bizonytalanság]]
+- [[tarsas-szorongas|Társas szorongás]]

@@ -16,6 +16,7 @@ kapcsolatok:
   - megvetes
   - onertekeles
   - sebezhetoseg
+  - elutasitas
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -54,3 +55,4 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[megvetes|Megvetés]]
 - [[onertekeles|Önértékelés]]
 - [[sebezhetoseg|Sebezhetőség és bátorság]]
+- [[elutasitas|Elutasítás fájdalma]]
