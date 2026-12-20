@@ -413,6 +413,24 @@ body.museum-view #bmuzeum{z-index:12}
 #generated-list{padding-left:24px;font:14px/1.6 var(--sans);color:#e5f1f8}
 #generated-start{margin-left:6px}
 @media(max-width:700px){#mind-room{width:calc(100% - 12px);height:calc(100dvh - 12px);border-radius:14px}#mind-room .room-head{padding:12px;position:sticky;top:0;z-index:2}#mind-room .room-layout{height:auto;min-height:100%}#mind-room .room-main{display:block}#mind-room .room-visual{padding:9px;gap:8px}#mind-room .room-stage{min-height:250px;height:clamp(250px,40dvh,350px)}#room-canvas{min-height:0;height:100%}#mind-room .room-aside{overflow:visible;padding:15px;border-left:0;border-top:1px solid #304658}#mind-room .room-modes button{padding:7px 5px;font-size:12px}#mind-room .room-controls button{padding:7px 9px}#mind-room .room-controls label{font-size:11px}.route-generator .route-options{grid-template-columns:1fr 1fr}.route-generator .route-options label:first-child{grid-column:span 2}}
+#universe-canvas,#universe-process{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+#universe-canvas{cursor:grab}#universe-canvas:active{cursor:grabbing}
+#room-engine{position:absolute;top:11px;left:11px;color:#d8eaf2;background:#08121ddc;border:1px solid #536d80;border-radius:7px;padding:5px 8px;max-width:85%;font:600 10px var(--sans);pointer-events:none}
+#room-caption{background:linear-gradient(90deg,transparent,#030910aa,transparent);padding:5px}
+#mind-room .room-camera{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#mind-room .room-camera button{min-height:38px}
+#room-walk-controls{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+#room-walk-controls button{flex:1;min-width:40px;padding:5px 9px}
+#room-camera-note{font:12px var(--sans);color:#aac0cf;flex:1}
+#room-process-panel{display:flex;flex-direction:column;gap:10px;border-top:1px solid #304658;padding-top:12px}
+#room-process-panel select{min-height:42px;width:100%;background:#122637;color:#eaf3fa;border:1px solid #476479;border-radius:9px;padding:8px;font:600 13px var(--sans)}
+#room-process-options,#room-process-stages{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#room-process-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+#room-process-options button,#room-process-stages button{padding:7px;font-size:12px;overflow-wrap:anywhere}
+#room-process-text{padding:10px;background:#102234;border-radius:8px}
+#room-process-open{width:100%}
+#room-caption{font-size:clamp(15px,1.8vw,22px)}
+@media(max-width:700px){#mind-room .room-modes{display:grid;grid-template-columns:1fr 1fr}#mind-room .room-modes button{min-height:39px}#mind-room .room-camera{gap:5px}#mind-room .room-camera button{font-size:12px;padding:6px 9px}#room-camera-note{flex-basis:100%}#room-engine{font-size:9px;top:6px;left:6px}}
 @media(prefers-reduced-motion:reduce){#mind-room *{animation:none!important;transition:none!important}}
 /* Világos mélységnézet: ugyanaz a jelenet, halvány slate háttéren, sötétített fényekkel. */
 body.depth-view.dv-light{--bg1:#f8fafc;--bg2:#f1f5f9;--bg3:#e2e8f0;--ink:#0f172a;--ink2:#334155;--mute:#475569;--line:#cbd5e1;--sapphire:#0b3d91;--burgundy:#7f1d1d;--gold:#a16207;--panel:rgba(248,250,252,.98);--card:#fff}
@@ -455,6 +473,7 @@ body.dv-light #mind-room button,body.dv-light #mind-room input{background:#fff;c
 body.dv-light #mind-room button[aria-pressed=true]{background:#e0e7ff;border-color:#0b3d91}
 body.dv-light #mind-room .room-stage{background:#e2e8f0;border-color:#cbd5e1}
 body.dv-light #room-caption{color:#0f172a;text-shadow:0 1px 3px #fff}
+body.dv-light #mind-room #room-caption{background:linear-gradient(90deg,transparent,#ffffffbb,transparent)}body.dv-light #room-process-panel select{background:#fff;color:#0f172a;border-color:#94a3b8}body.dv-light #room-process-text{background:#e2e8f0}body.dv-light #room-camera-note{color:#475569}
 body.dv-light #mind-room .room-controls label{color:#334155}
 body.dv-light #mind-room .room-aside{background:#fff;border-left-color:#cbd5e1}
 body.dv-light #mind-room h3{color:#0f172a}body.dv-light #mind-room p{color:#334155}
@@ -521,10 +540,14 @@ body.dv-light #room-link-list button :not(strong):not(b),body.dv-light #room-lin
 <dialog id="mind-room" aria-labelledby="room-title">
  <div class="room-layout"><div class="room-head"><div><span id="room-layer"></span><h2 id="room-title"></h2></div><button id="room-close" type="button" aria-label="Kiállítótér bezárása">Kilépés</button></div>
  <div class="room-main"><section class="room-visual" aria-label="Interaktív térbeli installáció">
-  <div class="room-stage"><canvas id="room-canvas" aria-label="Forgatható térbeli installáció. A kapcsolódó fogalmak a listából is elérhetők."></canvas><div id="room-caption"></div></div>
-  <div class="room-modes" role="group" aria-label="Installáció nézete"><button id="room-form" type="button" aria-pressed="true">Installáció</button><button id="room-links-mode" type="button" aria-pressed="false">Kapcsolatok</button><button id="room-deep" type="button" aria-pressed="false">Mélyebb rétegek</button></div>
-  <div class="room-controls"><button id="room-left" type="button" aria-label="Tér forgatása balra">↶</button><button id="room-right" type="button" aria-label="Tér forgatása jobbra">↷</button><label for="room-zoom">Nagyítás</label><input id="room-zoom" type="range" min=".65" max="1.32" step=".03" value="1"><button id="room-reset" type="button">Alaphelyzet</button></div>
- </section><aside class="room-aside"><p id="room-quote"></p><p id="room-note" class="room-note">Az installáció művészi metafora, nem az érzelmek mértéke vagy biológiai ábrázolása.</p><div class="room-actions"><button id="room-back" type="button">‹ Előző tér</button><button id="room-read" type="button">Fogalom olvasása</button></div><h3 id="room-links-title">Kapcsolódó terek</h3><p id="room-count" class="room-note" aria-live="polite"></p><ul id="room-link-list"></ul><p class="room-note">A kapcsolatok fogalmi összefüggések, nem szükségszerű okok.</p></aside></div></div>
+  <div class="room-stage"><canvas id="room-canvas" aria-label="Forgatható térbeli installáció. A kapcsolódó fogalmak a listából is elérhetők."></canvas><canvas id="universe-canvas" hidden aria-label="Valódi WebGL térbeli galéria"></canvas><canvas id="universe-process" hidden aria-label="Szemléltető folyamatábra"></canvas><div id="room-engine"></div><div id="room-caption"></div></div>
+  <div class="room-modes" role="group" aria-label="Installáció nézete"><button id="room-form" type="button" aria-pressed="true">Installáció</button><button id="room-links-mode" type="button" aria-pressed="false">Kapcsolatok</button><button id="room-deep" type="button" aria-pressed="false">Mélyebb rétegek</button><button id="room-process" type="button" aria-pressed="false">Folyamatmodell</button></div>
+  <div class="room-controls"><button id="room-left" type="button" aria-label="Tér forgatása balra">↶</button><button id="room-right" type="button" aria-label="Tér forgatása jobbra">↷</button><label for="room-zoom">Nagyítás</label><input id="room-zoom" type="range" min=".65" max="1.32" step=".03" value="1"><button id="room-reset" type="button">Alaphelyzet</button></div><div class="room-camera"><button id="room-walk" type="button" aria-pressed="false">Bejárás</button><div id="room-walk-controls" hidden role="group" aria-label="Séta irányítása"><button id="room-walk-left" aria-label="Lépés balra">←</button><button id="room-walk-forward" aria-label="Lépés előre">↑</button><button id="room-walk-back" aria-label="Lépés hátra">↓</button><button id="room-walk-right" aria-label="Lépés jobbra">→</button></div><span id="room-camera-note">Forgasd a teret az egérrel vagy az ujjaddal.</span></div>
+ </section><aside class="room-aside"><p id="room-quote"></p><p id="room-note" class="room-note">Az installáció művészi metafora, nem az érzelmek mértéke vagy biológiai ábrázolása.</p><div class="room-actions"><button id="room-back" type="button">‹ Előző tér</button><button id="room-read" type="button">Fogalom olvasása</button></div><section id="room-process-panel" hidden aria-label="Szemléltető folyamatmodell">
+ <h3 id="room-process-title"></h3><p id="room-process-intro"></p><label for="room-model">Szemléltető téma</label><select id="room-model"></select>
+ <div id="room-process-options" role="group" aria-label="Példaszituáció változatai"></div><div id="room-process-stages" role="group" aria-label="Folyamat állomásai"></div><p id="room-process-text" aria-live="polite"></p><button id="room-process-open" type="button"></button><p class="room-note">Szerkesztett példaszituáció, nem diagnózis, előrejelzés vagy szükségszerű ok-okozati modell.</p>
+</section>
+<h3 id="room-links-title">Kapcsolódó terek</h3><p id="room-count" class="room-note" aria-live="polite"></p><ul id="room-link-list"></ul><p class="room-note">A kapcsolatok fogalmi összefüggések, nem szükségszerű okok.</p></aside></div></div>
 </dialog>
 
 <button class="style" id="bstyle">Stílus</button>
@@ -586,10 +609,11 @@ body.dv-light #room-link-list button :not(strong):not(b),body.dv-light #room-lin
 </aside>
 
 <script src="data.js"></script>
-<script src="depth-3d.js?v=9"></script>
-<script src="living-psychology.js?v=9"></script>
-<script src="atlas-nexus.js?v=9"></script>
+<script src="depth-3d.js?v=10"></script>
+<script src="living-psychology.js?v=10"></script>
+<script src="atlas-nexus.js?v=10"></script>
 <script src="living-mind.js?v=10"></script>
+<script src="immersive-universe.js?v=10"></script>
 <script>
 (function(){
 const D = window.TERKEP;
@@ -1185,17 +1209,34 @@ const museumTabs=[labTab,routeTab,atlasTab,journalTab];museumTabs.forEach((tab,i
 
 /* Living Mind: no new persistent data. */
 const mind=window.LivingMind,room=document.getElementById('mind-room'),roomCanvas=document.getElementById('room-canvas');
-let roomView=null,roomId=null,roomMode='form',roomTrail=[],generated=[];
+let roomView=null,roomId=null,roomMode='form',roomTrail=[],generated=[],roomWalking=false,roomModel='onbecsules',roomStage=0,roomVariant=0,roomProcessCleanup=null;
 const rid=id=>document.getElementById(id);
-function stopRoom(){if(roomView){roomView.destroy();roomView=null;}}
+function stopRoom(){if(roomProcessCleanup){roomProcessCleanup();roomProcessCleanup=null;}if(roomView){roomView.destroy();roomView=null;}}
 function closeRoom(){stopRoom();if(room.open)room.close();roomId=null;roomTrail=[];if(sel&&det.classList.contains('open')){stopExhibit();startExhibit(N[sel]);rid('room-enter')?.focus();}}
 function renderRoomLinks(){const n=N[roomId],mode=roomMode==='deep'?'deep':'all',links=mind.neighbors(D.nodes,D.edges,n.id,mode),list=rid('room-link-list');list.replaceChildren();rid('room-links-title').textContent=mode==='deep'?'Mélyebb terek':'Kapcsolódó terek';rid('room-count').textContent=links.length?links.length+' közvetlen fogalmi kapcsolat':'Nincs további mélyebb kapcsolat ebben a nézetben.';for(const link of links){const li=document.createElement('li'),b=document.createElement('button'),name=document.createElement('span'),layer=document.createElement('small');b.type='button';b.dataset.roomGo=link.id;name.textContent=link.cim;layer.textContent=RETEG[link.reteg];b.append(name,layer);b.onclick=()=>openRoom(link.id,true);li.append(b);list.append(li);}if(!links.length){const li=document.createElement('li');li.textContent='Válts a Kapcsolatok nézetre a többi átjáróhoz.';list.append(li);}}
-function setRoomMode(mode){roomMode=mode;for(const [id,m] of [['room-form','form'],['room-links-mode','links'],['room-deep','deep']])rid(id).setAttribute('aria-pressed',String(m===mode));roomView?.setMode(mode);if(roomId)renderRoomLinks();}
-function openRoom(id,follow=false){if(!mind||!N[id]||kid||!depthMode)return;if(follow&&roomId&&roomId!==id)roomTrail.push(roomId);else if(!room.open)roomTrail=[];roomId=id;const n=N[id],p=mind.profile(n);stopRoom();if(sel!==id)openNode(id,true);stopExhibit();room.style.setProperty('--room-accent',p.color);rid('room-layer').textContent=RETEG[n.reteg]+' · Kiállítótér';rid('room-title').textContent=n.cim;rid('room-caption').textContent=p.title;rid('room-quote').textContent=n.megfogo;rid('room-back').disabled=!roomTrail.length;rid('room-zoom').value='1';if(!room.open)room.showModal();room.scrollTop=0;roomView=mind.create(roomCanvas,n,mind.neighbors(D.nodes,D.edges,id),next=>openRoom(next,true),reduced.matches);setRoomMode(follow?'links':'form');rid('room-close').focus({preventScroll:true});}
+const universe=window.ImmersiveUniverse,universeCanvas=rid('universe-canvas'),processCanvas=rid('universe-process');
+function roomEngine(n,p,forceFallback=false){stopRoom();const links=mind.neighbors(D.nodes,D.edges,n.id);roomCanvas.hidden=true;processCanvas.hidden=true;universeCanvas.hidden=false;
+ if(universe&&!forceFallback){roomView=universe.create(universeCanvas,n,p,mind.geometry(p,48,20),links,next=>openRoom(next,true),reduced.matches,()=>{if(room.open&&roomId===n.id){roomEngine(n,p,true);setRoomMode(roomMode);}},document.body.classList.contains('dv-light'));}
+ if(!roomView){universeCanvas.hidden=true;roomCanvas.hidden=false;roomView=mind.create(roomCanvas,n,links,next=>openRoom(next,true),reduced.matches);}
+ room.dataset.renderer=roomView.renderer==='webgl'?'webgl':'projected';rid('room-engine').textContent=room.dataset.renderer==='webgl'?'WebGL · '+universe.architecture(p).name:'Térbeli vetítés · kompatibilis mód';rid('room-walk').disabled=room.dataset.renderer!=='webgl';setRoomWalk(false);
+}
+function setRoomWalk(on){roomWalking=!!on&&roomView?.renderer==='webgl';roomView?.setWalk?.(roomWalking);rid('room-walk').setAttribute('aria-pressed',String(roomWalking));rid('room-walk-controls').hidden=!roomWalking;rid('room-camera-note').textContent=roomWalking?'Nyilakkal lépj, húzással nézz körül.':'Forgasd a teret az egérrel vagy az ujjaddal.';}
+function renderRoomProcess(){const m=living.MODELS[roomModel];rid('room-process-title').textContent=m.title;rid('room-process-intro').textContent=m.intro;rid('room-model').value=roomModel;
+ const options=rid('room-process-options');options.replaceChildren();m.options.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.setAttribute('aria-pressed',String(i===roomVariant));b.onclick=()=>{roomVariant=i;renderRoomProcess();};options.append(b);});
+ const stages=rid('room-process-stages');stages.replaceChildren();m.stages.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.label;b.setAttribute('aria-pressed',String(i===roomStage));b.onclick=()=>{roomStage=i;renderRoomProcess();};stages.append(b);});
+ const st=m.stages[roomStage];rid('room-process-text').textContent=st.texts[roomVariant];rid('room-process-open').textContent=N[st.id].cim+' terének megnyitása';rid('room-process-open').onclick=()=>openRoom(st.id,true);rid('room-caption').textContent=st.label+' · '+N[st.id].cim;
+ if(roomView.renderer==='webgl'){roomView.setProcess(roomStage,roomVariant);}else{if(roomProcessCleanup)roomProcessCleanup();processCanvas.hidden=false;roomCanvas.hidden=true;roomProcessCleanup=living.modelScene(processCanvas,worldInfo(roomModel),roomStage,roomVariant,reduced.matches);}
+}
+function setRoomMode(mode){roomMode=mode;for(const [id,m] of [['room-form','form'],['room-links-mode','links'],['room-deep','deep'],['room-process','process']])rid(id).setAttribute('aria-pressed',String(m===mode));const proc=mode==='process';rid('room-process-panel').hidden=!proc;for(const id of ['room-links-title','room-count','room-link-list'])rid(id).hidden=proc;if(!proc){if(roomProcessCleanup){roomProcessCleanup();roomProcessCleanup=null;}processCanvas.hidden=true;if(roomView?.renderer!=='webgl')roomCanvas.hidden=false;if(roomId)rid('room-caption').textContent=mind.profile(N[roomId]).title;roomView?.setMode(mode);if(roomId)renderRoomLinks();}else{if(roomView?.renderer==='webgl')roomView.setMode('process');renderRoomProcess();}}
+function openRoom(id,follow=false){if(!mind||!N[id]||kid||!depthMode)return;if(follow&&roomId&&roomId!==id)roomTrail.push(roomId);else if(!room.open)roomTrail=[];roomId=id;const n=N[id],p=mind.profile(n);stopRoom();if(sel!==id)openNode(id,true);stopExhibit();room.style.setProperty('--room-accent',p.color);rid('room-layer').textContent=RETEG[n.reteg]+' · Kiállítótér';rid('room-title').textContent=n.cim;rid('room-caption').textContent=p.title;rid('room-quote').textContent=n.megfogo;rid('room-back').disabled=!roomTrail.length;rid('room-zoom').value='1';if(!room.open)room.showModal();room.scrollTop=0;roomModel=D.temak.find(t=>living.MODELS[t.id]&&t.csomopontok.includes(id))?.id||'onbecsules';roomStage=0;roomVariant=0;roomEngine(n,p);setRoomMode(follow?'links':'form');rid('room-close').focus({preventScroll:true});}
 rid('room-close').onclick=closeRoom;rid('room-read').onclick=closeRoom;room.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();closeRoom();});room.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeRoom();}});room.addEventListener('close',()=>{if(!room.open)stopRoom();});
 rid('room-back').onclick=()=>{const id=roomTrail.pop();if(id)openRoom(id,false);};
-rid('room-left').onclick=()=>roomView?.rotate(-.3);rid('room-right').onclick=()=>roomView?.rotate(.3);rid('room-zoom').oninput=e=>roomView?.setZoom(+e.target.value);rid('room-reset').onclick=()=>{roomView?.reset();rid('room-zoom').value='1';};
-for(const [id,m] of [['room-form','form'],['room-links-mode','links'],['room-deep','deep']])rid(id).onclick=()=>setRoomMode(m);
+rid('room-left').onclick=()=>roomView?.rotate(-.3);rid('room-right').onclick=()=>roomView?.rotate(.3);rid('room-zoom').oninput=e=>roomView?.setZoom(+e.target.value);rid('room-reset').onclick=()=>{roomView?.reset();setRoomWalk(false);rid('room-zoom').value='1';};
+for(const [id,m] of [['room-form','form'],['room-links-mode','links'],['room-deep','deep'],['room-process','process']])rid(id).onclick=()=>setRoomMode(m);
+rid('room-walk').onclick=()=>setRoomWalk(!roomWalking);
+for(const [id,f,s] of [['room-walk-left',0,-.55],['room-walk-forward',.55,0],['room-walk-back',-.55,0],['room-walk-right',0,.55]])rid(id).onclick=()=>roomView?.move?.(f,s);
+room.addEventListener('keydown',e=>{if(!roomWalking||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(e.key)||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;e.preventDefault();const f=['ArrowUp','w'].includes(e.key)?.55:['ArrowDown','s'].includes(e.key)?-.55:0,s=['ArrowRight','d'].includes(e.key)?.55:['ArrowLeft','a'].includes(e.key)?-.55:0;roomView?.move?.(f,s);});
+for(const [id,m] of Object.entries(living.MODELS)){const o=document.createElement('option');o.value=id;o.textContent=worldInfo(id).short;rid('room-model').append(o);}rid('room-model').onchange=e=>{roomModel=e.target.value;roomVariant=0;roomStage=0;renderRoomProcess();};
 function renderGenerated(){const list=rid('generated-list');list.replaceChildren();for(const id of generated){const li=document.createElement('li');li.textContent=N[id].cim;li.dataset.generatedId=id;list.append(li);}rid('generated-start').disabled=generated.length<2;rid('generated-status').textContent=generated.length?generated.length+' összekapcsolt állomás.':'';}
 if(mind){const pick=rid('generated-from');for(const n of D.nodes.slice().sort((a,b)=>a.cim.localeCompare(b.cim,'hu'))){const o=document.createElement('option');o.value=n.id;o.textContent=n.cim;pick.append(o);}pick.value='duh';rid('generated-build').onclick=()=>{generated=mind.plan(D.nodes,D.edges,pick.value,+rid('generated-length').value,rid('generated-mode').value,journal.enabled?journal.visited:[]);renderGenerated();};for(const id of ['generated-from','generated-length','generated-mode'])rid(id).onchange=()=>{generated=[];renderGenerated();};rid('generated-start').onclick=()=>{if(generated.length<2)return;closeMuseum();startWalk({id:'generated',cim:'Kapcsolati felfedezőút',seta:generated.slice()});};}
 
