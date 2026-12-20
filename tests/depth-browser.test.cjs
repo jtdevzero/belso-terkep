@@ -26,7 +26,8 @@ const path=require('node:path');
  await page.screenshot({path:'test-output/roots-'+viewport.width+'.png'});
  await page.locator('#dive').evaluate(e=>e.scrollTop=0);await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
  await page.locator('#bview').click();assert.equal(await page.locator('#dive').isVisible(),false);await page.locator('#bview').click();assert.ok(await page.locator('#dive').isVisible());
- await page.locator('#blist').click();await page.locator('#lsearch').fill('szegyen');assert.ok(await page.locator('#llist button').count()>0);await page.locator('#xlist').click();\n await page.locator('#bcheck').click();assert.ok(await page.locator('#check').evaluate(e=>e.classList.contains('open')));await page.locator('#xcheck').click();
+ await page.locator('#blist').click();await page.locator('#lsearch').fill('szegyen');assert.ok(await page.locator('#llist button').count()>0);await page.locator('#xlist').click();
+ await page.locator('#bcheck').click();assert.ok(await page.locator('#check').evaluate(e=>e.classList.contains('open')));await page.locator('#xcheck').click();
  await page.locator('#bkid').click();assert.equal(await page.locator('#dive').isVisible(),false);await page.locator('#bkid').click();
  assert.deepEqual(errors,[]);await page.close();console.log('PASS',viewport);
  }
