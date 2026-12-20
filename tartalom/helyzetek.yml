@@ -1,0 +1,57 @@
+# Helyzetből indulok: hétköznapi mondatok, amelyekhez csomópontokat ajánlunk. Nem diagnózis.
+- id: kamasz-ajto
+  cim: A kamaszom becsapja az ajtót
+  leiras: Függetlenedés, hullámzó hangulat, düh és a kibékülés lehetőségei.
+  csomopontok: [fuggetlenedes, hangulatingadozas, duh, kibekules, hatarok, megallas]
+- id: szulo-faradt
+  cim: Szülőként kimerültem
+  leiras: Amikor a gondoskodás többet kér, mint amennyi visszatöltődik.
+  csomopontok: [szuloi-kimerultseg, kiegeses, jo-szulo-nyomas, onegyuttereze, hatarok, magany]
+- id: veszekedes-utan
+  cim: Összevesztünk, és szeretnék kibékülni
+  leiras: A javítás és a bocsánatkérés útjai.
+  csomopontok: [kibekules, empatia, bunt, megallas, asszertivitas, megbanas]
+- id: nem-eleg
+  cim: Mások mellett úgy érzem, kevés vagyok
+  leiras: Összehasonlítás, belső kritikus és az önértékelés.
+  csomopontok: [osszehasonlitas, irigyseg, onertekeles, belso-kritikus, perfekcionizmus, magabiztossag]
+- id: vizsga-elott
+  cim: Vizsga vagy fellépés előtt szorongok
+  leiras: Mi történik a testben, és mi segíthet.
+  csomopontok: [lampalaz, szorongas, iskolai-nyomas, stresszvalasz, idegrendszer, megallas]
+- id: nem-alszom
+  cim: Rosszul alszom, és ettől minden nehezebb
+  leiras: Alvás, stressz és a hangulat kapcsolata.
+  csomopontok: [alvas-es-hangulat, stresszvalasz, idegrendszer, tulterheltseg, szorongas]
+- id: kimaradtam
+  cim: Kimaradtam, nem hívtak
+  leiras: Elutasítás, kirekesztés és a hovatartozás vágya.
+  csomopontok: [elutasitas, fomo, baratsag-es-kirekesztes, magany, hovatartozas, tarsas-szorongas]
+- id: valas
+  cim: A szüleink külön mennek
+  leiras: Mit érezhet a gyerek, és mit segíthet a szülő.
+  csomopontok: [szulo-valas-es-kapcsolat, gyasz, bunt, szomorusag, koragi-kotodes, alapszuksegletek]
+- id: testverek
+  cim: A gyerekek folyton versengenek
+  leiras: Testvérféltékenység, igazságérzet és határok.
+  csomopontok: [testverfeltekenyseg, felteketenyseg, igazsagerzet, hatarok, empatia]
+- id: kepernyo
+  cim: A képernyő mellett nem tudunk leállni
+  leiras: Figyelem, unalom és a kimaradástól való félelem.
+  csomopontok: [kepernyoido-es-figyelem, halogatas, unalom, fomo, hatarok]
+- id: ki-vagyok
+  cim: Nem tudom, ki vagyok
+  leiras: Az identitás keresése és az értékek.
+  csomopontok: [identitas, ertekek, hovatartozas, zavar, kivancsisag]
+- id: nem-tudok-nemet
+  cim: Nem tudok nemet mondani
+  leiras: Megfelelési kényszer, határok és bűntudat.
+  csomopontok: [hatarok, megfeleles-kenyszer, asszertivitas, konfliktuskerules, bunt, belso-kritikus]
+- id: harag
+  cim: Nem tudom elengedni a haragot
+  leiras: Neheztelés, bosszú, elengedés.
+  csomopontok: [elengedes, neheztel, bosszu, megbanas, kontroll]
+- id: szegyen
+  cim: Szégyellem magam
+  leiras: A szégyen, az önegyüttérzés és a bátorság.
+  csomopontok: [szegyen, onegyuttereze, sebezhetoseg, belso-kritikus, elutasitas]

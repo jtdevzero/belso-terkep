@@ -185,7 +185,16 @@ def main():
         for c in t.get("seta", []):
             if c not in t["csomopontok"] or c not in nodes:
                 sys.exit(f"Séta hibás pont: {t['id']}: {c}")
-    data = {"temak": temak, "w": W, "h": H, "pw": PW, "ph": PH, "layers": layers, "nodes": out_nodes,
+    helyzetek = yaml.safe_load(open(os.path.join(TARTALOM, "helyzetek.yml"), encoding="utf-8"))
+    hid = set()
+    for h in helyzetek:
+        if h["id"] in hid:
+            sys.exit(f"Dupla helyzet: {h['id']}")
+        hid.add(h["id"])
+        for c in h["csomopontok"]:
+            if c not in nodes:
+                sys.exit(f"Helyzet ismeretlen csomópont: {h['id']}: {c}")
+    data = {"helyzetek": helyzetek, "temak": temak, "w": W, "h": H, "pw": PW, "ph": PH, "layers": layers, "nodes": out_nodes,
             "edges": [list(e) for e in sorted(edges)], "checkin": checkin}
     os.makedirs(WEB, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, indent=1)

@@ -526,6 +526,8 @@ body.dv-light #mind-room .room-aside{background:#fff;border-left-color:#cbd5e1}
 body.dv-light #mind-room h3{color:#0f172a}body.dv-light #mind-room p{color:#334155}
 body.dv-light #room-quote{color:#7c4a03!important}
 body.dv-light #room-link-list button :not(strong):not(b),body.dv-light #room-link-list button span,body.dv-light #room-link-list button small{color:#475569!important}
+.hh{font:600 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--sapphire);margin:16px 0 6px}
+.hz{border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:6px;background:var(--card)}.hz summary{cursor:pointer;font:600 14px var(--sans);min-height:40px;display:flex;align-items:center;color:var(--ink)}.hz p{font-size:13px;color:var(--mute);margin:2px 0 8px}.hz .sbtn{margin:10px 0 6px}
 </style>
 </head>
 <body>
@@ -629,6 +631,9 @@ body.dv-light #room-link-list button :not(strong):not(b),body.dv-light #room-lin
   <button class="x" id="xtema" aria-label="Bezár">&times;</button>
   <h2>Témák</h2>
   <p style="font-size:13.5px;color:var(--mute);margin:0">Válassz egy témát, és a térképen kigyúlnak az összetartozó csillagok, az érzésektől a gyökerekig.</p>
+  <h3 class="hh">Helyzetből indulok</h3>
+  <div id="hlist"></div>
+  <h3 class="hh">Témák</h3>
   <div id="tlist"></div>
   <div id="twalk"></div><button class="reset" id="treset">Kijelölés törlése</button>
 </aside>
@@ -1017,11 +1022,16 @@ const lp=document.getElementById('listp'), ll=document.getElementById('llist');
 document.getElementById('blist').onclick=()=>{ closeDetail(); closeCheck(); tp.classList.remove('open'); lp.classList.toggle('open'); };
 // --- témák ---
 const tp=document.getElementById('temap'), tl=document.getElementById('tlist'); let tema=null;
+function renderHelyzetek(){ const hl=document.getElementById('hlist'); if(!hl||!D.helyzetek)return;
+  hl.innerHTML=D.helyzetek.map(h=>`<details class="hz"><summary>${escH(h.cim)}</summary><p>${escH(h.leiras)}</p><div class="chips">${h.csomopontok.map(chip).join('')}</div><button class="sbtn hmark" data-h="${h.id}">Megjelölés a térképen</button></details>`).join('');
+  hl.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); });
+  hl.querySelectorAll('.hmark').forEach(b=>b.onclick=()=>{ const h=D.helyzetek.find(x=>x.id===b.dataset.h); if(walk)endWalk(); tema=null; closeDetail(); cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; h.csomopontok.forEach(c=>weights[c]=1); hasW=true; renderRes(); fit(true); renderTemak(); renderWalkBtn(); depthPage=0; renderDepth(); tp.classList.remove('open'); }); }
 function renderTemak(){ tl.innerHTML=(D.temak||[]).map(t=>`<button class="to ${t.id===tema?'on':''}" data-t="${t.id}" aria-pressed="${t.id===tema}"><i style="background:${t.szin}"></i><div><b>${t.cim}</b><span>${t.leiras} (${t.csomopontok.length} csillag)</span></div></button>`).join('');
   tl.querySelectorAll('.to').forEach(b=>b.onclick=()=>setTema(b.dataset.t===tema?null:b.dataset.t)); }
 function setTema(id){ if(walk&&walk.t.id!==id)endWalk(); tema=id; closeDetail(); cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; hasW=false; renderRes();
   if(id){ const t=D.temak.find(x=>x.id===id); t.csomopontok.forEach(c=>weights[c]=1); hasW=true; fit(true); }
   else fit(true); renderTemak(); renderWalkBtn(); depthPage=0; renderDepth(); }
+renderHelyzetek();
 let walk=null;
 function endWalk(){walk=null;document.getElementById('walk').hidden=true;if(det.classList.contains('open'))det.querySelector('.exhibit-tour')?.remove();if(depthMode)renderDepth();}
 function startWalk(t){if(!t||!Array.isArray(t.seta)||!t.seta.length)return;walk={t,i:0};tp.classList.remove('open');stepWalk(0);}
