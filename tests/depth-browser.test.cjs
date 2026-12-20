@@ -79,6 +79,7 @@ const path=require('node:path');
  const plan=await page.locator('#generated-list li').evaluateAll(ls=>ls.map(x=>x.dataset.generatedId));assert.ok(await page.evaluate(ids=>ids.every((id,i)=>!i||window.TERKEP.edges.some(([a,b])=>(a===id&&b===ids[i-1])||(b===id&&a===ids[i-1]))),plan));
  await page.locator('#generated-start').click();assert.equal(await page.locator('#detail h2').innerText(),'Düh');
  await page.locator('#room-enter').click();assert.ok(await page.locator('#mind-room').isVisible());assert.equal(await page.locator('#room-title').innerText(),'Düh');
+ const roomHead=await page.locator('.room-head').boundingBox(),roomMain=await page.locator('.room-main').boundingBox();assert.ok(roomHead.y+roomHead.height<=roomMain.y+1,'gallery header must not overlap content');
  await page.waitForFunction(()=>+document.getElementById('room-canvas').dataset.facets>1000);
  assert.equal(await page.locator('#room-canvas').getAttribute('data-flying'),'false');
  assert.ok(await page.locator('#room-canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
