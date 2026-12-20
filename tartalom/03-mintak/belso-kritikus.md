@@ -10,6 +10,9 @@ kapcsolatok:
   - megbanas
   - sema
   - megfeleles-kenyszer
+  - perfekcionizmus
+  - halogatas
+  - onegyuttereze
 kep: "kepek/belso-kritikus.svg"
 allapot: vazlat
 ---
@@ -42,3 +45,6 @@ A belső hang nem tény. Nem kell mindent elhinned, amit mond.
 - [[megbanas|Megbánás]]
 - [[sema|Sémák]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
+- [[perfekcionizmus|Perfekcionizmus]]
+- [[halogatas|Halogatás]]
+- [[onegyuttereze|Önegyüttérzés]]

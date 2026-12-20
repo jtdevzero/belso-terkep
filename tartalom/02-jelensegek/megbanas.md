@@ -8,6 +8,8 @@ kapcsolatok:
   - bunt
   - szomorusag
   - belso-kritikus
+  - gyasz
+  - onegyuttereze
 kep: "kepek/megbanas.svg"
 allapot: vazlat
 ---
@@ -38,3 +40,5 @@ A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.
 - [[bunt|Bűntudat]]
 - [[szomorusag|Szomorúság]]
 - [[belso-kritikus|Belső kritikus]]
+- [[gyasz|Gyász]]
+- [[onegyuttereze|Önegyüttérzés]]

@@ -10,6 +10,12 @@ kapcsolatok:
   - lampalaz
   - sema
   - belso-kritikus
+  - szorongas
+  - neheztel
+  - buszkeseg
+  - kiegeses
+  - perfekcionizmus
+  - hatarok
 kep: "kepek/megfeleles-kenyszer.svg"
 allapot: vazlat
 ---
@@ -42,3 +48,9 @@ Nem kötelező mindenkinek tetszened. Az igazán fontos emberek akkor is szeretn
 - [[lampalaz|Lámpaláz]]
 - [[sema|Sémák]]
 - [[belso-kritikus|Belső kritikus]]
+- [[szorongas|Szorongás]]
+- [[neheztel|Neheztelés]]
+- [[buszkeseg|Büszkeség]]
+- [[kiegeses|Kiégés]]
+- [[perfekcionizmus|Perfekcionizmus]]
+- [[hatarok|Személyes határok]]

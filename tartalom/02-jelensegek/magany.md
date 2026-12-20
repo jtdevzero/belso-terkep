@@ -8,6 +8,8 @@ kapcsolatok:
   - szomorusag
   - bizalom
   - kotodesi-stilusok
+  - unalom
+  - gyasz
 kep: "kepek/magany.svg"
 allapot: vazlat
 ---
@@ -43,3 +45,5 @@ Ha magányos vagy, az nem azt jelenti, hogy veled van baj. Sok ember érzi ugyan
 - [[szomorusag|Szomorúság]]
 - [[bizalom|Bizalom és szeretet]]
 - [[kotodesi-stilusok|Kötődési stílusok]]
+- [[unalom|Unalom]]
+- [[gyasz|Gyász]]

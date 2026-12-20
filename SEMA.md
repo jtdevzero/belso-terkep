@@ -13,7 +13,7 @@ Minden csomópont egy Obsidian-jegyzet a `tartalom/` mappában. A frontmatter ad
 | `megfogo` | szöveg | Egy mondat, amely a csillagra kattintva elsőként látszik. |
 | `kapcsolatok` | lista | Az `id`-k, amelyekhez csillagvonal vezet. |
 | `kep` | útvonal | Kép vagy videó helye (a Higgsfield/X-Field keretből). Üres, amíg nincs. |
-| `allapot` | `vazlat` / `felulvizsgalt` / `kesz` | Szakmai átnézés állapota. |
+| `allapot` | `vazlat` / `ellenorzendo` / `felulvizsgalt` / `kesz` | Szakmai átnézés állapota. Az `ellenorzendo` azt jelzi, hogy az állítások kutatási hátterét külön érdemes ellenőrizni (például szeretetnyelvek, sémák, kötődés, gyász, kiégés). |
 
 ## Törzs (fix szakaszok, ebben a sorrendben)
 
@@ -35,11 +35,11 @@ A későbbi gyerekes, mesés nézet új szakaszként kerül ide (`## Gyerekeknek
 - Ahol a tudományos háttér gyenge vagy vitatott (például a szeretetnyelvek), a szöveg ezt kimondja.
 - A `allapot: vazlat` csomópontokat szakmailag át kell nézni, mielőtt kikerülnek élesbe.
 
-## Az első szelet (24 csomópont)
+## Az első szelet (39 csomópont)
 
 - **Érzések (8):** öröm, bizalom és szeretet, félelem, meglepetés, szomorúság, düh, undor, várakozás.
-- **Jelenségek (11):** bűntudat, szégyen, bosszú, irigység, féltékenység, lámpaláz, győzelmi mámor, szerelem, igazságérzet, megbánás, magány.
-- **Minták (5):** kötődési stílusok, megfelelési kényszer, szeretetnyelvek, sémák, belső kritikus.
+- **Jelenségek (21):** bűntudat, szégyen, bosszú, irigység, féltékenység, lámpaláz, győzelmi mámor, szerelem, igazságérzet, megbánás, magány, szorongás, neheztelés, hála, büszkeség, unalom, remény, gyász, kiégés, empátia, megkönnyebbülés, csalódottság.
+- **Minták (9):** kötődési stílusok, megfelelési kényszer, szeretetnyelvek, sémák, belső kritikus, perfekcionizmus, személyes határok, halogatás, önegyüttérzés.
 
 ## Következő lépések
 

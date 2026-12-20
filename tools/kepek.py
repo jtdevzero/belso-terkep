@@ -18,6 +18,10 @@ MOTIF = {
     "szerelem": "petals", "igazsagerzet": "balance", "megbanas": "waves",
     "magany": "lone", "kotodesi-stilusok": "constel", "megfeleles-kenyszer": "constel",
     "szeretetnyelvek": "constel", "sema": "constel", "belso-kritikus": "constel",
+    "szorongas": "rings", "neheztel": "turn", "hala": "petals", "buszkeseg": "burst", "unalom": "waves",
+    "remeny": "ember", "gyasz": "drops", "kiegeses": "fog", "empatia": "orbit", "megkonnyebbules": "pop",
+    "csalodas": "drops", "perfekcionizmus": "constel", "hatarok": "balance", "halogatas": "waves",
+    "onegyuttereze": "petals",
 }
 
 

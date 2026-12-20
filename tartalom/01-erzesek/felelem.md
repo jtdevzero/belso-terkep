@@ -9,6 +9,11 @@ kapcsolatok:
   - szegyen
   - megfeleles-kenyszer
   - sema
+  - szorongas
+  - kiegeses
+  - megkonnyebbules
+  - perfekcionizmus
+  - halogatas
 kep: "kepek/felelem.svg"
 allapot: vazlat
 ---
@@ -45,3 +50,8 @@ A félelem nem azt jelenti, hogy nem vagy elég jó. Azt jelenti, hogy fontos va
 - [[szegyen|Szégyen]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[sema|Sémák]]
+- [[szorongas|Szorongás]]
+- [[kiegeses|Kiégés]]
+- [[megkonnyebbules|Megkönnyebbülés]]
+- [[perfekcionizmus|Perfekcionizmus]]
+- [[halogatas|Halogatás]]

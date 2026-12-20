@@ -10,6 +10,12 @@ kapcsolatok:
   - szerelem
   - kotodesi-stilusok
   - szeretetnyelvek
+  - hala
+  - remeny
+  - gyasz
+  - empatia
+  - hatarok
+  - onegyuttereze
 kep: "kepek/bizalom.svg"
 allapot: vazlat
 ---
@@ -47,3 +53,9 @@ Nem vagy gyenge attól, ha megbízol valakiben. A kockázat valós, ezért kell 
 - [[szerelem|Szerelem]]
 - [[kotodesi-stilusok|Kötődési stílusok]]
 - [[szeretetnyelvek|Szeretetnyelvek]]
+- [[hala|Hála]]
+- [[remeny|Remény]]
+- [[gyasz|Gyász]]
+- [[empatia|Empátia]]
+- [[hatarok|Személyes határok]]
+- [[onegyuttereze|Önegyüttérzés]]

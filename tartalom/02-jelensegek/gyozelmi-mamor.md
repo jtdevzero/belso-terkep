@@ -8,6 +8,7 @@ kapcsolatok:
   - orom
   - varakozas
   - megfeleles-kenyszer
+  - buszkeseg
 kep: "kepek/gyozelmi-mamor.svg"
 allapot: vazlat
 ---
@@ -38,3 +39,4 @@ A versengésben a vesztes is tanul. A győzelem nem azonos azzal, hogy értékes
 - [[orom|Öröm]]
 - [[varakozas|Várakozás]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
+- [[buszkeseg|Büszkeség]]

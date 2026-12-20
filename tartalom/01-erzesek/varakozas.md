@@ -9,6 +9,11 @@ kapcsolatok:
   - gyozelmi-mamor
   - orom
   - meglepetes
+  - szorongas
+  - unalom
+  - remeny
+  - megkonnyebbules
+  - csalodas
 kep: "kepek/varakozas.svg"
 allapot: vazlat
 ---
@@ -45,3 +50,8 @@ A várakozás lehet izgalom és szorongás is egyszerre. Mindkettő normális.
 - [[gyozelmi-mamor|Győzelmi mámor]]
 - [[orom|Öröm]]
 - [[meglepetes|Meglepetés]]
+- [[szorongas|Szorongás]]
+- [[unalom|Unalom]]
+- [[remeny|Remény]]
+- [[megkonnyebbules|Megkönnyebbülés]]
+- [[csalodas|Csalódottság]]

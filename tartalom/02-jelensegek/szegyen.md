@@ -10,6 +10,8 @@ kapcsolatok:
   - undor
   - belso-kritikus
   - sema
+  - perfekcionizmus
+  - onegyuttereze
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -42,3 +44,5 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[undor|Undor]]
 - [[belso-kritikus|Belső kritikus]]
 - [[sema|Sémák]]
+- [[perfekcionizmus|Perfekcionizmus]]
+- [[onegyuttereze|Önegyüttérzés]]

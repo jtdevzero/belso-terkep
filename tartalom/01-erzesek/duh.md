@@ -9,6 +9,9 @@ kapcsolatok:
   - bosszu
   - szomorusag
   - felelem
+  - neheztel
+  - csalodas
+  - hatarok
 kep: "kepek/duh.svg"
 allapot: vazlat
 ---
@@ -45,3 +48,6 @@ A düh érzése nem rossz. Az számít, mit teszel vele.
 - [[bosszu|Bosszú]]
 - [[szomorusag|Szomorúság]]
 - [[felelem|Félelem]]
+- [[neheztel|Neheztelés]]
+- [[csalodas|Csalódottság]]
+- [[hatarok|Személyes határok]]

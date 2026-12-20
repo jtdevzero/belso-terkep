@@ -9,7 +9,7 @@ kapcsolatok:
   - szerelem
   - kotodesi-stilusok
 kep: "kepek/szeretetnyelvek.svg"
-allapot: vazlat
+allapot: ellenorzendo
 ---
 
 # Szeretetnyelvek

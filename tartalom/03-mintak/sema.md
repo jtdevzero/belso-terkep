@@ -11,8 +11,9 @@ kapcsolatok:
   - belso-kritikus
   - megfeleles-kenyszer
   - igazsagerzet
+  - szorongas
 kep: "kepek/sema.svg"
-allapot: vazlat
+allapot: ellenorzendo
 ---
 
 # Sémák
@@ -44,3 +45,4 @@ Ha valami túl nagyot üt, érdemes megkérdezni: ez a mostani helyzet, vagy egy
 - [[belso-kritikus|Belső kritikus]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[igazsagerzet|Igazságérzet]]
+- [[szorongas|Szorongás]]

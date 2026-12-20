@@ -10,6 +10,8 @@ kapcsolatok:
   - szegyen
   - megbanas
   - megfeleles-kenyszer
+  - hatarok
+  - halogatas
 kep: "kepek/bunt.svg"
 allapot: vazlat
 ---
@@ -47,3 +49,5 @@ A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy seg�
 - [[szegyen|Szégyen]]
 - [[megbanas|Megbánás]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
+- [[hatarok|Személyes határok]]
+- [[halogatas|Halogatás]]

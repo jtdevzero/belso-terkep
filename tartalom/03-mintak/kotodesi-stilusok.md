@@ -11,7 +11,7 @@ kapcsolatok:
   - sema
   - szeretetnyelvek
 kep: "kepek/kotodesi-stilusok.svg"
-allapot: vazlat
+allapot: ellenorzendo
 ---
 
 # Kötődési stílusok

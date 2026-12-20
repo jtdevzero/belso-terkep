@@ -10,6 +10,7 @@ kapcsolatok:
   - felteketenyseg
   - kotodesi-stilusok
   - szeretetnyelvek
+  - hala
 kep: "kepek/szerelem.svg"
 allapot: vazlat
 ---
@@ -42,3 +43,4 @@ Az első szerelem intenzitása normális. A szakításnál is valódi a fájdalo
 - [[felteketenyseg|Féltékenység]]
 - [[kotodesi-stilusok|Kötődési stílusok]]
 - [[szeretetnyelvek|Szeretetnyelvek]]
+- [[hala|Hála]]

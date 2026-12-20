@@ -9,6 +9,11 @@ kapcsolatok:
   - megbanas
   - duh
   - magany
+  - unalom
+  - gyasz
+  - kiegeses
+  - empatia
+  - csalodas
 kep: "kepek/szomorusag.svg"
 allapot: vazlat
 ---
@@ -45,3 +50,8 @@ A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra
 - [[megbanas|Megbánás]]
 - [[duh|Düh]]
 - [[magany|Magány]]
+- [[unalom|Unalom]]
+- [[gyasz|Gyász]]
+- [[kiegeses|Kiégés]]
+- [[empatia|Empátia]]
+- [[csalodas|Csalódottság]]

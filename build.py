@@ -10,7 +10,7 @@ import yaml
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TARTALOM = os.path.join(ROOT, "tartalom")
 WEB = os.path.join(ROOT, "docs")
-W, H = 1600, 1000
+W, H = 2400, 1000
 SZEKCIOK = {
     "Mi ez?": "mi", "A testben": "test", "A viselkedésben": "viselkedes",
     "Mit lehet vele kezdeni?": "tedd", "Szülőknek": "szulo",
@@ -104,7 +104,7 @@ def main():
     def szomszed(i):
         return {t for e in edges if i in e for t in e if t != i}
 
-    for reteg, gap in (("jelenseg", 0.075), ("minta", 0.14)):
+    for reteg, gap in (("jelenseg", 0.036), ("minta", 0.085)):
         ids = [i for i, n in nodes.items() if n["reteg"] == reteg]
         init = []
         for i in ids:
@@ -112,11 +112,15 @@ def main():
             init.append((i, sum(ref) / len(ref) if ref else 0.5))
         x.update(spread(init, gap))
 
+    # a jelenségek két sorba csúsznak (váltakozva), hogy elférjenek
+    sor = {}
+    for k, i in enumerate(sorted((i for i, n in nodes.items() if n["reteg"] == "jelenseg"), key=lambda q: x[q])):
+        sor[i] = -0.075 if k % 2 == 0 else 0.075
     out_nodes = []
     for i, n in nodes.items():
         n = dict(n)
         n["x"] = round(x[i] * W)
-        n["y"] = round((RETEG_Y[n["reteg"]] + jitter(i, 0.045)) * H)
+        n["y"] = round((RETEG_Y[n["reteg"]] + sor.get(i, 0) + jitter(i, 0.025)) * H)
         n["r"] = {"erzes": 11, "jelenseg": 14, "minta": 17}[n["reteg"]]
         out_nodes.append(n)
 

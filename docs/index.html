@@ -179,7 +179,7 @@ const THEMES={
 let themeKey='reggeli'; try{ const q=new URLSearchParams(location.search).get('stilus')||localStorage.getItem('bt_stilus'); if(q&&THEMES[q]) themeKey=q; }catch(e){}
 function curTheme(){ return THEMES[(kid&&themeKey==='reggeli')?'mese':themeKey]; }
 function applyThemeClass(){ document.body.classList.toggle('t-night',curTheme().dark); }
-const MOOD={orom:{m:.9},bizalom:{m:.6},felelem:{m:-.15,wob:1},meglepetes:{o:1},szomorusag:{m:-.75},duh:{m:-.5,brow:1},undor:{m:-.35,skew:1},varakozas:{m:.35},bunt:{m:-.3},lampalaz:{m:.05,wob:1},irigyseg:{m:-.2,skew:1},magany:{m:-.45}};
+const MOOD={orom:{m:.9},bizalom:{m:.6},felelem:{m:-.15,wob:1},meglepetes:{o:1},szomorusag:{m:-.75},duh:{m:-.5,brow:1},undor:{m:-.35,skew:1},varakozas:{m:.35},bunt:{m:-.3},lampalaz:{m:.05,wob:1},irigyseg:{m:-.2,skew:1},magany:{m:-.45},hala:{m:.8},buszkeseg:{m:.7},unalom:{m:-.05},csalodas:{m:-.4},megkonnyebbules:{m:.5},gyasz:{m:-.6}};
 function hrand(id,k){ let h=0; for(let i=0;i<id.length;i++) h=(h*31+id.charCodeAt(i))>>>0; h=(h+k*2654435761)>>>0; h^=h>>>13; h=Math.imul(h,1274126177)>>>0; return (h%10000)/10000; }
 function face(c,sx,sy,R,id,a){
   const md=MOOD[id]||{m:.2}; c.save(); c.globalAlpha=a; c.fillStyle='#1e293b'; c.strokeStyle='#1e293b'; c.lineWidth=Math.max(1.5,R*.09); c.lineCap='round';
@@ -214,7 +214,7 @@ function draw(t){
     cx.fillStyle=hexA(c,Math.min(1,(.12+.22*tw)*dn)); cx.beginPath(); cx.arc(sx,sy,d.r*Math.max(.7,cam.s)*(T.dark?1.2:1),0,6.283); cx.fill(); });
 
   cx.textAlign='left';
-  LAYERS.forEach(L=>{ const [sx,sy]=w2s(40,L.y*D.h-80);
+  LAYERS.forEach(L=>{ const [sx,sy]=w2s(40,L.y*D.h-(L.t==='JELENSÉGEK'?185:80));
     cx.fillStyle=T.ll; cx.font=`600 ${Math.max(10,11*cam.s)}px Inter,sans-serif`; cx.fillText(L.t.split('').join(' '),sx,sy);
     cx.fillStyle=T.ls; cx.font=`italic ${Math.max(11,14*cam.s)}px Cardo,serif`; cx.fillText(L.s,sx,sy+17*Math.max(.8,cam.s)); });
 

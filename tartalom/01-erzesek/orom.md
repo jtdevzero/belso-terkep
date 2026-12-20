@@ -9,6 +9,11 @@ kapcsolatok:
   - meglepetes
   - gyozelmi-mamor
   - szerelem
+  - hala
+  - buszkeseg
+  - remeny
+  - empatia
+  - megkonnyebbules
 kep: "kepek/orom.svg"
 allapot: vazlat
 ---
@@ -45,3 +50,8 @@ Nem kell bűntudat az örömért akkor sem, ha körülötted valakinek éppen ne
 - [[meglepetes|Meglepetés]]
 - [[gyozelmi-mamor|Győzelmi mámor]]
 - [[szerelem|Szerelem]]
+- [[hala|Hála]]
+- [[buszkeseg|Büszkeség]]
+- [[remeny|Remény]]
+- [[empatia|Empátia]]
+- [[megkonnyebbules|Megkönnyebbülés]]
