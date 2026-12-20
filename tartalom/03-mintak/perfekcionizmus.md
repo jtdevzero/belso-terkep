@@ -49,4 +49,4 @@ A hiba a tanulás része, nem az értékedről szóló ítélet.
 - [[kiegeses|Kiégés]]
 - [[onertekeles|Önértékelés]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
-- [[osszehasonlitas|Összehasonlítás és közösségi média]]
+- [[osszehasonlitas|Összehasonlítás]]

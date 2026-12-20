@@ -29,8 +29,8 @@ const path=require('node:path');
  await page.screenshot({path:'test-output/roots-'+viewport.width+'.png'});
  await page.locator('#dive').evaluate(e=>e.scrollTop=0);await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
  
- const worlds=['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia'];
- assert.equal(await page.locator('#dive-world-pick option').count(),8);
+ const worlds=['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia','szulo-kamasz'];
+ assert.equal(await page.locator('#dive-world-pick option').count(),9);
  for(const id of worlds){
    await page.locator('#dive-world-pick').selectOption(id);
    assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),id);

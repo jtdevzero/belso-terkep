@@ -49,4 +49,4 @@ Amit mások feltesznek, a legjobb húsz másodpercük. Nem kell mindent látnod 
 - [[tulterheltseg]]
 - [[szorongas]]
 - [[unalom]]
-- [[osszehasonlitas|Összehasonlítás és közösségi média]]
+- [[osszehasonlitas|Összehasonlítás]]

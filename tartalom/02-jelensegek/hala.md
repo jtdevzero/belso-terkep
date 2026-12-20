@@ -47,5 +47,5 @@ A hála nem kötelező érzés. Ha nem megy, nem kell erőltetni.
 - [[bizalom|Bizalom és szeretet]]
 - [[szerelem|Szerelem]]
 - [[empatia|Empátia]]
-- [[osszehasonlitas|Összehasonlítás és közösségi média]]
+- [[osszehasonlitas|Összehasonlítás]]
 - [[kibekules|Konfliktus utáni kibékülés]]
