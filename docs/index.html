@@ -115,6 +115,10 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 .kcols ul{list-style:none;margin:6px 0 0;padding:0}.kcols li{font-size:13.5px;padding:6px 8px;border-radius:8px;background:#f1f5f9;margin-bottom:5px;display:flex;justify-content:space-between;gap:6px}
 .kcols li button{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;min-width:28px;color:var(--mute)}
 .khint{font-size:13.5px;color:#0F5C4A;margin:8px 0 0}
+.gy{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.gy h3{margin-top:0}.gy p{font-size:13.5px}
+.gy .chip[aria-pressed="true"]{outline:2px solid var(--gold);background:#fffdf5}
+.breath{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0}.bc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfdbfe,#1E40AF);transform:scale(.55)}.bt{font:600 14px var(--sans);color:var(--ink2);min-height:20px}
+#bgo{border-color:#1E40AF;color:#1E40AF}
 </style>
 </head>
 <body>
@@ -366,10 +370,10 @@ function openNode(id){
   det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
-    ${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}
+    ${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}${!kid&&GYAK[n.id]?GYAK[n.id].html:''}
     <h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
     <div class="note" style="${kid?'display:none':''}">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
-  initKontroll(); det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
+  initKontroll(); if(!kid&&GYAK[id]) GYAK[id].init(); det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
@@ -392,6 +396,41 @@ function initKontroll(){ const kt=document.getElementById('kt'); if(!kt) return;
     kt.querySelectorAll('li button').forEach(b=>b.onclick=()=>{ (b.dataset.k==='l'?L:R).splice(+b.dataset.i,1); draw(); }); }
   const add=a=>{ const v=inp.value.trim(); if(!v) return; a.push(v); inp.value=''; inp.focus(); draw(); };
   document.getElementById('ktk').onclick=()=>add(L); document.getElementById('ktn').onclick=()=>add(R); }
+// --- további gyakorlatok (semmi nem kerül ki a böngészőből) ---
+const GYAK={};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(function(){
+ // 1) Nevezd meg az érzést
+ const ERZ=[['csalódottság','Valami nem úgy alakult, ahogy vártad.'],['düh','Valami sérült: egy határ, egy igazságérzet vagy egy szükséglet.'],['szomorúság','Valami hiányzik, vagy elmúlt.'],['félelem','Valamit veszélyesnek érzékelsz.'],['szégyen','Úgy érzed, valami nincs rendben veled.'],['bűntudat','Úgy érzed, valami nincs rendben azzal, amit tettél.'],['magány','A kapcsolódásra van szükséged.'],['túlterheltség','Több van rajtad, mint amennyit el tudsz bírni.'],['féltékenység','Attól tartasz, hogy elveszítesz valami fontosat.'],['irigység','Valaki másnál látsz valamit, ami neked is fontos lenne.'],['megkönnyebbülés','Egy feszültség lekerült rólad.'],['öröm','Valami jó történt, vagy jó van.'],['nyugalom','Most biztonságban érzed magad.'],['bizonytalanság','Nem tudod, mi lesz, és ezt nehéz elviselni.']];
+ const TEST=['fej','torok','mellkas','gyomor','vállak','kezek','nem érzem'];
+ GYAK['erzelmi-tanulas']={html:`<div class="gy" id="gyn"><h3>Próbáld ki: Nevezd meg</h3><p>Válaszd ki a szót, ami most a legközelebb áll hozzád, és hogy hol érzed a testedben. A név már kicsit lazít a feszültségen.</p><div class="chips" id="gnw"></div><p class="khint" id="gnt" style="color:#334155"></p><b style="font:600 12px var(--sans);color:var(--mute)">HOL ÉREZED?</b><div class="chips" id="gnb"></div><p class="khint" id="gnr"></p></div>`,
+  init(){ let w=null,b=null; const r=document.getElementById('gnr');
+   const show=()=>{ r.textContent=w?`Most ez van: ${w}${b&&b!=='nem érzem'?', a testemben itt: '+b:''}. Ez rendben van, jelzés, nem ítélet.`:''; };
+   const wb=document.getElementById('gnw'), bb=document.getElementById('gnb');
+   wb.innerHTML=ERZ.map(([x])=>`<button class="chip" data-w="${x}" aria-pressed="false">${x}</button>`).join('');
+   bb.innerHTML=TEST.map(x=>`<button class="chip" data-b="${x}" aria-pressed="false">${x}</button>`).join('');
+   wb.querySelectorAll('button').forEach(e=>e.onclick=()=>{ w=e.dataset.w; wb.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===e)); document.getElementById('gnt').textContent=ERZ.find(q=>q[0]===w)[1]; show(); });
+   bb.querySelectorAll('button').forEach(e=>e.onclick=()=>{ b=e.dataset.b; bb.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===e)); show(); }); }};
+ // 2) Lassú légzés
+ GYAK['idegrendszer']={html:`<div class="gy" id="gyl"><h3>Próbáld ki: Lassú légzés</h3><p>Öt kör, kb. egy perc: 4 másodperc belégzés, 6 másodperc kilégzés. A hosszabb kilégzés segíthet leengedni a feszültséget. Ha szédülsz vagy rosszul érzed magad, hagyd abba.</p><div class="breath"><div class="bc" id="bcirc"></div><div class="bt" id="btxt" aria-live="polite">Kezdhetjük?</div></div><div class="kbtn"><button id="bgo">Indítás</button></div></div>`,
+  init(){ const c=document.getElementById('bcirc'), t=document.getElementById('btxt'), go=document.getElementById('bgo'); let run=false, tm=null;
+   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   function stop(msg){ run=false; clearTimeout(tm); c.style.transform='scale(.55)'; t.textContent=msg||'Kezdhetjük?'; go.textContent='Indítás'; }
+   function cyc(n){ if(!run) return; if(n>5){ stop('Kész. Figyeld meg, hogy érzed magad.'); return; }
+     t.textContent=`Belégzés… (${n}/5)`; if(!red){ c.style.transition='transform 4s ease-in-out'; c.style.transform='scale(1)'; }
+     tm=setTimeout(()=>{ if(!run) return; t.textContent='Lassú kilégzés…'; if(!red){ c.style.transition='transform 6s ease-in-out'; c.style.transform='scale(.55)'; }
+       tm=setTimeout(()=>cyc(n+1),6000); },4000); }
+   go.onclick=()=>{ if(run){ stop('Megállítva.'); } else { run=true; go.textContent='Leállítás'; cyc(1); } };
+   const obs=new MutationObserver(()=>{ if(!document.getElementById('gyl')){ run=false; clearTimeout(tm); obs.disconnect(); } }); obs.observe(det,{childList:true}); stop(); }};
+ // 3) Három érték
+ const ERT=['tisztesség','szabadság','család','barátság','tudás','alkotás','biztonság','kíváncsiság','hűség','egészség','segítség másoknak','kitartás','nyugalom','bátorság','humor','természet'];
+ GYAK['ertekek']={html:`<div class="gy" id="gye"><h3>Próbáld ki: Három érték</h3><p>Válassz ki legfeljebb hármat, ami most igazán fontos neked, nem az, amit mások elvárnak.</p><div class="chips" id="gev"></div><p class="khint" id="ger"></p></div>`,
+  init(){ const sel=[]; const box=document.getElementById('gev'), r=document.getElementById('ger');
+   box.innerHTML=ERT.map(x=>`<button class="chip" data-v="${x}" aria-pressed="false">${x}</button>`).join('');
+   box.querySelectorAll('button').forEach(e=>e.onclick=()=>{ const v=e.dataset.v, i=sel.indexOf(v); if(i>=0) sel.splice(i,1); else if(sel.length<3) sel.push(v); else { r.textContent='Legfeljebb három. Vegyél ki egyet, ha cserélnél.'; return; }
+     box.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',sel.includes(k.dataset.v)));
+     r.textContent=sel.length?`Most ez a ${sel.length}: ${sel.join(', ')}. Kérdezd meg magadtól: ma hol láttam ezeket az életemben, és hol nem?`:''; }); }};
+})();
 function closeDetail(){ det.classList.remove('open'); sel=null; if(history.replaceState) history.replaceState(null,'',location.pathname+location.search); if(!hasW) fit(true); }
 
 // --- check-in ---
