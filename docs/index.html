@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Belső térkép</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Cardo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cardo-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cardo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cardo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cardo';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cardo-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cardo';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cardo-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cardo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cardo-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cardo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cardo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --bg1:#f8fafc; --bg2:#f1f5f9; --bg3:#e2e8f0;
   --ink:#0f172a; --ink2:#334155; --mute:#64748b; --line:#cbd5e1;
@@ -56,9 +65,13 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
 #res{margin-top:14px}
 #res h3{font:600 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--burgundy);margin:0 0 4px}
 .reset{background:none;border:0;color:var(--mute);font:500 13px var(--sans);text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:8px}
+.help{position:fixed;left:16px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:4;border:1px solid var(--burgundy);background:#fff;color:var(--burgundy);font:600 12.5px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer}
+#helpp{left:16px;bottom:76px;width:min(380px,calc(100vw - 32px));border-radius:18px;padding:22px;transform:translateY(130%);opacity:0}#helpp.open{transform:none;opacity:1}
+#helpp h2{font-family:var(--serif);font-size:24px;margin:0 0 8px;color:var(--burgundy)}#helpp p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin:8px 0}#helpp a{color:var(--sapphire);font-weight:600;text-decoration:none;white-space:nowrap}
 .legend{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;font:12px var(--sans);color:var(--mute);pointer-events:none;line-height:1.5}
 @media (max-width:700px){
-  header h1{font-size:21px}
+  header h1{font-size:20px}header h1 small{font-size:11px}
+  header .btn{padding:8px 11px;font-size:12.5px;white-space:nowrap}header>div{gap:6px!important}
   #detail,#check{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:62vh;border-radius:18px 18px 14px 14px;transform:translateY(120%)}
   #detail.open,#check.open{transform:none}
   .legend{display:none}
@@ -71,9 +84,19 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
   <h1>Belső térkép<small>érzések · jelenségek · minták</small></h1>
   <div style="display:flex;gap:8px"><button class="btn" id="bkid">Gyerekeknek</button><button class="btn" id="bcheck">Most mit érzek?</button></div>
 </header>
+<button class="help" id="bhelp">Segítség kell?</button>
 <div class="legend">Húzd, nagyítsd, kattints egy csillagra.</div>
 
 <aside class="panel" id="detail" aria-live="polite"></aside>
+<aside class="panel" id="helpp">
+  <button class="x" id="xhelp" aria-label="Bezár">&times;</button>
+  <h2>Ha most nehéz</h2>
+  <p>Nem vagy egyedül, és segítséget kérni jó döntés.</p>
+  <p><b>Lelki Elsősegély Telefonszolgálat:</b> <a href="tel:116123">116-123</a></p>
+  <p><b>Kék Vonal</b> (gyerekeknek, fiataloknak és szülőknek): <a href="tel:116111">116-111</a></p>
+  <p><b>Közvetlen veszély esetén:</b> <a href="tel:112">112</a></p>
+  <p style="font-size:12.5px;color:var(--mute)">Ez az oldal ismeretterjesztő, és nem helyettesíti a szakembert.</p>
+</aside>
 <aside class="panel" id="check">
   <button class="x" id="xcheck" aria-label="Bezár">&times;</button>
   <h2>Most mit érzek?</h2>
@@ -108,8 +131,9 @@ function resize(){
   cx.setTransform(dpr,0,0,dpr,0,0);
 }
 function fitScale(){ return Math.min(vw/(D.w+160), (vh-90)/(D.h+120)); }
+function homeScale(){ return vw<700 ? Math.max(fitScale(), .5) : fitScale(); }
 function fit(animate){
-  const t = {x:D.w/2, y:D.h/2+10, s:fitScale()};
+  const t = {x:D.w/2, y:D.h/2+10, s:homeScale()};
   if(animate) target = t; else Object.assign(cam,t);
 }
 const w2s = (x,y) => [(x-cam.x)*cam.s+vw/2, (y-cam.y)*cam.s+vh/2];
@@ -184,7 +208,7 @@ function draw(t){
     // csillagfény
     cx.fillStyle=`rgba(255,255,255,${.75*a})`; cx.beginPath(); cx.arc(sx-R*.3,sy-R*.3,R*.22,0,6.283); cx.fill();
     // felirat
-    if(cam.s>.45||n.id===sel||n.id===hov){
+    if(cam.s>.3||n.id===sel||n.id===hov){
       cx.textAlign='center'; cx.font=`${n.reteg==='minta'?'700':'400'} ${Math.max(11,(n.reteg==='erzes'?14:15)*Math.min(cam.s,1.5))}px Cardo,serif`;
       cx.lineWidth=4; cx.strokeStyle=`rgba(248,250,252,${.9*a})`; cx.strokeText(n.cim,sx,sy+R*1.95+14);
       cx.fillStyle=on?'#0f172a':'rgba(51,65,85,.45)'; cx.fillText(n.cim,sx,sy+R*1.95+14);
@@ -214,7 +238,7 @@ cv.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); drag=null; pin
 function zoomAt(px,py,ns,abs){ ns=Math.min(Math.max(ns,fitScale()*.8),3.2); const [wx,wy]=s2w(px,py); cam.s=ns; cam.x=wx-(px-vw/2)/ns; cam.y=wy-(py-vh/2)/ns; }
 cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.clientX,e.clientY,cam.s*Math.exp(-e.deltaY*.0015)); target=null; },{passive:false});
 addEventListener('resize',()=>{resize(); if(!sel) fit();});
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); hp.classList.remove('open'); } });
 
 // --- részletek ---
 const det=document.getElementById('detail');
@@ -235,7 +259,7 @@ function openNode(id){
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
-  target={x:n.x+offx, y:n.y+offy/ Math.max(cam.s,.6), s:Math.max(cam.s,Math.min(1.25,fitScale()*1.9))};
+  target={x:n.x+offx, y:n.y+offy/ Math.max(cam.s,.6), s:Math.max(cam.s,Math.min(1.25,homeScale()*1.9))};
   target.y = n.y + (wide?0:(vh*.18)/target.s);
   history.replaceState(null,'','#'+id);
 }
@@ -262,6 +286,9 @@ function closeCheck(){ chk.classList.remove('open'); }
 document.getElementById('bcheck').onclick=()=> chk.classList.contains('open')?closeCheck():openCheck();
 document.getElementById('xcheck').onclick=closeCheck;
 
+const hp=document.getElementById('helpp');
+document.getElementById('bhelp').onclick=()=>hp.classList.toggle('open');
+document.getElementById('xhelp').onclick=()=>hp.classList.remove('open');
 const bk=document.getElementById('bkid');
 bk.onclick=()=>{ kid=!kid; bk.classList.toggle('on',kid); bk.textContent=kid?'Felnőtteknek':'Gyerekeknek'; closeDetail(); closeCheck(); document.getElementById('bcheck').style.display=kid?'none':''; };
 resize(); fit(false);
