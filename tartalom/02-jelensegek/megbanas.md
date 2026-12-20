@@ -8,7 +8,7 @@ kapcsolatok:
   - bunt
   - szomorusag
   - belso-kritikus
-kep: ""
+kep: "kepek/megbanas.svg"
 allapot: vazlat
 ---
 

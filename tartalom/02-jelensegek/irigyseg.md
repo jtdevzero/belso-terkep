@@ -9,7 +9,7 @@ kapcsolatok:
   - szomorusag
   - felteketenyseg
   - belso-kritikus
-kep: ""
+kep: "kepek/irigyseg.svg"
 allapot: vazlat
 ---
 

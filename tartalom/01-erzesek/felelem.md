@@ -9,7 +9,7 @@ kapcsolatok:
   - szegyen
   - megfeleles-kenyszer
   - sema
-kep: ""
+kep: "kepek/felelem.svg"
 allapot: vazlat
 ---
 

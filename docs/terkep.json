@@ -15,7 +15,7 @@
     "kotodesi-stilusok",
     "szeretetnyelvek"
    ],
-   "kep": "",
+   "kep": "kepek/bizalom.svg",
    "allapot": "vazlat",
    "mi": "A bizalom és a szeretet a kapcsolódás alap érzése: közel engedsz valakit, mert úgy érzed, nem fog bántani. Árnyalatai: elfogadás, gyengédség, melegség.",
    "test": "Ellazult test, lassabb szívverés, meleg érzés a mellkasban, nyugodt tekintet.",
@@ -39,7 +39,7 @@
     "szomorusag",
     "felelem"
    ],
-   "kep": "",
+   "kep": "kepek/duh.svg",
    "allapot": "vazlat",
    "mi": "A düh azt jelzi, hogy sérült egy határod, értéked vagy szükséged. Árnyalatai: bosszúság, ingerültség, harag, dac, indulat.",
    "test": "Forró arc, feszes állkapocs és kéz, gyors szívverés, erő a karban, szűkülő figyelem.",
@@ -63,7 +63,7 @@
     "megfeleles-kenyszer",
     "sema"
    ],
-   "kep": "",
+   "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
    "mi": "A félelem védelmi jelzés. Árnyalatai: aggodalom, szorongás, ijedtség, bizonytalanság. Nem ellenség, de nem mindig pontos.",
    "test": "Gyors szívverés, szűk mellkas, hideg kéz, remegés, feszült gyomor, szorongás a torokban.",
@@ -87,7 +87,7 @@
     "duh",
     "varakozas"
    ],
-   "kep": "",
+   "kep": "kepek/meglepetes.svg",
    "allapot": "vazlat",
    "mi": "A meglepetés rövid, átmeneti érzés, amely a váratlan eseményre reagál. Utána gyakran átvált örömbe, félelembe vagy dühbe.",
    "test": "Felszaladó szemöldök, hirtelen belégzés, megdermedés egy pillanatra.",
@@ -111,7 +111,7 @@
     "gyozelmi-mamor",
     "szerelem"
    ],
-   "kep": "",
+   "kep": "kepek/orom.svg",
    "allapot": "vazlat",
    "mi": "Az öröm azt jelzi, hogy valami jó, fontos vagy értékes történik veled. Az árnyalatai: elégedettség, hála, derű, lelkesedés, büszkeség.",
    "test": "Lazább vállak, mélyebb légzés, mosoly, energiahullám a mellkasban vagy a hasban.",
@@ -135,7 +135,7 @@
     "duh",
     "magany"
    ],
-   "kep": "",
+   "kep": "kepek/szomorusag.svg",
    "allapot": "vazlat",
    "mi": "A szomorúság azt mondja, hogy valami számított. Árnyalatai: bánat, csalódottság, magány, gyász, kedvetlenség.",
    "test": "Nehéz test, lassú mozgás, gombóc a torokban, könny, kevesebb energia.",
@@ -157,7 +157,7 @@
     "szegyen",
     "megfeleles-kenyszer"
    ],
-   "kep": "",
+   "kep": "kepek/undor.svg",
    "allapot": "vazlat",
    "mi": "Az undor eredetileg védelem a romlott dolgoktól. Társas formája az erkölcsi undor: elutasítjuk, amit tisztességtelennek érzünk.",
    "test": "Összehúzódó orr, felgyűrt ajak, hányinger, elfordulás, a testtől távol tartott kéz.",
@@ -181,7 +181,7 @@
     "orom",
     "meglepetes"
    ],
-   "kep": "",
+   "kep": "kepek/varakozas.svg",
    "allapot": "vazlat",
    "mi": "A várakozás előre mutat: izgalom, remény, türelmetlenség, vagy feszült szorongás. Attól függ, mit várunk.",
    "test": "Izgatott energia, nyugtalan láb, előreforduló test, gyorsabb szívverés.",
@@ -204,7 +204,7 @@
     "igazsagerzet",
     "felelem"
    ],
-   "kep": "",
+   "kep": "kepek/bosszu.svg",
    "allapot": "vazlat",
    "mi": "A bosszúvágy a sérelem utáni düh és az igazságtalanság érzése. Átmeneti megkönnyebbülést ígér, de ritkán hozza el a lezárást.",
    "test": "Forró, kényszeres gondolatok, hajlam az újrajátszásra, feszült test, rossz alvás.",
@@ -229,7 +229,7 @@
     "megbanas",
     "megfeleles-kenyszer"
    ],
-   "kep": "",
+   "kep": "kepek/bunt.svg",
    "allapot": "vazlat",
    "mi": "A bűntudat akkor jön, amikor úgy érzed, megsértettél egy általad fontosnak tartott értéket vagy bántottál valakit. A cselekedetre vonatkozik ('rosszat tettem'), nem rólad ('rossz vagyok'). Ez a különbség a szégyentől.",
    "test": "Súly a mellkasban, gyomorszorítás, a beszélgetés előtti feszültség, rossz alvás.",
@@ -253,7 +253,7 @@
     "kotodesi-stilusok",
     "irigyseg"
    ],
-   "kep": "",
+   "kep": "kepek/felteketenyseg.svg",
    "allapot": "vazlat",
    "mi": "A féltékenység a kapcsolat elvesztésétől való félelem. Három szereplős: te, a társad és egy harmadik (valós vagy képzelt). Mérete sokat elárul a kötődési mintáról.",
    "test": "Szorongás a mellkasban, kényszeres gondolatok, nyugtalanság, feszült gyomor.",
@@ -276,7 +276,7 @@
     "varakozas",
     "megfeleles-kenyszer"
    ],
-   "kep": "",
+   "kep": "kepek/gyozelmi-mamor.svg",
    "allapot": "vazlat",
    "mi": "A győzelem öröm, büszkeség és megkönnyebbülés keveréke. Erős jutalomérzés, ezért vonzó, de ha minden a győzelemtől függ, kényszerré válhat.",
    "test": "Energiahullám, nevetés, izzó arc, eufória, majd gyakran hirtelen csendesedés.",
@@ -299,7 +299,7 @@
     "bosszu",
     "sema"
    ],
-   "kep": "",
+   "kep": "kepek/igazsagerzet.svg",
    "allapot": "vazlat",
    "mi": "Az igazságérzet az a belső mérce, amely azt jelzi, hogy valami méltánytalan. Már kisgyerekeknél megjelenik. Nélküle nem lenne közösségi erkölcs, de ha túl merev, sok feszültséget okoz.",
    "test": "Feszült állkapocs, forróság, kényszeres gondolat, a mondat 'de ez nem igazság!' ismétlődése.",
@@ -323,7 +323,7 @@
     "felteketenyseg",
     "belso-kritikus"
    ],
-   "kep": "",
+   "kep": "kepek/irigyseg.svg",
    "allapot": "vazlat",
    "mi": "Az irigység ritkán a másikról szól, inkább arról, mit szeretnél magadnak. Információt ad a vágyaidról. Nem azonos a féltékenységgel.",
    "test": "Szúró érzés a mellkasban vagy gyomorban, csalódottság, összehasonlítás, fáradt tekintet.",
@@ -346,7 +346,7 @@
     "varakozas",
     "megfeleles-kenyszer"
    ],
-   "kep": "",
+   "kep": "kepek/lampalaz.svg",
    "allapot": "vazlat",
    "mi": "A lámpaláz a megmérettetés előtti izgalom és félelem keveréke. A test nem tesz különbséget a veszély és a fontos helyzet között. Az energia használható.",
    "test": "Gyors szívverés, remegő kéz, száraz száj, hideg tenyér, hasi pillangók.",
@@ -369,7 +369,7 @@
     "bizalom",
     "kotodesi-stilusok"
    ],
-   "kep": "",
+   "kep": "kepek/magany.svg",
    "allapot": "vazlat",
    "mi": "A magány a kívánt és a meglévő kapcsolatok közötti hiányérzet. Nem azonos az egyedülléttel. Mind a testi, mind a lelki egészségre hat, ha tartós.",
    "test": "Üresség, fáradtság, gyengébb alvás, szorongás a társasági helyzetekben, ugyanakkor vágy a közelségre.",
@@ -392,7 +392,7 @@
     "szomorusag",
     "belso-kritikus"
    ],
-   "kep": "",
+   "kep": "kepek/megbanas.svg",
    "allapot": "vazlat",
    "mi": "A megbánás a múltbeli döntés fájdalma. Információ is, mert megmutatja, mi fontos neked. Hosszú távon az elmulasztott dolgokat bánjuk gyakrabban, mint a megtettet.",
    "test": "Sóhaj, nehéz mellkas, ismétlődő gondolatok, elmerengés a múlton.",
@@ -417,7 +417,7 @@
     "belso-kritikus",
     "sema"
    ],
-   "kep": "",
+   "kep": "kepek/szegyen.svg",
    "allapot": "vazlat",
    "mi": "A szégyen rólad szól, nem a tettedről. Elrejtőzésre késztet, és gyakran rejtve él. Nagy része a gyerekkori üzenetekből fakad.",
    "test": "Forró arc, lesütött szem, összehúzódás, kényelmetlen forróság vagy hidegség.",
@@ -442,7 +442,7 @@
     "kotodesi-stilusok",
     "szeretetnyelvek"
    ],
-   "kep": "",
+   "kep": "kepek/szerelem.svg",
    "allapot": "vazlat",
    "mi": "A szerelem vonzalom, kapcsolódás és szeretet keveréke. Az első fázisban az izgalom a domináns, később a bizalom és a kötődés. Nem azonos a szeretettel, de abból nőhet.",
    "test": "Pillangók, gyors szívverés, alvászavar, fokozott figyelem a másikra, melegség.",
@@ -467,7 +467,7 @@
     "sema",
     "megfeleles-kenyszer"
    ],
-   "kep": "",
+   "kep": "kepek/belso-kritikus.svg",
    "allapot": "vazlat",
    "mi": "A belső kritikus az a gondolatsor, amely folyamatosan értékel és bírál. Gyakran valamikor hallott külső hangból épült fel. Eredetileg védeni akart, de ma gyakran csak bánt.",
    "test": "Szorító mellkas, lesüllyedő vállak, hirtelen hangulatromlás egy gondolat után.",
@@ -492,7 +492,7 @@
     "sema",
     "szeretetnyelvek"
    ],
-   "kep": "",
+   "kep": "kepek/kotodesi-stilusok.svg",
    "allapot": "vazlat",
    "mi": "A kötődéselmélet szerint a korai kapcsolataink mintát adnak arra, hogyan közelítünk másokhoz. Négy általános stílus: biztos, szorongó, elkerülő, dezorganizált (félelmes-elkerülő). Nem diagnózis, hanem tendencia, és változtatható.",
    "test": "A stílus a stresszben látszik: a szorongó test hajt a közelség után, az elkerülő a távolság után.",
@@ -517,7 +517,7 @@
     "sema",
     "belso-kritikus"
    ],
-   "kep": "",
+   "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
    "mi": "A megfelelési kényszer az a mintázat, amikor mások elvárásait a sajátjaid elé teszed, mert attól félsz, hogy elutasítanak. Gyakran korai tapasztalatból tanult stratégia.",
    "test": "Feszültség a vállban, nehezen kimondott 'nem', fáradtság a sok alkalmazkodástól.",
@@ -543,7 +543,7 @@
     "megfeleles-kenyszer",
     "igazsagerzet"
    ],
-   "kep": "",
+   "kep": "kepek/sema.svg",
    "allapot": "vazlat",
    "mi": "Jeffrey Young sématerápiás megközelítése szerint a gyerekkorban kielégítetlen szükségletek tartós belső mintákat (sémákat) hoznak létre, például 'nem vagyok elég jó', 'el fognak hagyni', 'nem bízhatok senkiben'. Ezek akkor aktiválódnak, amikor valami a régi helyzetre emlékeztet.",
    "test": "Az aktiválódott séma testi riadalomként érezhető: hirtelen szorongás vagy szégyen, aránytalan erővel.",
@@ -566,7 +566,7 @@
     "szerelem",
     "kotodesi-stilusok"
    ],
-   "kep": "",
+   "kep": "kepek/szeretetnyelvek.svg",
    "allapot": "vazlat",
    "mi": "Gary Chapman modellje szerint öt módon fejezzük ki és fogadjuk a szeretetet: elismerő szavak, minőségi idő, ajándékozás, szívességek, testi érintés. Hasznos beszélgetésindító, de a tudományos bizonyítékok gyengék: nem egyetlen nyelvet beszélünk, és az igények változnak.",
    "test": "Nincs külön testi jel. Az érzés: megértettnek és szeretettnek érzed magad, vagy éppen nem.",

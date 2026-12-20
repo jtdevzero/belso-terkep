@@ -9,7 +9,7 @@ kapcsolatok:
   - meglepetes
   - gyozelmi-mamor
   - szerelem
-kep: ""
+kep: "kepek/orom.svg"
 allapot: vazlat
 ---
 

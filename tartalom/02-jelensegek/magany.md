@@ -8,7 +8,7 @@ kapcsolatok:
   - szomorusag
   - bizalom
   - kotodesi-stilusok
-kep: ""
+kep: "kepek/magany.svg"
 allapot: vazlat
 ---
 

@@ -8,7 +8,7 @@ kapcsolatok:
   - bizalom
   - szerelem
   - kotodesi-stilusok
-kep: ""
+kep: "kepek/szeretetnyelvek.svg"
 allapot: vazlat
 ---
 

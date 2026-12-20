@@ -9,7 +9,7 @@ kapcsolatok:
   - szerelem
   - kotodesi-stilusok
   - irigyseg
-kep: ""
+kep: "kepek/felteketenyseg.svg"
 allapot: vazlat
 ---
 

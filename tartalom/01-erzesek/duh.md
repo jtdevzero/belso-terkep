@@ -9,7 +9,7 @@ kapcsolatok:
   - bosszu
   - szomorusag
   - felelem
-kep: ""
+kep: "kepek/duh.svg"
 allapot: vazlat
 ---
 

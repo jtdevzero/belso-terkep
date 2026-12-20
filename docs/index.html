@@ -31,6 +31,7 @@ header h1 small{display:block;font:400 12px var(--sans);color:var(--mute);letter
 .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--mute);cursor:pointer;padding:6px 10px}
 .tag{display:inline-block;font:600 11px var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:0 0 10px 2px currentColor}
+#detail .hero{display:block;width:calc(100% + 44px);margin:-22px -22px 14px;border-radius:18px 18px 0 0;aspect-ratio:16/9;object-fit:cover;background:var(--bg3)}
 #detail h2{font-family:var(--serif);font-size:32px;margin:6px 0 4px;color:var(--ink)}
 .quote{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;color:var(--ink2);border-left:3px solid var(--gold);padding-left:12px;margin:10px 0 16px}
 #detail h3{font:600 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--sapphire);margin:16px 0 4px}
@@ -218,7 +219,7 @@ function sec(h,t){ return t?`<h3>${h}</h3><p>${t.replace(/</g,'&lt;')}</p>`:''; 
 function chip(id){ const n=N[id]; return `<button class="chip" data-go="${id}"><i style="background:${n.szin}"></i>${n.cim}</button>`; }
 function openNode(id){
   const n=N[id]; sel=id; closeCheck();
-  det.innerHTML=`<button class="x" id="xd" aria-label="Bezár">&times;</button>
+  det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${n.megfogo}</div>
     ${sec('Mi ez?',n.mi)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd)}

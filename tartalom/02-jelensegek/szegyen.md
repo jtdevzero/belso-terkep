@@ -10,7 +10,7 @@ kapcsolatok:
   - undor
   - belso-kritikus
   - sema
-kep: ""
+kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
 

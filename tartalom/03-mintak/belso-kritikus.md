@@ -10,7 +10,7 @@ kapcsolatok:
   - megbanas
   - sema
   - megfeleles-kenyszer
-kep: ""
+kep: "kepek/belso-kritikus.svg"
 allapot: vazlat
 ---
 

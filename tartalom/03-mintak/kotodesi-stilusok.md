@@ -10,7 +10,7 @@ kapcsolatok:
   - felteketenyseg
   - sema
   - szeretetnyelvek
-kep: ""
+kep: "kepek/kotodesi-stilusok.svg"
 allapot: vazlat
 ---
 

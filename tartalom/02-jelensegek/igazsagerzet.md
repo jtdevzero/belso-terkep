@@ -8,7 +8,7 @@ kapcsolatok:
   - duh
   - bosszu
   - sema
-kep: ""
+kep: "kepek/igazsagerzet.svg"
 allapot: vazlat
 ---
 

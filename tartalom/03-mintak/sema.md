@@ -11,7 +11,7 @@ kapcsolatok:
   - belso-kritikus
   - megfeleles-kenyszer
   - igazsagerzet
-kep: ""
+kep: "kepek/sema.svg"
 allapot: vazlat
 ---
 

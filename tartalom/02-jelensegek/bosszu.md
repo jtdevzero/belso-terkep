@@ -8,7 +8,7 @@ kapcsolatok:
   - duh
   - igazsagerzet
   - felelem
-kep: ""
+kep: "kepek/bosszu.svg"
 allapot: vazlat
 ---
 

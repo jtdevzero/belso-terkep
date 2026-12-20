@@ -10,7 +10,7 @@ kapcsolatok:
   - szegyen
   - megbanas
   - megfeleles-kenyszer
-kep: ""
+kep: "kepek/bunt.svg"
 allapot: vazlat
 ---
 

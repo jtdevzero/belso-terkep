@@ -8,7 +8,7 @@ kapcsolatok:
   - felelem
   - varakozas
   - megfeleles-kenyszer
-kep: ""
+kep: "kepek/lampalaz.svg"
 allapot: vazlat
 ---
 

@@ -9,7 +9,7 @@ kapcsolatok:
   - felelem
   - duh
   - varakozas
-kep: ""
+kep: "kepek/meglepetes.svg"
 allapot: vazlat
 ---
 

@@ -10,7 +10,7 @@ kapcsolatok:
   - lampalaz
   - sema
   - belso-kritikus
-kep: ""
+kep: "kepek/megfeleles-kenyszer.svg"
 allapot: vazlat
 ---
 

@@ -10,7 +10,7 @@ kapcsolatok:
   - szerelem
   - kotodesi-stilusok
   - szeretetnyelvek
-kep: ""
+kep: "kepek/bizalom.svg"
 allapot: vazlat
 ---
 

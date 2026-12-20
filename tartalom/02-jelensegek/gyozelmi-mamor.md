@@ -8,7 +8,7 @@ kapcsolatok:
   - orom
   - varakozas
   - megfeleles-kenyszer
-kep: ""
+kep: "kepek/gyozelmi-mamor.svg"
 allapot: vazlat
 ---
 

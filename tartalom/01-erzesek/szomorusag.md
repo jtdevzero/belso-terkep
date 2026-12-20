@@ -9,7 +9,7 @@ kapcsolatok:
   - megbanas
   - duh
   - magany
-kep: ""
+kep: "kepek/szomorusag.svg"
 allapot: vazlat
 ---
 

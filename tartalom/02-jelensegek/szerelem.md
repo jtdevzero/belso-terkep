@@ -10,7 +10,7 @@ kapcsolatok:
   - felteketenyseg
   - kotodesi-stilusok
   - szeretetnyelvek
-kep: ""
+kep: "kepek/szerelem.svg"
 allapot: vazlat
 ---
 

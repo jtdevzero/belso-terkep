@@ -7,7 +7,7 @@ megfogo: "Ez nem az én világom, kerüljön távol tőlem."
 kapcsolatok:
   - szegyen
   - megfeleles-kenyszer
-kep: ""
+kep: "kepek/undor.svg"
 allapot: vazlat
 ---
 
