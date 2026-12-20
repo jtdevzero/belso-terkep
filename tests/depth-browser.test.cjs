@@ -15,7 +15,7 @@ const path=require('node:path');
  assert.equal(await page.evaluate(()=>window.__terkep.depth.renderer),'webgl','WebGL must render on CI');
  await page.waitForTimeout(100);
  const d=await page.locator('#dive').evaluate(e=>({h:e.clientHeight,scroll:e.scrollHeight}));assert.equal(d.scroll,d.h*4);
- const box=await page.locator('#dive-scene').boundingBox();
+ const box=await page.locator('#dive-scene').boundingBox(); const nav=await page.locator('#dive-nav').boundingBox();const viewportBox=await page.locator('#dive').boundingBox();assert.ok(nav.y+nav.height<=viewportBox.y+viewportBox.height+1,'depth navigation is not clipped');
  for(const btn of await page.locator('#dive-grid button').all()){const b=await btn.boundingBox();assert.ok(b.x>=box.x-1&&b.x+b.width<=box.x+box.width+1&&b.y>=box.y-1&&b.y+b.height<=box.y+box.height+1,'label must stay inside scene');}
  await page.screenshot({path:'test-output/depth-'+viewport.width+'.png'});
  await page.locator('#dive-down').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Jelenségek');
