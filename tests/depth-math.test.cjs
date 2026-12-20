@@ -107,3 +107,14 @@ for(const n of G.nodes){const p=M.profile(n),b=U.branches(p),a=U.atmosphere(p);
 assert.equal(silhouettes.size,G.nodes.length);assert.equal(families.size,7);
 assert.equal(U.qualityFor('auto',390,500000),'eco');assert.equal(U.qualityFor('auto',850,650000),'full');assert.equal(U.qualityFor('auto',850,650000,true),'eco');assert.equal(U.qualityFor('full',390,500000,true),'full');assert.equal(U.qualityFor('eco',1200,650000),'eco');
 console.log('PASS: all signature geometries, seven silhouettes, finite atmosphere meshes, adaptive quality policy');
+
+const motifs12=new Set(),art12=new Set();
+for(const n of G.nodes){const p=M.profile(n),mesh=M.exhibitGeometry(p,30,10);motifs12.add(p.motif);
+ assert.ok(M.motifName[p.motif]&&mesh.length>=200);
+ assert.ok(mesh.flat().every(v=>[v.x,v.y,v.z].every(x=>Number.isFinite(x)&&Math.abs(x)<2)));
+ art12.add(require('node:crypto').createHash('sha256').update(JSON.stringify(mesh)).digest('hex'));
+ const art=U.sculptures(mesh,p);assert.ok(art.body.length===art.reflection.length&&art.body.every(Number.isFinite));
+ const gates=U.portals(M.neighbors(G.nodes,G.edges,n.id));if(gates.length)assert.notDeepEqual(U.gates(gates),U.gates(gates,gates[0].id));
+}
+assert.equal(motifs12.size,15);assert.equal(art12.size,G.nodes.length);
+console.log('PASS: all fifteen curated sculptural motifs, unique bounded meshes and highlighted route portals');
