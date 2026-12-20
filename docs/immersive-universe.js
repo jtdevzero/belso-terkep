@@ -1,4 +1,4 @@
-/* Immersive Universe 10 – actual GPU gallery, procedural geometry, bounded navigation.
+/* Living Museum 11 – actual GPU gallery, procedural geometry, bounded navigation.
    The design is an artistic metaphor; links and teaching steps come from existing data. */
 (function(root){
 'use strict';
@@ -31,6 +31,40 @@ function tube(b,points,r,col,mat,sides=8){for(let i=0;i<points.length-1;i++){con
 function ring(b,r,y,col,mat,width=.025){tube(b,Array.from({length:97},(_,i)=>[Math.cos(i/96*TAU)*r,y,Math.sin(i/96*TAU)*r]),width,col,mat,6);}
 function cylinder(b,r1,r2,y1,y2,col,mat,segments=48,cx=0,cz=0){for(let i=0;i<segments;i++){const a=i/segments*TAU,q=(i+1)/segments*TAU,A=[cx+r1*Math.cos(a),y1,cz+r1*Math.sin(a)],B=[cx+r1*Math.cos(q),y1,cz+r1*Math.sin(q)],C=[cx+r2*Math.cos(q),y2,cz+r2*Math.sin(q)],D=[cx+r2*Math.cos(a),y2,cz+r2*Math.sin(a)];b.quad(A,B,C,D,col,mat);b.tri([cx,y2,cz],D,C,col,mat);}}
 function box(b,x,y,z,w,h,d,c,m){const v=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(p=>[x+p[0]*w/2,y+p[1]*h/2,z+p[2]*d/2]);for(const f of [[0,1,2,3],[4,7,6,5],[0,4,5,1],[3,2,6,7],[0,3,7,4],[1,5,6,2]])b.quad(...f.map(i=>v[i]),c,m);}
+// Each family has a different architectural silhouette; structures remain outside the central exhibit.
+const signatures=['Összefonódó boltozat','Rézprizmák','Csillagvizsgáló kupola','Fényből nyíló levelek','Lebegő szigetek','Hullámzó szalagok','Egymásra épülő rétegek'];
+function signature(p){return signatures[p.group]||signatures[0];}
+function branches(p){const b=builder(),a=architecture(p),c=rgb(p.color),d=rgb(p.secondary),metal=mul(c,.30),n=10+p.seed%4;
+ const curve=(fn,r,col,mat,steps=48)=>tube(b,Array.from({length:steps+1},(_,i)=>fn(i/steps)),r,col,mat,6);
+ switch(p.group){
+ case 0:
+  for(let i=0;i<8;i++){const t=i*TAU/8;curve(u=>{const r=6.9-3.25*Math.sin(u*Math.PI);return [r*Math.cos(t+u*.88),.1+4*Math.sin(u*Math.PI),r*Math.sin(t+u*.88)];},.075,metal,.72);curve(u=>{const r=6.83-3.25*Math.sin(u*Math.PI);return [r*Math.cos(t+u*.88),.1+4*Math.sin(u*Math.PI)+.08,r*Math.sin(t+u*.88)];},.022,c,2);}
+  break;
+ case 1:
+  for(let i=0;i<n;i++){const t=i*TAU/n,r=6.8,x=r*Math.cos(t),z=r*Math.sin(t);const v=(off,y,rad)=>[x+Math.sin(t)*off+Math.cos(t)*rad,y,z-Math.cos(t)*off+Math.sin(t)*rad];const A=v(-.7,-1.45,0),B=v(.7,-1.45,0),C=v(.39,2.4,.15),D=v(-.39,3.33,-.60);b.quad(A,B,C,D,metal,.7);tube(b,[A,D,C,B],.032,c,2,6);tube(b,[D,v(0,4,.65)],.06,d,.8,6);}
+  break;
+ case 2:
+  for(let i=0;i<9;i++){const t=i*TAU/9;curve(u=>{const q=Math.PI*u;return[6.9*Math.cos(q)*Math.cos(t),1+3.45*Math.sin(q),6.9*Math.cos(q)*Math.sin(t)];},.05,d,.68);curve(u=>{const q=Math.PI*u;return[6.93*Math.cos(q)*Math.cos(t),1.04+3.45*Math.sin(q),6.93*Math.cos(q)*Math.sin(t)];},.016,c,2);}
+  for(let i=0;i<3;i++)ring(b,6.1-i*1.35,2.1+i*.7,mul(c,.7),i===2?2:.65,.027);
+  break;
+ case 3:
+  for(let i=0;i<12;i++){const t=i*TAU/12;for(const sign of [-1,1])curve(u=>{const r=7.15-3.0*Math.sin(u*Math.PI);const q=t+sign*.22*Math.sin(u*Math.PI);return[r*Math.cos(q),-1.25+4.8*u,r*Math.sin(q)];},.047,sign===1?c:metal,sign===1?2:.68);}
+  break;
+ case 4:
+  for(let i=0;i<8;i++){const t=i*TAU/8,r=6.1,x=r*Math.cos(t),z=r*Math.sin(t);cylinder(b,.82,.59,-.98,-.75,metal,.44,18,x,z);cylinder(b,.50,.70,1.9+(i%3)*.52,2.02+(i%3)*.52,d,.48,18,x,z);curve(u=>[x+.70*Math.cos(TAU*u),2.02+(i%3)*.52,z+.70*Math.sin(TAU*u)],.018,c,2,32);}
+  break;
+ case 5:
+  for(let i=0;i<5;i++){const r=4.8+i*.55;curve(u=>{const t=TAU*u;return[r*Math.cos(t),1.22+i*.45+.30*Math.sin(t*3+p.phase+i*.8),r*Math.sin(t)];},.055,metal,.72,80);curve(u=>{const t=TAU*u;return[r*Math.cos(t),1.29+i*.45+.30*Math.sin(t*3+p.phase+i*.8),r*Math.sin(t)];},.016,c,2,80);}
+  break;
+ default:
+  for(let k=0;k<5;k++){const r=7.1-k*.42,y=.2+k*.71;curve(u=>{const t=TAU*u,q=Math.round(u*8)/8*TAU;return[r*Math.cos(t)*(.96+.04*Math.cos(q)),y,r*Math.sin(t)*(.96+.04*Math.cos(q))];},.075,metal,.8,64);if(k%2===0)ring(b,r-.08,y+.09,c,2,.014);}
+ }
+ // Apply a concept-specific orientation to position and normals, preserving geometry.
+ const a0=p.seed/4294967295*TAU,cs=Math.cos(a0),sn=Math.sin(a0);
+ for(let i=0;i<b.a.length;i+=10){for(const k of [0,3]){const x=b.a[i+k],z=b.a[i+k+2];b.a[i+k]=x*cs-z*sn;b.a[i+k+2]=x*sn+z*cs;}}
+ return b.a;}
+function atmosphere(p){const b=builder(),c=rgb(p.color);for(let i=0;i<74;i++){const t=i*2.39996323+p.phase,r=2.8+(i%11)*.34,y=-.7+(i*37%100)/100*4.4,x=r*Math.cos(t),z=r*Math.sin(t),s=i%13===0?.025:.012;box(b,x,y,z,s,s,s,mul(c,.64),2);}return b.a;}
+function qualityFor(request,w,pixels,slow=false){if(request==='eco')return 'eco';if(request==='full')return 'full';return slow||w<500||pixels>2300000?'eco':'full';}
 function environment(p,q){const b=builder(),a=architecture(p),accent=rgb(p.color),secondary=rgb(p.secondary),stone=[.075,.115,.16],bronze=mul(accent,.26);
  // Terraced plinth and concentric floor inlays.
  cylinder(b,1.35,1.35,-1.47,-1.18,stone,.42);cylinder(b,1.35,1.12,-1.18,-.99,bronze,.72);ring(b,1.14,-.98,accent,2,.021);
@@ -47,7 +81,7 @@ function environment(p,q){const b=builder(),a=architecture(p),accent=rgb(p.color
  // Suspended light halo.
  ring(b,2.55,3.55,accent,2,.035);ring(b,2.72,3.63,secondary,.7,.03);
  for(let i=0;i<12;i++){const t=i*TAU/12;box(b,Math.sin(t)*2.6,3.59,Math.cos(t)*2.6,.09,.16,.09,accent,2);}
- return b.a;}
+ return b.a.concat(branches(p));}
 function sculptures(mesh,p){const b=builder(),r=builder(),color=rgb(p.color),scale=1.38;
  const norm=new Map(),key=p=>p.map(x=>Math.round(x*1e5)).join(',');
  for(const tri of mesh){const a=tri.map(v=>[v.x,v.y,v.z]),n=unit(cross(sub(a[1],a[0]),sub(a[2],a[0])));for(const v of a){const k=key(v);norm.set(k,add(norm.get(k)||[0,0,0],n));}}
@@ -61,31 +95,87 @@ function processGeometry(stage,variant,p){const b=builder(),c=rgb(p.color),secon
  for(let i=0;i<3;i++){const [x,y,z]=pts[i];cylinder(b,i===stage?.39:.30,i===stage?.39:.30,y-.28,y+.28,i===stage?c:secondary,i===stage?2:.7,24,x,z);ring(b,.2,y,secondary,.5,.007);}
  for(let i=0;i<2;i++){const a=pts[i],d=pts[i+1];tube(b,Array.from({length:25},(_,j)=>{const t=j/24;return add(add(mul(a,1-t),mul(d,t)),[0,Math.sin(t*Math.PI)*.34,0]);}),.055,i<stage?c:mul(secondary,.52),i<stage?2:.6,8);}
  return b.a;}
-const VS='precision mediump float;attribute vec3 aPos,aNormal,aColor;attribute float aMat;uniform vec3 uEye,uRight,uUp,uForward;uniform float uScale,uAspect;varying vec3 vPos,vNormal,vColor;varying float vMat,vDepth;void main(){vec3 d=aPos-uEye;float z=dot(d,uForward);gl_Position=vec4(dot(d,uRight)*uScale/uAspect,dot(d,uUp)*uScale,1.009*z-.402,z);vPos=aPos;vNormal=aNormal;vColor=aColor;vMat=aMat;vDepth=z;}';
-const FS='precision mediump float;uniform vec3 uEye,uAccent;uniform float uAlpha,uFloor,uLight;varying vec3 vPos,vNormal,vColor;varying float vMat,vDepth;void main(){vec3 N=normalize(vNormal);vec3 V=normalize(uEye-vPos);if(dot(N,V)<0.0)N=-N;vec3 L=normalize(vec3(-2.8,5.3,3.6)-vPos);vec3 R=normalize(vec3(4.,2.,-3.)-vPos);float diff=max(dot(N,L),0.0);float rim=pow(1.0-max(dot(N,V),0.0),2.7);float spec=pow(max(dot(N,normalize(L+V)),0.0),mix(12.,80.,clamp(vMat,0.,1.)));float edge=pow(max(dot(N,normalize(R+V)),0.0),18.);vec3 col=vColor*(.24+.80*diff)+vec3(.95,.90,.78)*spec*(.25+.75*clamp(vMat,0.,1.))+uAccent*(.19*rim+.25*edge);if(vMat>1.5)col=vColor*1.25+vec3(.13);if(uFloor>.5){float radius=length(vPos.xz);float pool=exp(-radius*radius*.10);float line=step(.987,abs(sin(vPos.x*3.14159)*sin(vPos.z*3.14159)));col+=uAccent*(.095*pool+.017*line);}float fog=1.0-exp(-max(vDepth-3.,0.)*.035);col=mix(col,col*.70+vec3(.30,.34,.38),uLight*.85);col=mix(col,mix(vec3(.019,.033,.052),vec3(.76,.82,.88),uLight),fog);col=pow(max(col,vec3(0.)),vec3(.78));gl_FragColor=vec4(col,uAlpha);}';
-function create(canvas,node,p,mesh,links,onPick,reduced,onLost,light=false){
+const VS=`precision mediump float;
+attribute vec3 aPos,aNormal,aColor;attribute float aMat;
+uniform vec3 uEye,uRight,uUp,uForward;uniform float uScale,uAspect,uTime,uMotion,uObject,uPhase,uGroup;
+varying vec3 vPos,vNormal,vColor;varying float vMat,vDepth;
+void main(){
+ vec3 pos=aPos,normal=aNormal;
+ if(uObject>.5&&uObject<2.5){
+  float reflectSign=uObject>1.5?-1.0:1.0;
+  float center=uObject>1.5?-3.4:.4;
+  vec3 q=vec3(pos.x,(pos.y-center)*reflectSign,pos.z);
+  float wave=sin(uTime*(.65+uGroup*.055)+q.y*2.3+uPhase)*.024*uMotion;
+  float angle=sin(uTime*.52+uPhase)*.10*uMotion+wave;
+  mat2 r=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
+  q.xz=r*q.xz*(1.0+wave);normal.xz=r*normal.xz;
+  pos=vec3(q.x,center+reflectSign*(q.y*(1.0-wave)+.065*sin(uTime*.78+uPhase)*uMotion),q.z);
+ }else if(uObject>2.5){pos.y+=.16*sin(uTime*.5+aPos.x*1.8+aPos.z)*uMotion;}
+ vec3 d=pos-uEye;float z=dot(d,uForward);
+ gl_Position=vec4(dot(d,uRight)*uScale/uAspect,dot(d,uUp)*uScale,1.009*z-.402,z);
+ vPos=pos;vNormal=normal;vColor=aColor;vMat=aMat;vDepth=z;
+}`;
+const FS=`precision mediump float;
+uniform vec3 uEye,uAccent;uniform float uAlpha,uFloor,uLight,uTime,uMotion,uObject,uPhase,uGroup,uQuality;
+varying vec3 vPos,vNormal,vColor;varying float vMat,vDepth;
+void main(){
+ vec3 N=normalize(vNormal),V=normalize(uEye-vPos);if(dot(N,V)<0.0)N=-N;
+ vec3 L=normalize(vec3(-2.8,5.3,3.6)-vPos),R=normalize(vec3(4.,2.,-3.)-vPos);
+ float diff=max(dot(N,L),0.0),rim=pow(1.0-max(dot(N,V),0.0),2.7);
+ float rough=clamp(vMat,0.,1.);float spec=pow(max(dot(N,normalize(L+V)),0.0),mix(12.,94.,rough));
+ float edge=pow(max(dot(N,normalize(R+V)),0.0),18.);
+ vec3 col=vColor*(.23+.82*diff)+vec3(.95,.90,.78)*spec*(.25+.75*rough)+uAccent*(.18*rim+.27*edge);
+ if(uObject>.5&&uObject<1.5){
+  float glint=pow(.5+.5*sin(vPos.y*7.5+vPos.x*2.2+uPhase-uTime*.36*uMotion),12.);
+  col+=uAccent*(.10*glint+.13*rim);col+=vec3(.15,.16,.18)*rim*rough;
+ }
+ if(vMat>1.5)col=vColor*1.28+vec3(.12);
+ if(uFloor>.5){
+  float radius=length(vPos.xz),pool=exp(-radius*radius*.095);
+  float line=step(.987,abs(sin(vPos.x*3.14159)*sin(vPos.z*3.14159)));
+  float contact=exp(-dot(vPos.xz-vec2(.24,-.26),vPos.xz-vec2(.24,-.26))*1.12);
+  col=(col+uAccent*(.18*pool+.016*line))*(1.0-.54*contact);
+ }
+ float fog=1.0-exp(-max(vDepth-3.,0.)*.040);
+ // Integrate an approximate illuminated haze along the eye ray. No screen-space textures.
+ float scatter=0.;vec3 ray=vPos-uEye;
+ if(uQuality>.5){
+  for(int j=0;j<5;j++){float t=(float(j)+.5)/5.;vec3 pt=uEye+ray*t;
+   float beam=exp(-dot(pt.xz,pt.xz)*(.17+.16*abs(pt.y-2.0)));
+   float heightFog=exp(-abs(pt.y-1.25)*.46);
+   scatter+=beam*heightFog*.022*min(length(ray),12.);
+  }
+ }else{scatter=exp(-length(vPos.xz)*.32)*fog*.16;}
+ col=mix(col,col*.70+vec3(.30,.34,.38),uLight*.85);
+ col=mix(col,mix(vec3(.019,.033,.052),vec3(.76,.82,.88),uLight),fog);
+ col+=uAccent*scatter*(1.0-uLight*.68);
+ col=pow(max(col,vec3(0.)),vec3(.78));
+ gl_FragColor=vec4(col,uAlpha);
+}`;
+function create(canvas,node,p,mesh,links,onPick,reduced,onLost,light=false,settings={}){
  let gl;try{gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'});}catch(e){}if(!gl){canvas.dataset.fallbackReason='WebGL unavailable';return null;}
  const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const reason=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(reason||'shader');}return s;};
  let program,vs,fs;try{vs=shader(gl.VERTEX_SHADER,VS);fs=shader(gl.FRAGMENT_SHADER,FS);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'link');}catch(e){if(program)gl.deleteProgram(program);if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);canvas.dataset.fallbackReason=String(e.message||e);return null;}gl.deleteShader(vs);gl.deleteShader(fs);
- const att=['aPos','aNormal','aColor','aMat'].map(x=>gl.getAttribLocation(program,x)),u=Object.fromEntries(['uEye','uRight','uUp','uForward','uScale','uAspect','uAccent','uAlpha','uFloor','uLight'].map(x=>[x,gl.getUniformLocation(program,x)]));
+ const att=['aPos','aNormal','aColor','aMat'].map(x=>gl.getAttribLocation(program,x)),u=Object.fromEntries(['uEye','uRight','uUp','uForward','uScale','uAspect','uAccent','uAlpha','uFloor','uLight','uTime','uMotion','uObject','uPhase','uGroup','uQuality'].map(x=>[x,gl.getUniformLocation(program,x)]));
  const buffer=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,count:a.length/10};},remove=x=>{if(x)gl.deleteBuffer(x.b);};
- const s=sculptures(mesh,p),walls=buffer(environment(p)),body=buffer(s.body),reflection=buffer(s.reflection);
+ const s=sculptures(mesh,p),walls=buffer(environment(p)),body=buffer(s.body),reflection=buffer(s.reflection),dust=buffer(atmosphere(p));
  const f=builder();f.quad([-12,-1.5,-12],[12,-1.5,-12],[12,-1.5,12],[-12,-1.5,12],[.037,.065,.09],.74);const floor=buffer(f.a);
- let portalBuffer=null,processBuffer=null,visible=[],mode='form',processStage=0,variant=0,dead=false,raf=0,start=null,flight=!reduced,state={yaw:.22,pitch:.16,zoom:1,walk:false,x:0,z:5.4},drag=null,screen=[];
- function rebuild(){remove(portalBuffer);visible=mode==='links'?portals(links):mode==='deep'?portals(links.filter(n=>['erzes','jelenseg','minta','gyoker'].indexOf(n.reteg)>p.layer)):[];portalBuffer=buffer(gates(visible));}
+ let portalBuffer=null,processBuffer=null,visible=[],mode='form',processStage=0,variant=0,dead=false,raf=0,start=null,flight=!reduced,state={yaw:.22,pitch:.16,zoom:1,walk:false,x:0,z:5.4},drag=null,screen=[],quality=settings.quality||'auto',motion=!!settings.motion&&!reduced,slow=false,last=0,slowFrames=0,elapsed=0,drawTime=0,filter=null;
+ function rebuild(){remove(portalBuffer);visible=mode==='links'?portals(links):mode==='deep'?portals(links.filter(n=>['erzes','jelenseg','minta','gyoker'].indexOf(n.reteg)>p.layer)):[];if(filter)visible=visible.filter(g=>g.layer===filter);portalBuffer=buffer(gates(visible));}
  rebuild();
- function drawBuffer(x,alpha=1,isFloor=0){if(!x||!x.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,x.b);[3,3,3,1].forEach((size,i)=>{gl.enableVertexAttribArray(att[i]);gl.vertexAttribPointer(att[i],size,gl.FLOAT,false,40,[0,12,24,36][i]);});gl.uniform1f(u.uAlpha,alpha);gl.uniform1f(u.uFloor,isFloor);gl.drawArrays(gl.TRIANGLES,0,x.count);}
- function schedule(){if(!dead&&!raf)raf=requestAnimationFrame(draw);}
- function draw(now){raf=0;if(dead||!canvas.isConnected||gl.isContextLost())return;const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,w<500?1.25:1.75);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}if(start===null)start=now;const t=flight?clamp((now-start)/820,0,1):1,ease=1-Math.pow(1-t,3),temp=flight?{...state,yaw:state.yaw-.52*(1-ease),zoom:state.zoom*(.83+.17*ease)}:state,cam=cameraView(temp,w/h);
+ function drawBuffer(x,alpha=1,isFloor=0,object=0){if(!x||!x.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,x.b);[3,3,3,1].forEach((size,i)=>{gl.enableVertexAttribArray(att[i]);gl.vertexAttribPointer(att[i],size,gl.FLOAT,false,40,[0,12,24,36][i]);});gl.uniform1f(u.uAlpha,alpha);gl.uniform1f(u.uFloor,isFloor);gl.uniform1f(u.uObject,object);gl.drawArrays(gl.TRIANGLES,0,x.count);}
+ function schedule(){if(!dead&&!raf&&!document.hidden)raf=requestAnimationFrame(draw);}
+ function draw(now){raf=0;if(dead||!canvas.isConnected||gl.isContextLost())return;const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;if(!w||!h)return;const dt=last?now-last:0;last=now;if(motion&&quality==='auto'&&dt>45){if(++slowFrames>=8)slow=true;}else if(dt<35)slowFrames=Math.max(0,slowFrames-1);const effective=qualityFor(quality,w,w*h*Math.pow(devicePixelRatio||1,2),slow),dpr=Math.min(devicePixelRatio||1,effective==='eco'?1:1.75);if(motion&&drawTime)elapsed+=Math.min(now-drawTime,100)/1000;drawTime=now;if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}if(start===null)start=now;const t=flight?clamp((now-start)/820,0,1):1,ease=1-Math.pow(1-t,3),temp=flight?{...state,yaw:state.yaw-(settings.transition?.9:.52)*(1-ease),zoom:state.zoom*(.72+.28*ease)}:state,cam=cameraView(temp,w/h);
  gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(light?.76:.014,light?.82:.025,light?.88:.042,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);
- for(const [k,v] of [['uEye',cam.eye],['uRight',cam.right],['uUp',cam.up],['uForward',cam.f],['uAccent',rgb(p.color)]])gl.uniform3fv(u[k],v);gl.uniform1f(u.uLight,light?1:0);gl.uniform1f(u.uScale,cam.scale);gl.uniform1f(u.uAspect,cam.aspect);
- if(mode!=='process')drawBuffer(reflection);
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawBuffer(floor,.82,1);gl.disable(gl.BLEND);drawBuffer(walls);if(mode==='process')drawBuffer(processBuffer);else drawBuffer(body);drawBuffer(portalBuffer);
+ for(const [k,v] of [['uEye',cam.eye],['uRight',cam.right],['uUp',cam.up],['uForward',cam.f],['uAccent',rgb(p.color)]])gl.uniform3fv(u[k],v);gl.uniform1f(u.uLight,light?1:0);gl.uniform1f(u.uTime,elapsed%600);gl.uniform1f(u.uMotion,motion?1:0);gl.uniform1f(u.uPhase,p.phase);gl.uniform1f(u.uGroup,p.group);gl.uniform1f(u.uQuality,effective==='full'?1:0);gl.uniform1f(u.uScale,cam.scale);gl.uniform1f(u.uAspect,cam.aspect);
+ if(mode!=='process')drawBuffer(reflection,1,0,2);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawBuffer(floor,.82,1);gl.disable(gl.BLEND);drawBuffer(walls);if(mode==='process')drawBuffer(processBuffer);else drawBuffer(body,1,0,1);drawBuffer(portalBuffer);if(effective==='full')drawBuffer(dust,1,0,3);
  screen=visible.map(g=>({id:g.id,p:project(g.center,cam,w,h)})).filter(g=>g.p&&g.p.x>=0&&g.p.x<=w&&g.p.y>=0&&g.p.y<=h).sort((a,b)=>a.p.z-b.p.z);
- Object.assign(canvas.dataset,{renderer:'webgl',theme:light?'light':'dark',facets:String((walls.count+body.count+portalBuffer.count)/3),mode,links:String(visible.length),yaw:String(state.yaw),flying:String(t<1),concept:node.id,camera:state.walk?'walk':'orbit',position:[state.x,state.z].map(x=>x.toFixed(2)).join(','),architecture:architecture(p).name,draw:String((+canvas.dataset.draw||0)+1)});
- if(t<1)schedule();else flight=false;}
- const down=e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture?.(e.pointerId);};const pointer=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved||=Math.abs(dx)+Math.abs(dy)>2;state.yaw+=dx*.008;state.pitch=clamp(state.pitch+dy*.004,-.36,.55);drag.x=e.clientX;drag.y=e.clientY;flight=false;schedule();};const up=e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),hit=screen.find(g=>Math.hypot(g.p.x-(e.clientX-r.left),g.p.y-(e.clientY-r.top))<Math.max(19,125/g.p.z));if(hit)onPick(hit.id);}drag=null;};const cancel=()=>{drag=null;};const lost=e=>{e.preventDefault();onLost?.();};const events=[['pointerdown',down],['pointermove',pointer],['pointerup',up],['pointercancel',cancel],['webglcontextlost',lost]];for(const [n,f] of events)canvas.addEventListener(n,f);const ro=new ResizeObserver(schedule);ro.observe(canvas);schedule();
- return {renderer:'webgl',rotate(v){state.yaw+=v;flight=false;schedule();},setZoom(v){state.zoom=clamp(v,.65,1.32);if(state.walk){state=move(state,(v-1)*.7,0);}schedule();},reset(){state={yaw:.22,pitch:.16,zoom:1,walk:false,x:0,z:5.4};flight=false;schedule();},setMode(v){mode=v;rebuild();schedule();},setWalk(v){state.walk=v;state.yaw=v?0:.22;state.pitch=v?0:.16;state.x=0;state.z=5.4;flight=false;schedule();},move(f,s){if(state.walk){state=move(state,f,s);schedule();}},setProcess(s,v){processStage=s;variant=v;remove(processBuffer);processBuffer=buffer(processGeometry(processStage,variant,p));schedule();},destroy(){dead=true;cancelAnimationFrame(raf);ro.disconnect();for(const [n,f] of events)canvas.removeEventListener(n,f);for(const b of [walls,body,reflection,floor,portalBuffer,processBuffer])remove(b);gl.deleteProgram(program);}};
+ Object.assign(canvas.dataset,{renderer:'webgl',theme:light?'light':'dark',facets:String((walls.count+body.count+portalBuffer.count)/3),mode,links:String(visible.length),yaw:String(state.yaw),flying:String(t<1),concept:node.id,camera:state.walk?'walk':'orbit',position:[state.x,state.z].map(x=>x.toFixed(2)).join(','),architecture:architecture(p).name,signature:signature(p),quality:effective,motion:String(motion),animationTime:elapsed.toFixed(3),draw:String((+canvas.dataset.draw||0)+1)});
+ if(t>=1)flight=false;if(flight||motion)schedule();}
+ const down=e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture?.(e.pointerId);};const pointer=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved||=Math.abs(dx)+Math.abs(dy)>2;state.yaw+=dx*.008;state.pitch=clamp(state.pitch+dy*.004,-.36,.55);drag.x=e.clientX;drag.y=e.clientY;flight=false;schedule();};const up=e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),hit=screen.find(g=>Math.hypot(g.p.x-(e.clientX-r.left),g.p.y-(e.clientY-r.top))<Math.max(19,125/g.p.z));if(hit)onPick(hit.id);}drag=null;};const cancel=()=>{drag=null;};const lost=e=>{e.preventDefault();onLost?.();};const events=[['pointerdown',down],['pointermove',pointer],['pointerup',up],['pointercancel',cancel],['webglcontextlost',lost]];for(const [n,f] of events)canvas.addEventListener(n,f);const ro=new ResizeObserver(schedule);ro.observe(canvas);const visibility=()=>{last=0;drawTime=0;if(!document.hidden)schedule();else{cancelAnimationFrame(raf);raf=0;}};document.addEventListener('visibilitychange',visibility);schedule();
+ return {renderer:'webgl',rotate(v){state.yaw+=v;flight=false;schedule();},setZoom(v){state.zoom=clamp(v,.65,1.32);if(state.walk){state=move(state,(v-1)*.7,0);}schedule();},reset(){state={yaw:.22,pitch:.16,zoom:1,walk:false,x:0,z:5.4};flight=false;schedule();},setMode(v){mode=v;rebuild();schedule();},setWalk(v){if(state.walk===v)return;state.walk=v;state.yaw=v?0:.22;state.pitch=v?0:.16;state.x=0;state.z=5.4;flight=false;schedule();},move(f,s){if(state.walk){state=move(state,f,s);schedule();}},setFilter(v){if(filter===v)return;filter=v;rebuild();schedule();},setQuality(v){quality=['auto','full','eco'].includes(v)?v:'auto';slow=false;slowFrames=0;last=0;schedule();},setMotion(v){motion=!!v;last=0;drawTime=0;schedule();},setProcess(s,v){processStage=s;variant=v;remove(processBuffer);processBuffer=buffer(processGeometry(processStage,variant,p));schedule();},destroy(){dead=true;cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('visibilitychange',visibility);for(const [n,f] of events)canvas.removeEventListener(n,f);for(const b of [walls,body,reflection,floor,portalBuffer,processBuffer,dust])remove(b);gl.deleteProgram(program);}};
 }
-const api={architecture,cameraView,project,move,portals,environment,sculptures,gates,processGeometry,create};root.ImmersiveUniverse=api;if(typeof module!=='undefined')module.exports=api;
+const api={architecture,signature,branches,atmosphere,qualityFor,cameraView,project,move,portals,environment,sculptures,gates,processGeometry,create};root.ImmersiveUniverse=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
+
