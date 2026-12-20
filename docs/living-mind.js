@@ -49,7 +49,7 @@ function create(canvas,node,links,onPick,reduce){
  const schedule=()=>{if(!frame&&!dead)frame=requestAnimationFrame(draw);};
  function draw(now){frame=0;if(dead||!canvas.isConnected)return;const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
  if(!start)start=now;const t=flight?Math.min(1,(now-start)/950):1,ease=1-Math.pow(1-t,3),a=yaw+(flight?-.75*(1-ease):0),z=zoom*(.74+.26*ease),P=v=>project(v,w,h,a,pitch,z);
- const bg=ctx.createRadialGradient(w*.5,h*.43,0,w*.5,h*.55,Math.max(w,h)*.69);bg.addColorStop(0,p.secondary+'85');bg.addColorStop(.4,'#102133');bg.addColorStop(1,'#030912');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const bg=ctx.createRadialGradient(w*.5,h*.43,0,w*.5,h*.55,Math.max(w,h)*.69);const LT=typeof document!=='undefined'&&document.body.classList.contains('dv-light');bg.addColorStop(0,p.secondary+(LT?'33':'85'));bg.addColorStop(.4,LT?'#f1f5f9':'#102133');bg.addColorStop(1,LT?'#dbe3ec':'#030912');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  // Architectural rings, luminous rails, and a perspective floor. All share the camera.
  const f=(r,y)=>Array.from({length:81},(_,i)=>P({x:r*Math.cos(i/80*Math.PI*2),y,z:r*Math.sin(i/80*Math.PI*2)}));
  for(let k=0;k<6;k++){path(f(1.7+k*.46,-1.23));ctx.strokeStyle=p.color+(k===0?'aa':'29');ctx.lineWidth=k===0?1.5:1;ctx.stroke();}
