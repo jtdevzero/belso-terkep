@@ -25,6 +25,23 @@ const path=require('node:path');
  await page.locator('#dive-rail button').last().click();await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Gyökerek');
  await page.screenshot({path:'test-output/roots-'+viewport.width+'.png'});
  await page.locator('#dive').evaluate(e=>e.scrollTop=0);await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
+ 
+ const worlds=['onbecsules','kapcsolatok','hatarok-duh','szorongas-biztonsag','veszteseg','ertelem-orom','energia'];
+ assert.equal(await page.locator('#dive-world-pick option').count(),8);
+ for(const id of worlds){
+   await page.locator('#dive-world-pick').selectOption(id);
+   assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),id);
+   assert.ok((await page.locator('#dive-world-caption').innerText()).length>0);
+   assert.equal(await page.evaluate(()=>window.__terkep.depth.flying),false,'reduced motion disables themed flight');
+   await page.locator('#dive-rail button').nth(1).click();await page.waitForTimeout(100);
+   const sceneBox=await page.locator('#dive-scene').boundingBox();
+   const labelBoxes=[];for(const btn of await page.locator('#dive-grid button').all()){const b=await btn.boundingBox();assert.ok(b.x>=sceneBox.x-1&&b.x+b.width<=sceneBox.x+sceneBox.width+1&&b.y>=sceneBox.y-1&&b.y+b.height<=sceneBox.y+sceneBox.height+1,'theme label remains in scene');labelBoxes.push(b);}
+   for(let i=0;i<labelBoxes.length;i++)for(let j=i+1;j<labelBoxes.length;j++){const a=labelBoxes[i],b=labelBoxes[j];assert.ok(!(Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>2&&Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>2),'theme labels must not overlap');}
+   assert.ok(await page.locator('#dive-grid button[data-highlight=true]').count()>0,'theme has highlighted nodes in phenomena layer');
+   if(viewport.width===1440||id==='kapcsolatok')await page.screenshot({path:'test-output/world-'+id+'-'+viewport.width+'.png'});
+ }
+ await page.locator('#dive-world-pick').selectOption('');assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),'atlas');
+ await page.locator('#dive-rail button').first().click();
  await page.locator('#bview').click();assert.equal(await page.locator('#dive').isVisible(),false);await page.locator('#bview').click();assert.ok(await page.locator('#dive').isVisible());
  await page.locator('#blist').click();await page.locator('#lsearch').fill('szegyen');assert.ok(await page.locator('#llist button').count()>0);await page.locator('#xlist').click();
  await page.locator('#bcheck').click();assert.ok(await page.locator('#check').evaluate(e=>e.classList.contains('open')));await page.locator('#xcheck').click();
@@ -32,6 +49,7 @@ const path=require('node:path');
  assert.deepEqual(errors,[]);await page.close();console.log('PASS',viewport);
  }
  const flat=await browser.newPage({viewport:{width:390,height:844}});await flat.addInitScript(()=>{const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl'?null:orig.call(this,t,...a);};});
- await flat.goto(pathToFileURL(path.resolve('docs/index.html')).href);await flat.locator('#w2').click();assert.equal(await flat.evaluate(()=>window.__terkep.depth.renderer),'projected');assert.ok(await flat.locator('#dive-grid button').first().isVisible());await flat.waitForTimeout(150);assert.ok(await flat.locator('#dive-scene canvas').first().evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));await flat.locator('#dive-down').click();assert.equal(await flat.locator('#dive-title').innerText(),'Jelenségek');await flat.screenshot({path:'test-output/software-390.png'});await flat.close();console.log('PASS no WebGL spatial fallback');
+ await flat.goto(pathToFileURL(path.resolve('docs/index.html')).href);await flat.locator('#w2').click();assert.equal(await flat.evaluate(()=>window.__terkep.depth.renderer),'projected');assert.ok(await flat.locator('#dive-grid button').first().isVisible());await flat.waitForTimeout(150);assert.ok(await flat.locator('#dive-scene canvas').first().evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));await flat.locator('#dive-world-pick').selectOption('kapcsolatok');assert.equal(await flat.locator('#dive-stage').getAttribute('data-world'),'kapcsolatok');await flat.locator('#dive-down').click();assert.equal(await flat.locator('#dive-title').innerText(),'Jelenségek');await flat.screenshot({path:'test-output/software-390.png'});await flat.close();console.log('PASS no WebGL spatial fallback');
+ const cinematic=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});await cinematic.goto(pathToFileURL(path.resolve('docs/index.html')).href);await cinematic.locator('#w2').click();await cinematic.locator('#dive-world-pick').selectOption('energia');assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.flying),true);await cinematic.waitForFunction(()=>window.__terkep.depth.flying===false);await cinematic.locator('#dive-down').click();await cinematic.waitForFunction(()=>window.__terkep.depth.current===1);await cinematic.waitForTimeout(1200);assert.equal(await cinematic.locator('#dive-title').innerText(),'Jelenségek');await cinematic.close();console.log('PASS cinematic flight and depth transition');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
