@@ -12,6 +12,7 @@ const path=require('node:path');
  await page.locator('#w2').click();
  await page.locator('#dive-title').waitFor();
  assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
+ if(await page.locator('#bdvl').count()){await page.locator('#bdvl').click();assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('dv-light')));await page.locator('#bdvl').click();assert.ok(await page.locator('body').evaluate(e=>!e.classList.contains('dv-light')));}
  assert.equal(await page.evaluate(()=>window.__terkep.depth.renderer),'webgl','WebGL must render on CI');
  await page.waitForTimeout(100);
  const stats=await page.evaluate(()=>window.__terkep.depth.sceneStats);assert.ok(stats.facets>1000&&stats.mist>=24&&stats.exhibits>0,'sculpture mesh and atmospheric depth');
