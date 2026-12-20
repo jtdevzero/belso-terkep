@@ -228,6 +228,37 @@ body.depth-view .panel.open{visibility:visible}
 @media(max-height:650px){#dive-scene{max-height:300px;min-height:110px}}
 @media(prefers-reduced-motion:reduce){#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node{transition:none}}
 
+
+/* Theme galleries: each atmosphere, constellation geometry and camera flight
+   serves the selected psychological topic; decorative shapes are not data links. */
+@property --world-fog{syntax:"<color>";inherits:true;initial-value:#133b4b}
+@property --world-accent{syntax:"<color>";inherits:true;initial-value:#93e3df}
+@property --world-secondary{syntax:"<color>";inherits:true;initial-value:#7898ff}
+#dive-stage{--world-fog:#133b4b;--world-accent:#93e3df;--world-secondary:#7898ff;transition:--world-fog .75s ease,--world-accent .75s ease,--world-secondary .75s ease}
+#dive-atmosphere{background:radial-gradient(ellipse at 68% 46%,var(--world-fog) 0%,transparent 65%),radial-gradient(ellipse at 13% 88%,color-mix(in srgb,var(--world-secondary) 14%,#060b15),transparent 58%),linear-gradient(180deg,#071222,#03060c)}
+#dive-atmosphere:before,#dive-atmosphere:after{opacity:.13}
+#dive-head{align-items:center}
+#dive-world-pick{margin-left:auto;max-width:245px;border:1px solid color-mix(in srgb,var(--world-accent) 45%,#344b5e);border-radius:11px;background:#0d1d2c;color:#f2f7fa;font:600 13px var(--sans);min-height:40px;padding:8px 10px;cursor:pointer;text-overflow:ellipsis}
+#dive-world-pick:focus-visible{outline:2px solid var(--world-accent);outline-offset:3px}
+#dive-scene{border-color:color-mix(in srgb,var(--world-accent) 28%,#213647);background:radial-gradient(ellipse at 51% 47%,color-mix(in srgb,var(--world-fog) 80%,transparent),rgba(4,11,22,.86) 78%);box-shadow:0 12px 42px #02071144,inset 0 0 70px #02071155}
+#dive-world-caption{position:absolute;left:13px;top:11px;z-index:1;pointer-events:none;color:var(--world-accent);font:500 11px var(--sans);letter-spacing:.07em;padding:5px 9px;border-radius:20px;background:#05121caa;border:1px solid color-mix(in srgb,var(--world-accent) 24%,transparent)}
+#dive-scene[data-renderer=flat] #dive-world-caption{display:none}
+#dive-scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--world-accent) 18%,transparent),transparent 65%);opacity:0}
+#dive-scene.arriving::after{animation:scene-arrival 1.05s ease-out both}
+@keyframes scene-arrival{0%{opacity:0;transform:scale(.7)}25%{opacity:.9}100%{opacity:0;transform:scale(1.6)}}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node[data-highlight=true]{border-color:var(--world-accent);box-shadow:0 0 18px color-mix(in srgb,var(--world-accent) 35%,transparent)}
+#dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node{max-width:29%;font-weight:500;backdrop-filter:blur(8px)}
+@media(max-width:700px){
+ #dive-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%);gap:4px 8px;align-items:center}
+ #dive-kicker{grid-column:1/-1}
+ #dive-title{font-size:clamp(29px,8.5vw,41px)}
+ #dive-world-pick{width:100%;margin:0;min-height:34px;font-size:11px;padding:5px}
+ #dive-scene:is([data-renderer=webgl],[data-renderer=projected]) .depth-node{max-width:41%}
+ #dive-world-caption{font-size:10px;left:7px;top:6px;padding:3px 6px}
+}
+@media(max-width:380px){#dive-title{font-size:29px}#dive-world-pick{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){#dive-stage{transition:none}#dive-scene.arriving::after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -242,9 +273,9 @@ body.depth-view .panel.open{visibility:visible}
   <div id="dive-atmosphere" aria-hidden="true"></div>
   <nav id="dive-rail" aria-label="Mélységi rétegek"></nav>
   <main id="dive-main">
-   <div id="dive-head"><div id="dive-kicker"></div><h2 id="dive-title"></h2></div>
+   <div id="dive-head"><div id="dive-kicker"></div><h2 id="dive-title"></h2><select id="dive-world-pick" aria-label="Téma és térvilág"></select></div>
    <p id="dive-desc"></p>
-   <div id="dive-scene" data-renderer="flat"><canvas id="depth-gl" aria-hidden="true"></canvas><div id="dive-grid" aria-label="A réteg fogalmai"></div></div>
+   <div id="dive-scene" data-renderer="flat"><canvas id="depth-gl" aria-hidden="true"></canvas><span id="dive-world-caption"></span><div id="dive-grid" aria-label="A réteg fogalmai"></div></div>
    <div id="dive-pages"><button id="dive-p-prev" type="button">‹ Előző</button><span id="dive-count"></span><button id="dive-p-next" type="button">Következő ›</button></div>
    <div id="dive-nav"><button id="dive-up" type="button">↑ Felszín felé</button><span id="dive-hint">Görgess a mélyebb réteghez</span><button id="dive-down" type="button">Mélyebbre ↓</button></div>
   </main>
@@ -310,7 +341,7 @@ body.depth-view .panel.open{visibility:visible}
 </aside>
 
 <script src="data.js"></script>
-<script src="depth-3d.js?v=3"></script>
+<script src="depth-3d.js?v=4"></script>
 <script>
 (function(){
 const D = window.TERKEP;
@@ -662,6 +693,22 @@ const dive=document.getElementById('dive'), stage=document.getElementById('dive-
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let depthMode=false, depthIndex=0, depthPage=0, requestedDepth=null, depthFrame=0;
 const spatial=window.DepthScene?window.DepthScene.create(document.getElementById("depth-gl"),grid):null;
+const worldPick=document.getElementById('dive-world-pick'),worldCaption=document.getElementById('dive-world-caption'),worldScene=document.getElementById('dive-scene');
+let lastWorld=null, arrivalTimer=null;
+const worldFallback={name:'Teljes térkép',accent:'#93e3df',secondary:'#7898ff',fog:'#133b4b'};
+const worldInfo=id=>window.DepthScene?window.DepthScene.getWorld(id):worldFallback;
+for(const t of [{id:'',cim:'Teljes térkép'},...(D.temak||[])]){const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.id?worldInfo(t.id).short||t.cim:t.cim;opt.title=t.cim;worldPick.append(opt);}
+worldPick.onchange=()=>setTema(worldPick.value||null);
+function applyWorld(d,ns){
+ const id=tema||'atlas',w=worldInfo(id), t=tema&&D.temak.find(x=>x.id===tema);
+ stage.dataset.world=id;worldPick.value=tema||'';
+ stage.style.setProperty('--world-accent',w.accent);stage.style.setProperty('--world-secondary',w.secondary);stage.style.setProperty('--world-fog',w.fog);
+ worldCaption.textContent=w.name;worldCaption.title=t?t.cim:'Teljes térkép';
+ if(t){const count=ns.filter(n=>t.csomopontok.includes(n.id)).length;document.getElementById('dive-kicker').textContent='Réteg '+(depthIndex+1)+' / 4 · '+count+' kiemelt / '+ns.length+' fogalom';}
+ if(lastWorld!==id){if(lastWorld!==null&&!reduced.matches){clearTimeout(arrivalTimer);worldScene.classList.remove('arriving');void worldScene.offsetWidth;worldScene.classList.add('arriving');arrivalTimer=setTimeout(()=>worldScene.classList.remove('arriving'),1100);}lastWorld=id;}
+ return id;
+}
+
 function depthCapacity(){return innerWidth<=700?(innerHeight<680?4:6):(innerHeight<680?6:9);}
 function depthNodes(index=depthIndex){return D.nodes.filter(n=>n.reteg===DEPTHS[index].id).sort((a,b)=>((weights[b.id]||0)-(weights[a.id]||0))||a.cim.localeCompare(b.cim,'hu'));}
 function renderDepth(){
@@ -669,7 +716,7 @@ function renderDepth(){
  const d=DEPTHS[depthIndex], ns=depthNodes(), cap=depthCapacity(), pages=Math.max(1,Math.ceil(ns.length/cap)); depthPage=Math.min(depthPage,pages-1);
  stage.style.setProperty('--accent',d.accent);stage.style.setProperty('--halo',d.halo);
  document.getElementById('dive-kicker').textContent='Réteg '+(depthIndex+1)+' / 4 · '+ns.length+' fogalom';
- document.getElementById('dive-title').textContent=d.title;document.getElementById('dive-desc').textContent=d.desc;
+ document.getElementById('dive-title').textContent=d.title;document.getElementById('dive-desc').textContent=d.desc;const world=applyWorld(d,ns);
  rail.querySelectorAll('button').forEach((b,i)=>i===depthIndex?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
  grid.replaceChildren();
  ns.slice(depthPage*cap,(depthPage+1)*cap).forEach(n=>{
@@ -680,7 +727,7 @@ function renderDepth(){
  document.getElementById('dive-pages').hidden=pages===1;document.getElementById('dive-count').textContent=(depthPage+1)+' / '+pages+' oldal';
  document.getElementById('dive-p-prev').disabled=depthPage===0;document.getElementById('dive-p-next').disabled=depthPage>=pages-1;
  document.getElementById('dive-up').disabled=depthIndex===0;document.getElementById('dive-down').disabled=depthIndex===DEPTHS.length-1;
- if(spatial){spatial.setData({index:depthIndex,cols:innerWidth<=700?2:3,colors:DEPTHS.map(d=>d.accent),edges:D.edges,layers:DEPTHS.map((_,i)=>depthNodes(i).slice(i===depthIndex?depthPage*cap:0,i===depthIndex?(depthPage+1)*cap:cap).map(n=>({id:n.id,szin:n.szin,highlight:!!weights[n.id]})))});}
+ if(spatial){spatial.setData({world,index:depthIndex,cols:innerWidth<=700?2:3,colors:DEPTHS.map(d=>d.accent),edges:D.edges,layers:DEPTHS.map((_,i)=>depthNodes(i).slice(i===depthIndex?depthPage*cap:0,i===depthIndex?(depthPage+1)*cap:cap).map(n=>({id:n.id,szin:n.szin,highlight:!!weights[n.id]})))});}
 
 }
 DEPTHS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='depth-stop';const number=document.createElement('span');number.textContent='0'+(i+1);b.append(number,document.createTextNode(d.title));b.onclick=()=>goDepth(i,true);rail.append(b);});
@@ -727,7 +774,7 @@ setDepthMode(initialDepth,false);
 
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);
-window.__terkep={cam,N,openNode,depth:{get renderer(){return spatial?spatial.mode():'flat';},get current(){return depthIndex;}}};
+window.__terkep={cam,N,openNode,depth:{get renderer(){return spatial?spatial.mode():'flat';},get current(){return depthIndex;},get world(){return stage.dataset.world;},get flying(){return spatial?spatial.flying:false;}}};
 })();
 </script>
 </body>
