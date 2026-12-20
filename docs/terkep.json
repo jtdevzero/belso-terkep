@@ -221,10 +221,10 @@
     "magabiztossag",
     "asszertivitas",
     "hovatartozas",
+    "magany",
     "alapszuksegletek",
-    "sebezhetoseg",
     "koragi-kotodes",
-    "magany"
+    "sebezhetoseg"
    ],
    "kep": "kepek/bizalom.svg",
    "allapot": "vazlat",
@@ -262,10 +262,10 @@
     "megvetes",
     "asszertivitas",
     "stresszvalasz",
-    "erzelmi-tanulas",
-    "megallas",
     "idegrendszer",
-    "meglepetes"
+    "erzelmi-tanulas",
+    "meglepetes",
+    "megallas"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -305,21 +305,21 @@
     "zavar",
     "tulterheltseg",
     "konfliktuskerules",
-    "bosszu",
-    "bunt",
-    "sebezhetoseg",
-    "bizalom",
-    "irigyseg",
-    "duh",
     "alapszuksegletek",
-    "idegrendszer",
-    "felteketenyseg",
-    "tarsas-szorongas",
-    "szorongas-formak",
-    "koragi-kotodes",
     "kontroll",
+    "duh",
+    "bunt",
+    "tarsas-szorongas",
+    "idegrendszer",
+    "koragi-kotodes",
+    "bizalom",
+    "meglepetes",
+    "felteketenyseg",
     "stresszvalasz",
-    "meglepetes"
+    "sebezhetoseg",
+    "bosszu",
+    "irigyseg",
+    "szorongas-formak"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -1046,9 +1046,9 @@
     "zavar",
     "magabiztossag",
     "tarsas-szorongas",
+    "idegrendszer",
     "sebezhetoseg",
-    "szorongas-formak",
-    "idegrendszer"
+    "szorongas-formak"
    ],
    "kep": "kepek/lampalaz.svg",
    "allapot": "vazlat",
@@ -1114,12 +1114,12 @@
     "unalom",
     "gyasz",
     "nosztalgia",
+    "idegrendszer",
     "koragi-kotodes",
+    "sebezhetoseg",
     "elutasitas",
     "fomo",
-    "sebezhetoseg",
-    "hovatartozas",
-    "idegrendszer"
+    "hovatartozas"
    ],
    "kep": "kepek/magany.svg",
    "allapot": "vazlat",
@@ -1296,8 +1296,8 @@
     "orom",
     "bizalom",
     "csalodas",
-    "kontroll",
-    "ertekek"
+    "ertekek",
+    "kontroll"
    ],
    "kep": "kepek/remeny.svg",
    "allapot": "vazlat",
@@ -1376,8 +1376,8 @@
     "sebezhetoseg",
     "elutasitas",
     "erzelmi-tanulas",
-    "hovatartozas",
-    "tarsas-szorongas"
+    "tarsas-szorongas",
+    "hovatartozas"
    ],
    "kep": "kepek/szegyen.svg",
    "allapot": "vazlat",
@@ -1473,8 +1473,8 @@
     "kontroll",
     "tarsas-szorongas",
     "szorongas-formak",
-    "fomo",
-    "stresszvalasz"
+    "stresszvalasz",
+    "fomo"
    ],
    "kep": "kepek/szorongas.svg",
    "allapot": "ellenorzendo",
@@ -1533,9 +1533,9 @@
     "szorongas",
     "halogatas",
     "idegrendszer",
-    "stresszvalasz",
+    "kontroll",
     "fomo",
-    "kontroll"
+    "stresszvalasz"
    ],
    "kep": "kepek/tulterheltseg.svg",
    "allapot": "vazlat",
@@ -1695,8 +1695,8 @@
     "bunt",
     "unalom",
     "tulterheltseg",
-    "idegrendszer",
     "kontroll",
+    "idegrendszer",
     "stresszvalasz"
    ],
    "kep": "kepek/halogatas.svg",
@@ -1728,8 +1728,8 @@
     "empatia",
     "konfliktuskerules",
     "asszertivitas",
-    "koragi-kotodes",
     "ertekek",
+    "koragi-kotodes",
     "alapszuksegletek"
    ],
    "kep": "kepek/hatarok.svg",
@@ -1759,9 +1759,9 @@
     "hatarok",
     "asszertivitas",
     "erzelmi-tanulas",
-    "megallas",
     "hovatartozas",
-    "stresszvalasz"
+    "stresszvalasz",
+    "megallas"
    ],
    "kep": "kepek/konfliktuskerules.svg",
    "allapot": "vazlat",
@@ -1789,8 +1789,8 @@
     "felteketenyseg",
     "sema",
     "szeretetnyelvek",
-    "magany",
     "alapszuksegletek",
+    "magany",
     "koragi-kotodes"
    ],
    "kep": "kepek/kotodesi-stilusok.svg",
@@ -1858,12 +1858,12 @@
     "hatarok",
     "konfliktuskerules",
     "asszertivitas",
-    "gyozelmi-mamor",
+    "alapszuksegletek",
     "undor",
     "hovatartozas",
-    "stresszvalasz",
-    "alapszuksegletek",
-    "erzelmi-tanulas"
+    "erzelmi-tanulas",
+    "gyozelmi-mamor",
+    "stresszvalasz"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -1892,8 +1892,8 @@
     "megbanas",
     "perfekcionizmus",
     "onertekeles",
-    "megallas",
     "erzelmi-tanulas",
+    "megallas",
     "sebezhetoseg"
    ],
    "kep": "kepek/onegyuttereze.svg",
@@ -1927,9 +1927,9 @@
     "asszertivitas",
     "alapszuksegletek",
     "elutasitas",
-    "tarsas-szorongas",
     "fomo",
-    "hovatartozas"
+    "hovatartozas",
+    "tarsas-szorongas"
    ],
    "kep": "kepek/onertekeles.svg",
    "allapot": "ellenorzendo",
@@ -1959,8 +1959,8 @@
     "halogatas",
     "kiegeses",
     "onertekeles",
-    "onegyuttereze",
-    "kontroll"
+    "kontroll",
+    "onegyuttereze"
    ],
    "kep": "kepek/perfekcionizmus.svg",
    "allapot": "ellenorzendo",
@@ -1991,8 +1991,8 @@
     "igazsagerzet",
     "szorongas",
     "onertekeles",
-    "koragi-kotodes",
-    "alapszuksegletek"
+    "alapszuksegletek",
+    "koragi-kotodes"
    ],
    "kep": "kepek/sema.svg",
    "allapot": "ellenorzendo",
@@ -2140,8 +2140,8 @@
     "empatia",
     "bizalom",
     "konfliktuskerules",
-    "elutasitas",
     "tarsas-szorongas",
+    "elutasitas",
     "fomo",
     "alapszuksegletek"
    ],
@@ -2269,8 +2269,8 @@
     "magany",
     "onegyuttereze",
     "empatia",
-    "tarsas-szorongas",
-    "elutasitas"
+    "elutasitas",
+    "tarsas-szorongas"
    ],
    "kep": "kepek/sebezhetoseg.svg",
    "allapot": "vazlat",
