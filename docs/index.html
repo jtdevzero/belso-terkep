@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Belső térkép</title>
+<title>Belső térkép – érzések, jelenségek, minták</title>
+<meta name="description" content="Felfedezhető csillagtérkép érzésekről, lelki jelenségekről és mintákról. Rövid, érthető magyarázatok felnőtteknek, tinédzsereknek és szülőknek, ovis mesékkel.">
+<meta name="theme-color" content="#f1f5f9">
+<meta property="og:title" content="Belső térkép">
+<meta property="og:description" content="Pszichológia mindenkinek: érzések, jelenségek és minták egy csillagtérképen.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Cpath d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23f5b700'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Cardo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cardo-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Cardo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cardo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -69,7 +75,12 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
 #helpp{left:16px;bottom:76px;width:min(380px,calc(100vw - 32px));border-radius:18px;padding:22px;transform:translateY(130%);opacity:0}#helpp.open{transform:none;opacity:1}
 #helpp h2{font-family:var(--serif);font-size:24px;margin:0 0 8px;color:var(--burgundy)}#helpp p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin:8px 0}#helpp a{color:var(--sapphire);font-weight:600;text-decoration:none;white-space:nowrap}
 .t-night{--bg1:#0b1026;--bg2:#10153a;--bg3:#1b1640;--ink:#e2e8f0;--ink2:#cbd5e1;--mute:#94a3b8;--line:#334155;--sapphire:#93c5fd;--burgundy:#fda4af;--panel:rgba(15,23,42,.94);--card:#1e293b}
-.t-night header h1{color:#bfdbfe}.t-night .legend{color:#94a3b8}.t-night .btn{background:linear-gradient(180deg,#2a2440,#1b1830);color:#fde68a;border-color:#b8860b}
+.t-night header h1{color:#bfdbfe}.t-night .listb{left:92px}
+#listp{top:70px;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));border-radius:18px;padding:20px 18px;transform:translateX(120%);opacity:0}#listp.open{transform:none;opacity:1}
+#listp h2{font-family:var(--serif);font-size:24px;margin:0 0 4px;color:var(--sapphire)}#listp h3{font:600 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+#listp .chips{margin-top:0}
+button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.legend{color:#94a3b8}.t-night .btn{background:linear-gradient(180deg,#2a2440,#1b1830);color:#fde68a;border-color:#b8860b}
 .t-night .kid .egy{background:#064e3b;border-color:#10b981;color:#d1fae5}.t-night .note{border-color:#334155}
 .style{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:600 12.5px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer}
 #stylep{left:16px;bottom:116px;width:min(300px,calc(100vw - 32px));border-radius:18px;padding:16px;transform:translateY(130%);opacity:0}#stylep.open{transform:none;opacity:1}
@@ -78,7 +89,8 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
 .so b{display:block;font-weight:600}.so span{font-size:12px;color:var(--mute)}.so.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,134,11,.25)}.so i{width:26px;height:26px;border-radius:8px;flex:none}
 .legend{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;font:12px var(--sans);color:var(--mute);pointer-events:none;line-height:1.5}
 @media (max-width:700px){
-  .style{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;padding:6px 11px;font-size:12px}.help{bottom:calc(12px + env(safe-area-inset-bottom));left:80px;padding:6px 11px;font-size:12px}#stylep,#helpp{bottom:56px}
+  .listb{left:70px!important}
+  .style{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;padding:6px 11px;font-size:12px}.help{bottom:calc(12px + env(safe-area-inset-bottom));left:128px;padding:6px 11px;font-size:12px}#stylep,#helpp{bottom:56px}
   header h1{font-size:20px}header h1 small{font-size:11px}
   header .btn{padding:8px 11px;font-size:12.5px;white-space:nowrap}header>div{gap:6px!important}
   #detail,#check{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:62vh;border-radius:18px 18px 14px 14px;transform:translateY(120%)}
@@ -88,16 +100,23 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" role="img" aria-label="Belső térkép: érzések, jelenségek és minták csillagtérképe. A Lista gombbal szöveges listában is böngészhető."></canvas>
 <header>
   <h1>Belső térkép<small>érzések · jelenségek · minták</small></h1>
   <div style="display:flex;gap:8px"><button class="btn" id="bkid">Gyerekeknek</button><button class="btn" id="bcheck">Most mit érzek?</button></div>
 </header>
 <button class="style" id="bstyle">Stílus</button>
+<button class="style listb" id="blist">Lista</button>
 <button class="help" id="bhelp">Segítség kell?</button>
 <div class="legend">Húzd, nagyítsd, kattints egy csillagra.</div>
 
 <aside class="panel" id="detail" aria-live="polite"></aside>
+<aside class="panel" id="listp" aria-label="Csomópontok listája">
+  <button class="x" id="xlist" aria-label="Bezár">&times;</button>
+  <h2>Összes csillag</h2>
+  <p style="font-size:13.5px;color:var(--mute);margin:0">Billentyűzettel és képernyőolvasóval is böngészhető lista.</p>
+  <div id="llist"></div>
+</aside>
 <aside class="panel" id="stylep">
   <button class="x" id="xstyle" aria-label="Bezár">&times;</button>
   <h2>Stílus</h2>
@@ -110,7 +129,7 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
   <p><b>Lelki Elsősegély Telefonszolgálat:</b> <a href="tel:116123">116-123</a></p>
   <p><b>Kék Vonal</b> (gyerekeknek, fiataloknak és szülőknek): <a href="tel:116111">116-111</a></p>
   <p><b>Közvetlen veszély esetén:</b> <a href="tel:112">112</a></p>
-  <p style="font-size:12.5px;color:var(--mute)">Ez az oldal ismeretterjesztő, és nem helyettesíti a szakembert.</p>
+  <p style="font-size:12.5px;color:var(--mute)">Ez az oldal ismeretterjesztő, és nem helyettesíti a szakembert. Nem gyűjt személyes adatot, nem használ sütit és követést; a kijelöléseid nem hagyják el a böngésződet.</p>
 </aside>
 <aside class="panel" id="check">
   <button class="x" id="xcheck" aria-label="Bezár">&times;</button>
@@ -306,7 +325,7 @@ cv.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); drag=null; pin
 function zoomAt(px,py,ns,abs){ ns=Math.min(Math.max(ns,fitScale()*.8),3.2); const [wx,wy]=s2w(px,py); cam.s=ns; cam.x=wx-(px-vw/2)/ns; cam.y=wy-(py-vh/2)/ns; }
 cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.clientX,e.clientY,cam.s*Math.exp(-e.deltaY*.0015)); target=null; },{passive:false});
 addEventListener('resize',()=>{ const was=port; resize(); applyLayout(); if(was!==port){ sel=null; fit(false);} else if(!sel) fit(); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); hp.classList.remove('open'); sp.classList.remove('open'); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); hp.classList.remove('open'); sp.classList.remove('open'); lp.classList.remove('open'); } });
 
 // --- részletek ---
 const det=document.getElementById('detail');
@@ -316,14 +335,14 @@ function kidBody(n){ const g=n.gy; const e=t=>t.replace(/</g,'&lt;');
   return `<div class="kid"><p class="mese">${e(g.mese)}</p><div class="egy"><b>Csináljuk együtt</b>${e(g.egyutt)}</div></div>`; }
 function adultBody(n){ return `${sec('Mi ez?',n.mi)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd)}${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}${n.gy?sec('Gyerekeknek',n.gy.mondat+' '+n.gy.mese):''}`; }
 function openNode(id){
-  const n=N[id]; sel=id; closeCheck();
+  const n=N[id]; sel=id; closeCheck(); lp.classList.remove('open');
   det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
     ${kid&&n.gy?kidBody(n):adultBody(n)}
     <h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
     <div class="note" style="${kid?'display:none':''}">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
-  det.scrollTop=0; det.classList.add('open');
+  det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
@@ -360,6 +379,12 @@ function renderStyles(){ sl.innerHTML=Object.entries(THEMES).map(([k,v])=>`<butt
 renderStyles();
 document.getElementById('bstyle').onclick=()=>{ sp.classList.toggle('open'); };
 document.getElementById('xstyle').onclick=()=>sp.classList.remove('open');
+const lp=document.getElementById('listp'), ll=document.getElementById('llist');
+(function(){ const groups=[['erzes','Érzések'],['jelenseg','Jelenségek'],['minta','Minták']];
+  ll.innerHTML=groups.map(([k,t])=>`<h3>${t}</h3><div class="chips">${[...D.nodes].filter(n=>n.reteg===k).sort((a,b)=>a.cim.localeCompare(b.cim,'hu')).map(n=>`<button class="chip" data-go="${n.id}"><i style="background:${n.szin}"></i>${n.cim}</button>`).join('')}</div>`).join('');
+  ll.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); lp.classList.remove('open'); }); })();
+document.getElementById('blist').onclick=()=>{ closeDetail(); closeCheck(); lp.classList.toggle('open'); };
+document.getElementById('xlist').onclick=()=>lp.classList.remove('open');
 const hp=document.getElementById('helpp');
 document.getElementById('bhelp').onclick=()=>hp.classList.toggle('open');
 document.getElementById('xhelp').onclick=()=>hp.classList.remove('open');
