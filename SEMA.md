@@ -46,10 +46,10 @@ A későbbi gyerekes, mesés nézet új szakaszként kerül ide (`## Gyerekeknek
 1. Szakmai átnézés és szövegfinomítás (te).
 2. `build.py`: a jegyzetekből `terkep.json`.
 3. 2D canvas térkép a három réteggel és a repüléssel.
-4. A "Most mit érzek" kulcsszavas választó.
+4. A "Most mit érzek" mondatválasztó (check-in).
 
 ## "Most mit érzek" (check-in)
 
 A `tartalom/00-check-in/` mappában kategóriák vannak, mindegyikben olyan mondatok, amelyeket az ember önmagáról mondana ("Folyton másokhoz hasonlítom magam"). Minden mondat 1-2 csomópontra mutat (`csomopontok`). A felhasználó kiválaszt egy vagy több mondatot, a térkép pedig kiemeli a hozzájuk tartozó csillagokat, és onnan lehet barangolni. Ez nem diagnózis, hanem irány: "ez lehet, hogy ez".
 
-Az első verzióban 10 kategória és 40 mondat van. A mondatok a saját megfogalmazásaink, külső anyagból nem másolunk.
+Az első verzióban 11 kategória és 44 mondat van. A mondatok a saját megfogalmazásaink, külső anyagból nem másolunk.
