@@ -22,16 +22,16 @@ allapot: ellenorzendo
 > Mintha mindenki tudná, hogyan kell, csak én nem.
 
 ## Mi ez?
-A „jó szülő" képe sokszor mások elvárásaiból, a közösségi médiából és a saját gyerekkorunkból áll össze. Ha ehhez mérjük magunkat, szinte biztos, hogy elmaradunk tőle. A nyomás a bizonytalanságot és a bűntudatot erősíti, nem a jobb szülőséget.
+A „jó szülő” képe sokszor mások elvárásaiból, a közösségi médiából és a saját gyerekkorunkból áll össze. Ha ehhez mérjük magunkat, szinte biztos, hogy elmaradunk tőle. A nyomás sokaknál inkább a bizonytalanságot és a bűntudatot erősíti, mint a jobb szülőséget.
 
 ## A testben
 Gombóc a gyomorban, feszült állkapocs, éjjeli pörgés egy napközbeni mondat miatt.
 
 ## A viselkedésben
-Túlmagyarázás, túlkontrollálás, nehéz nemet mondani a gyerekre, mások nevelési módszerének folyamatos figyelése, saját döntések újragondolása.
+Túlmagyarázás, túlkontrollálás, nehéz nemet mondani a gyereknek, mások nevelési módszerének folyamatos figyelése, saját döntések újragondolása.
 
 ## Mit lehet vele kezdeni?
-Kérdezd meg magadtól: kinek az elvárása ez? Vedd észre, mikor egy hang a fejedben szól, nem a gyerek igénye. Az „elég jó" szülőség a cél: a javítás fontosabb a hibátlanságnál. Keress olyan szülőtársat, akivel őszintén lehet beszélni.
+Kérdezd meg magadtól: kinek az elvárása ez? Vedd észre, mikor egy hang a fejedben szól, nem a gyerek igénye. Az „elég jó” szülőség a cél: a javítás fontosabb a hibátlanságnál. Keress olyan szülőtársat, akivel őszintén lehet beszélni.
 
 ## Szülőknek
 A gyereknek nem a hibátlan szülő kell, hanem az, aki a hibái után visszatér hozzá és helyrehozza a helyzetet. A bocsánatkérés a nevelés része.

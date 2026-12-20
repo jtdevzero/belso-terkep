@@ -31,18 +31,18 @@ Lassuló légzés, kisebb feszültség a vállban és az állkapocsban, néha k�
 Kevesebb ismétlődő felidézés, nyitottabb hozzáállás új helyzetekhez, kevesebb vita ugyanazon a témán.
 
 ## Mit lehet vele kezdeni?
-Kérdezd meg: mi van a kezemben, és mi nincs? Írd le, vagy mondd el valakinek, mi fáj. Keress egy kis rituálét (levél, séta, tárgy elrakása). Ha az elengedés nehéz, mert a sérelem nagy, keress támogatást. Nem kötelező megbocsátani ahhoz, hogy elengedhessünk.
+Kérdezd meg: mi van a kezemben, és mi nincs? Írd le, vagy mondd el valakinek, mi fáj. Keress egy kis rituálét (levél, séta, tárgy elrakása). Ha az elengedés nehéz, mert a sérelem nagy, keress támogatást. Nem kötelező megbocsátani ahhoz, hogy elengedhessünk. Ha a sérelem bántalmazás volt, az nem a te hibád, és nem kell egyedül feldolgoznod: kérj szakember segítségét.
 
 ## Szülőknek
-Segíts a gyereknek megnevezni, mi bántja, és mi az, amin tud változtatni. Ne siettesd. Ne mondd, hogy „felejtsd el".
+Segíts a gyereknek megnevezni, mi bántja, és mi az, amin tud változtatni. Ne siettesd. Ne mondd, hogy „felejtsd el”.
 
 ## Tiniknek és fiatal felnőtteknek
-Elengedni nem gyengeség. Lehet lassan, részekben is. Ha valami nagyon nyomaszt, beszélj róla valakivel.
+Elengedni nem gyengeség. Lehet lassan, részekben is. Ha valami nagyon nyomaszt, beszélj róla valakivel. Ha már nem bírod, hívd a 116-123-at vagy a Kék Vonalat (116-111); veszély esetén a 112-t.
 
 ## Gyerekeknek (ovisoknak, szülővel)
 - Mondat: Néha elengedem a haragot, mint egy léggömböt.
-- Mese: Pille, a méhecske, nagyon haragudott, mert Szilvi elvitte a virágját. Sokáig szorongatta a haragot. Aztán Szilvi bocsánatot kért, és Pille egy mély levegőt vett. Érezte, hogy a harag kicsit kisebb lett, és újra tudott repülni.
-- Együtt: Fújjatok el együtt egy képzeletbeli léggömböt a dühről: lassan belélegzel, majd kifújod. Mondd a gyereknek: 'A harag is elmúlhat, nem kell végig cipelni.'
+- Mese: Pille, a méhecske, nagyon haragudott, mert Szilvi elvitte a virágját. Sokáig szorongatta a haragot. Aztán mély levegőt vett, és kifújta, mint egy léggömböt. A harag kisebb lett, és Pille újra tudott repülni.
+- Együtt: Fújjatok el együtt egy képzeletbeli léggömböt a dühről: lassan belélegzel, majd kifújod. Mondd a gyereknek: „Haragudni szabad. Ha készen állsz, a harag kisebb is lehet.”
 
 ## Hová vezet tovább?
 - [[gyasz]]

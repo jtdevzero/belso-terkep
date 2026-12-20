@@ -34,10 +34,10 @@ Stílus- és baráti kör váltása, új érdeklődési körök, kérdések az �
 Hagyd, hogy kísérletezz, és figyeld, mi esik jól hosszabb távon. Beszélj olyanokkal, akikben megbízol. Az értékeid (mi fontos nekem) stabilabb támpont lehetnek, mint a pillanatnyi kép magadról.
 
 ## Szülőknek
-Ne zárd le helyette a kérdést. Kíváncsi érdeklődéssel többet érsz el, mint minősítéssel. A kísérletezés többnyire átmeneti, az alapértékek hosszabb távon is megmaradnak.
+Ne zárd le helyette a kérdést. Kíváncsi érdeklődéssel többet érsz el, mint minősítéssel. A kísérletezés gyakran átmeneti, az értékek egy része tartósabb, de az élettel azok is változhatnak.
 
 ## Tiniknek és fiatal felnőtteknek
-Nem kell most mindent tudnod magadról. A „még nem tudom" teljes értékű válasz. Ha a kérdések nyomasztanak, érdemes valakivel beszélni róluk.
+Nem kell most mindent tudnod magadról. A „még nem tudom” teljes értékű válasz. Ha a kérdések nyomasztanak, érdemes valakivel beszélni róluk.
 
 ## Hová vezet tovább?
 - [[fuggetlenedes]]
