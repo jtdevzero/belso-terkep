@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:375,height:667}]){
  const page=await browser.newPage({viewport,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -87,6 +87,18 @@ const path=require('node:path');
  assert.equal(await page.locator('#universe-canvas').getAttribute('data-flying'),'false');
  assert.ok(await page.locator('#universe-canvas').evaluate(c=>{const gl=c.getContext('webgl'),px=new Uint8Array(4),colors=new Set();for(let x=1;x<8;x++)for(let y=1;y<8;y++){gl.readPixels(Math.floor(c.width*x/8),Math.floor(c.height*y/8),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);colors.add([...px].join(','));}return colors.size>8;}),'GPU gallery renders varied pixels');
  await page.screenshot({path:'test-output/room-'+viewport.width+'.png'});
+ assert.ok(await page.locator('#room-motion').isDisabled(),'reduced motion preference respected');
+ assert.equal(await page.locator('#universe-canvas').getAttribute('data-motion'),'false');
+ assert.ok(await page.locator('#universe-canvas').getAttribute('data-signature'));
+ await page.locator('#room-quality').selectOption('eco');await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.quality==='eco');
+ await page.locator('#room-quality').selectOption('full');await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.quality==='full');
+ await page.locator('#room-quality').selectOption('auto');
+ await page.locator('#room-depth-rail [data-level=gyoker]').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.mode==='links');
+ const filtered=await page.locator('#room-link-list button').count();assert.ok(filtered>0);await page.waitForFunction(n=>+document.getElementById('universe-canvas').dataset.links===n,filtered);
+ assert.ok(await page.locator('#room-link-list small').evaluateAll(ls=>ls.every(e=>e.textContent==='Gyökér')));
+ await page.locator('#room-depth-rail [data-level=gyoker]').click();await page.waitForFunction(n=>+document.getElementById('universe-canvas').dataset.links>n,filtered);
+ await page.locator('#room-form').click();
+
  const roomYaw=await page.locator('#universe-canvas').getAttribute('data-yaw');await page.locator('#room-right').click();await page.waitForFunction(y=>document.getElementById('universe-canvas').dataset.yaw!==y,roomYaw);
  await page.locator('#room-walk').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.camera==='walk');const pos=await page.locator('#universe-canvas').getAttribute('data-position');await page.locator('#room-walk-forward').click();await page.waitForFunction(x=>document.getElementById('universe-canvas').dataset.position!==x,pos);await page.screenshot({path:'test-output/room-walk-'+viewport.width+'.png'});
  await page.locator('#room-reset').click();await page.waitForFunction(()=>document.getElementById('universe-canvas').dataset.camera==='orbit');
@@ -110,9 +122,17 @@ const path=require('node:path');
  const cinematic=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});await cinematic.goto(pathToFileURL(path.resolve('docs/index.html')).href);await cinematic.locator('#w2').click();await cinematic.locator('#dive-world-pick').selectOption('energia');assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.flying),true);await cinematic.waitForFunction(()=>window.__terkep.depth.flying===false);await cinematic.locator('#dive-down').click();await cinematic.waitForFunction(()=>window.__terkep.depth.current===1);await cinematic.waitForFunction(()=>Math.abs(window.__terkep.depth.cameraDepth-1)<.01);assert.ok(await cinematic.locator('#dive-stage').evaluate(e=>parseFloat(e.style.getPropertyValue('--journey-progress'))>32));assert.equal(await cinematic.locator('#dive-title').innerText(),'Jelenségek');await cinematic.screenshot({path:'test-output/museum-journey.png'});
  const id=await cinematic.locator('#dive-grid button').first().getAttribute('data-node');await cinematic.locator('#dive-grid button').first().click();assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.focus),id);
  await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount>.95);assert.ok(await cinematic.locator('#concept-art').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
- await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#room-enter').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.flying==='false');await cinematic.screenshot({path:'test-output/room-cinematic.png'});await cinematic.locator('#room-close').click();await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
+ await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#room-enter').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.flying==='false');await cinematic.screenshot({path:'test-output/room-cinematic.png'});
+ const currentTime=+await cinematic.locator('#universe-canvas').getAttribute('data-animation-time');await cinematic.waitForFunction(t=>+document.getElementById('universe-canvas').dataset.animationTime>t,currentTime);
+ await cinematic.locator('#room-motion').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.motion==='false');
+ const paused=await cinematic.locator('#universe-canvas').getAttribute('data-draw');await cinematic.waitForTimeout(300);assert.equal(await cinematic.locator('#universe-canvas').getAttribute('data-draw'),paused);
+ await cinematic.locator('#room-motion').click();await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.motion==='true');
+ await cinematic.locator('#room-links-mode').click();await cinematic.locator('#room-link-list button').first().click();assert.ok(await cinematic.locator('#room-route').isVisible());await cinematic.waitForFunction(()=>document.getElementById('universe-canvas').dataset.flying==='false');
+ await cinematic.screenshot({path:'test-output/room-transition.png'});
+ await cinematic.locator('#room-close').click();await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
 
 
