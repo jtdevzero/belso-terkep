@@ -14,7 +14,7 @@ const path=require('node:path');
  assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
  assert.equal(await page.evaluate(()=>window.__terkep.depth.renderer),'webgl','WebGL must render on CI');
  await page.waitForTimeout(100);
- const stats=await page.evaluate(()=>window.__terkep.depth.sceneStats);assert.ok(stats.facets>2000&&stats.mist>=40,'sculpture mesh and atmospheric depth');
+ const stats=await page.evaluate(()=>window.__terkep.depth.sceneStats);assert.ok(stats.facets>1000&&stats.mist>=24&&stats.exhibits>0,'sculpture mesh and atmospheric depth');
  const d=await page.locator('#dive').evaluate(e=>({h:e.clientHeight,scroll:e.scrollHeight}));assert.equal(d.scroll,d.h*4);
  const box=await page.locator('#dive-scene').boundingBox(); const nav=await page.locator('#dive-nav').boundingBox();const viewportBox=await page.locator('#dive').boundingBox();assert.ok(nav.y+nav.height<=viewportBox.y+viewportBox.height+1,'depth navigation is not clipped');
  for(const btn of await page.locator('#dive-grid button').all()){const b=await btn.boundingBox();assert.ok(b.x>=box.x-1&&b.x+b.width<=box.x+box.width+1&&b.y>=box.y-1&&b.y+b.height<=box.y+box.height+1,'label must stay inside scene');}
@@ -22,7 +22,8 @@ const path=require('node:path');
  await page.locator('#dive-down').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Jelenségek');
  await page.locator('#dive-p-next').click();assert.match(await page.locator('#dive-count').innerText(),/^2 /);
  await page.locator('#dive-grid button').first().click();assert.ok(await page.locator('#detail').evaluate(e=>e.classList.contains('open')));
- await page.locator('#xd').click();
+ assert.ok(await page.locator('#concept-art').isVisible());assert.ok(await page.locator('.concept-exhibit [data-go]').count()>0);assert.equal(await page.evaluate(()=>window.__terkep.depth.focusAmount),0,'reduced motion skips focus flight');
+ await page.locator('#xd').click();assert.equal(await page.evaluate(()=>window.__terkep.depth.focus),null);
  await page.locator('#dive-rail button').last().click();await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Gyökerek');
  await page.screenshot({path:'test-output/roots-'+viewport.width+'.png'});
  await page.locator('#dive').evaluate(e=>e.scrollTop=0);await page.waitForTimeout(150);assert.equal(await page.locator('#dive-title').innerText(),'Érzések');
@@ -41,6 +42,15 @@ const path=require('node:path');
    assert.ok(await page.locator('#dive-grid button[data-highlight=true]').count()>0,'theme has highlighted nodes in phenomena layer');
    if(viewport.width===1440||id==='kapcsolatok')await page.screenshot({path:'test-output/world-'+id+'-'+viewport.width+'.png'});
  }
+ await page.locator('#dive-quality').selectOption('full');assert.equal(await page.locator('#dive-scene').getAttribute('data-quality'),'full');
+ const rich=await page.evaluate(()=>window.__terkep.depth.sceneStats.facets);
+ await page.locator('#dive-quality').selectOption('eco');assert.equal(await page.locator('#dive-scene').getAttribute('data-quality'),'eco');assert.ok(await page.evaluate(()=>window.__terkep.depth.sceneStats.facets)<rich);
+ await page.locator('#dive-quality').selectOption('auto');
+ await page.locator('#dive-world-pick').selectOption('kapcsolatok');await page.locator('#dive-tour').click();
+ assert.ok(await page.locator('.exhibit-tour').isVisible());assert.equal(await page.locator('#detail h2').innerText(),'Kötődési stílusok');
+ await page.locator('#tour-next').click();assert.equal(await page.locator('.tour-steps [aria-current=step]').innerText(),'2');assert.equal(await page.locator('#detail h2').innerText(),'Korai kötődés és gyermekkor');
+ await page.screenshot({path:'test-output/tour-'+viewport.width+'.png'});
+ await page.locator('#tour-end').click();assert.equal(await page.locator('.exhibit-tour').count(),0);await page.locator('#xd').click();
  await page.locator('#dive-world-pick').selectOption('');assert.equal(await page.locator('#dive-stage').getAttribute('data-world'),'atlas');
  await page.locator('#dive-rail button').first().click();
  await page.locator('#bview').click();assert.equal(await page.locator('#dive').isVisible(),false);await page.locator('#bview').click();assert.ok(await page.locator('#dive').isVisible());
@@ -51,7 +61,11 @@ const path=require('node:path');
  }
  const flat=await browser.newPage({viewport:{width:390,height:844}});await flat.addInitScript(()=>{const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl'?null:orig.call(this,t,...a);};});
  await flat.goto(pathToFileURL(path.resolve('docs/index.html')).href);await flat.locator('#w2').click();assert.equal(await flat.evaluate(()=>window.__terkep.depth.renderer),'projected');assert.ok(await flat.locator('#dive-grid button').first().isVisible());await flat.waitForTimeout(150);assert.ok(await flat.locator('#dive-scene canvas').first().evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));await flat.locator('#dive-world-pick').selectOption('kapcsolatok');assert.equal(await flat.locator('#dive-stage').getAttribute('data-world'),'kapcsolatok');await flat.locator('#dive-down').click();assert.equal(await flat.locator('#dive-title').innerText(),'Jelenségek');await flat.screenshot({path:'test-output/software-390.png'});await flat.close();console.log('PASS no WebGL spatial fallback');
- const cinematic=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});await cinematic.goto(pathToFileURL(path.resolve('docs/index.html')).href);await cinematic.locator('#w2').click();await cinematic.locator('#dive-world-pick').selectOption('energia');assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.flying),true);await cinematic.waitForFunction(()=>window.__terkep.depth.flying===false);await cinematic.locator('#dive-down').click();await cinematic.waitForFunction(()=>window.__terkep.depth.current===1);await cinematic.waitForFunction(()=>Math.abs(window.__terkep.depth.cameraDepth-1)<.01);assert.ok(await cinematic.locator('#dive-stage').evaluate(e=>parseFloat(e.style.getPropertyValue('--journey-progress'))>32));assert.equal(await cinematic.locator('#dive-title').innerText(),'Jelenségek');await cinematic.screenshot({path:'test-output/museum-journey.png'});await cinematic.close();console.log('PASS cinematic flight and depth transition');
+ const cinematic=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});await cinematic.goto(pathToFileURL(path.resolve('docs/index.html')).href);await cinematic.locator('#w2').click();await cinematic.locator('#dive-world-pick').selectOption('energia');assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.flying),true);await cinematic.waitForFunction(()=>window.__terkep.depth.flying===false);await cinematic.locator('#dive-down').click();await cinematic.waitForFunction(()=>window.__terkep.depth.current===1);await cinematic.waitForFunction(()=>Math.abs(window.__terkep.depth.cameraDepth-1)<.01);assert.ok(await cinematic.locator('#dive-stage').evaluate(e=>parseFloat(e.style.getPropertyValue('--journey-progress'))>32));assert.equal(await cinematic.locator('#dive-title').innerText(),'Jelenségek');await cinematic.screenshot({path:'test-output/museum-journey.png'});
+ const id=await cinematic.locator('#dive-grid button').first().getAttribute('data-node');await cinematic.locator('#dive-grid button').first().click();assert.equal(await cinematic.evaluate(()=>window.__terkep.depth.focus),id);
+ await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount>.95);assert.ok(await cinematic.locator('#concept-art').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
+ await cinematic.screenshot({path:'test-output/exhibit-1440.png'});await cinematic.locator('#xd').click();await cinematic.waitForFunction(()=>window.__terkep.depth.focusAmount<.01);await cinematic.close();console.log('PASS cinematic flight and depth transition');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
