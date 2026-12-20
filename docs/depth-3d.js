@@ -41,19 +41,21 @@ function makeGL(canvas){
 }
 function create(canvas,grid){
  const scene=canvas.parentElement;
- let gpu=null, lost=false, request=0, data=null, width=0,height=0,dpr=1,points=0,lines=0, nodes=[], labels=new Map(), depth=0, target={x:0,y:0,z:-DIST}, cam={...target}, visible=false, reduced=matchMedia('(prefers-reduced-motion: reduce)'), drag=null;
- const mode=()=>gpu&&!lost?'webgl':'flat';
- const setMode=()=>{scene.dataset.renderer=mode();};
+ let gpu=null, lost=false, request=0, data=null, width=0,height=0,dpr=1,points=0,lines=0, pointValues=[],lineValues=[], nodes=[], labels=new Map(), depth=0, target={x:0,y:0,z:-DIST}, cam={...target}, visible=false, reduced=matchMedia('(prefers-reduced-motion: reduce)'), drag=null;
+ const fallback=document.createElement('canvas');fallback.setAttribute('aria-hidden','true');scene.insertBefore(fallback,canvas);
+ let cpu=null;try{cpu=fallback.getContext('2d');}catch(e){}
+ const mode=()=>gpu&&!lost?'webgl':cpu?'projected':'flat';
+ const setMode=()=>{scene.dataset.renderer=mode();fallback.style.display=mode()==='projected'?'block':'none';canvas.style.opacity=mode()==='projected'?'0':'1';};
  try{gpu=makeGL(canvas);}catch(e){gpu=null;}setMode();
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;setMode();});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;setMode();rebuild();schedule();});
  canvas.addEventListener('webglcontextrestored',()=>{try{gpu=makeGL(canvas);lost=!gpu;}catch(e){gpu=null;lost=true;}setMode();rebuild();schedule();});
  function rebuild(){
   if(!data||!visible)return;
   width=scene.clientWidth;height=scene.clientHeight;if(!width||!height)return;
-  dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);fallback.width=canvas.width;fallback.height=canvas.height;
   nodes=data.layers.flatMap((layer,i)=>positions(layer,i,width,height,data.cols));
   labels=new Map(Array.from(grid.querySelectorAll('[data-node]')).map(b=>[b.dataset.node,b]));
-  if(!gpu||lost)return;
+  if(mode()==='flat')return;
   const ps=[],ls=[],map=new Map(nodes.map(n=>[n.id,n]));
   const put=(arr,p,c,alpha,size)=>arr.push(p.x,p.y,p.z,c[0],c[1],c[2],alpha,size);
   // A deterministic star field occupying the same 3D volume as the graph.
@@ -65,22 +67,30 @@ function create(canvas,grid){
   }
   for(const [a,b] of data.edges){const A=map.get(a),B=map.get(b);if(!A||!B)continue;const on=A.layer===data.index||B.layer===data.index;const alpha=on?.48:.12;put(ls,A,A.c,alpha,1);put(ls,B,B.c,alpha,1);}
   for(const p of nodes){const active=p.layer===data.index;put(ps,p,p.highlight?[1,.8,.42]:p.c,active?1:.53,active?(p.highlight?77:62):34);}
-  points=ps.length/8;lines=ls.length/8;gpu.upload(0,ps);gpu.upload(1,ls);
-  gpu.gl.viewport(0,0,canvas.width,canvas.height);
+  points=ps.length/8;lines=ls.length/8;pointValues=ps;lineValues=ls;if(gpu&&!lost){gpu.upload(0,ps);gpu.upload(1,ls);gpu.gl.viewport(0,0,canvas.width,canvas.height);}
  }
  function updateLabels(){
-  if(!gpu||lost)return;
+  if(mode()==='flat')return;
   for(const n of nodes){const label=labels.get(n.id);if(!label)continue;const p=project(n,cam,width,height);if(!p){label.style.visibility='hidden';continue;}
    label.style.visibility='visible';label.style.left=clamp(p.x,Math.min(62,width*.22),width-Math.min(62,width*.22))+'px';label.style.top=clamp(p.y+28,24,height-25)+'px';
   }
  }
+ // Software projection uses the same scene, camera and geometry as WebGL.
+ function drawProjected(){
+  cpu.setTransform(dpr,0,0,dpr,0,0);cpu.clearRect(0,0,width,height);cpu.globalCompositeOperation='lighter';
+  const rgb=(a,i,alpha)=>'rgba('+Math.round(a[i+3]*255)+','+Math.round(a[i+4]*255)+','+Math.round(a[i+5]*255)+','+Math.max(0,Math.min(1,alpha))+')';
+  const p=(a,i)=>project({x:a[i],y:a[i+1],z:a[i+2]},cam,width,height);
+  for(let i=0;i<lineValues.length;i+=16){const a=p(lineValues,i),b=p(lineValues,i+8);if(!a||!b)continue;cpu.strokeStyle=rgb(lineValues,i,lineValues[i+6]*.76);cpu.lineWidth=.85;cpu.beginPath();cpu.moveTo(a.x,a.y);cpu.lineTo(b.x,b.y);cpu.stroke();}
+  for(let i=0;i<pointValues.length;i+=8){const a=p(pointValues,i);if(!a||a.x<-50||a.y<-50||a.x>width+50||a.y>height+50)continue;const r=clamp(pointValues[i+7]*a.scale*.33,.5,34);const alpha=pointValues[i+6];if(r>3){const g=cpu.createRadialGradient(a.x,a.y,0,a.x,a.y,r);g.addColorStop(0,'rgba(239,251,255,'+alpha+')');g.addColorStop(.15,rgb(pointValues,i,alpha*.85));g.addColorStop(1,rgb(pointValues,i,0));cpu.fillStyle=g;}else cpu.fillStyle=rgb(pointValues,i,alpha*.7);cpu.beginPath();cpu.arc(a.x,a.y,r,0,Math.PI*2);cpu.fill();}
+  cpu.globalCompositeOperation='source-over';
+ }
  function frame(){
-  request=0;if(!visible||!gpu||lost||!width||!height)return;
+  request=0;if(!visible||mode()==='flat'||!width||!height)return;
   const k=reduced.matches?1:.14;cam.x+=(target.x-cam.x)*k;cam.y+=(target.y-cam.y)*k;cam.z+=(target.z-cam.z)*k;
-  const gl=gpu.gl;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gpu.draw(1,lines,gl.LINES,cam,width,height,dpr);gpu.draw(0,points,gl.POINTS,cam,width,height,dpr);updateLabels();
+  if(gpu&&!lost){const gl=gpu.gl;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gpu.draw(1,lines,gl.LINES,cam,width,height,dpr);gpu.draw(0,points,gl.POINTS,cam,width,height,dpr);}else drawProjected();updateLabels();
   if(Math.abs(cam.x-target.x)+Math.abs(cam.y-target.y)+Math.abs(cam.z-target.z)>.002)schedule();
  }
- function schedule(){if(!request&&visible&&gpu&&!lost)request=requestAnimationFrame(frame);}
+ function schedule(){if(!request&&visible&&mode()!=='flat')request=requestAnimationFrame(frame);}
  function setDepth(p,snap=false){depth=clamp(p,0,3);target.z=depth*STEP-DIST;if(snap||reduced.matches)cam.z=target.z;schedule();}
  function setData(value){data=value;rebuild();schedule();}
  function setVisible(v){visible=v;if(v){rebuild();schedule();}else{cancelAnimationFrame(request);request=0;}}
