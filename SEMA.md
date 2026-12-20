@@ -52,7 +52,7 @@ A későbbi gyerekes, mesés nézet új szakaszként kerül ide (`## Gyerekeknek
 
 A `tartalom/00-check-in/` mappában kategóriák vannak, mindegyikben olyan mondatok, amelyeket az ember önmagáról mondana ("Folyton másokhoz hasonlítom magam"). Minden mondat 1-2 csomópontra mutat (`csomopontok`). A felhasználó kiválaszt egy vagy több mondatot, a térkép pedig kiemeli a hozzájuk tartozó csillagokat, és onnan lehet barangolni. Ez nem diagnózis, hanem irány: "ez lehet, hogy ez".
 
-Az első verzióban 11 kategória és 44 mondat van. A mondatok a saját megfogalmazásaink, külső anyagból nem másolunk.
+Az első verzióban 17 kategória és 44 mondat van. A mondatok a saját megfogalmazásaink, külső anyagból nem másolunk.
 
 ## Gyökerek és témák
 

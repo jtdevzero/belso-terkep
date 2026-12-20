@@ -25,7 +25,7 @@ MOTIF = {
     "zavar": "hide", "tulterheltseg": "fog", "magabiztossag": "burst", "megvetes": "turn",
     "konfliktuskerules": "turn", "asszertivitas": "balance", "onertekeles": "orbit",
     "alapszuksegletek": "balance", "koragi-kotodes": "orbit", "idegrendszer": "waves", "ertekek": "constel",
-    "hovatartozas": "orbit", "kontroll": "rings", "sebezhetoseg": "petals", "erzelmi-tanulas": "drops",
+    "hovatartozas": "orbit", "kontroll": "rings", "sebezhetoseg": "petals", "erzelmi-tanulas": "drops", "stresszvalasz": "shards",
 }
 
 

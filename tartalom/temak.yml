@@ -18,7 +18,7 @@
   cim: Szorongás és biztonság
   szin: "#1E40AF"
   leiras: Amikor a test és az elme készenlétben van.
-  csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, idegrendszer, kontroll, alapszuksegletek]
+  csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, stresszvalasz, idegrendszer, kontroll, alapszuksegletek]
 - id: veszteseg
   cim: Veszteség és újrakezdés
   szin: "#475569"
