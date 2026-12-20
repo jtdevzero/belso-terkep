@@ -12,6 +12,7 @@ kapcsolatok:
   - megfeleles-kenyszer
   - hatarok
   - halogatas
+  - ertekek
 kep: "kepek/bunt.svg"
 allapot: vazlat
 ---
@@ -51,3 +52,4 @@ A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy seg�
 - [[megfeleles-kenyszer|Megfelelési kényszer]]
 - [[hatarok|Személyes határok]]
 - [[halogatas|Halogatás]]
+- [[ertekek|Értékeink]]

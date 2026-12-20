@@ -14,6 +14,7 @@ kapcsolatok:
   - halogatas
   - onegyuttereze
   - onertekeles
+  - erzelmi-tanulas
 kep: "kepek/belso-kritikus.svg"
 allapot: vazlat
 ---
@@ -50,3 +51,4 @@ A belső hang nem tény. Nem kell mindent elhinned, amit mond.
 - [[halogatas|Halogatás]]
 - [[onegyuttereze|Önegyüttérzés]]
 - [[onertekeles|Önértékelés]]
+- [[erzelmi-tanulas|Hogyan tanultuk az érzéseket]]

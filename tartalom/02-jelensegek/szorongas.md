@@ -11,6 +11,8 @@ kapcsolatok:
   - sema
   - lampalaz
   - tulterheltseg
+  - idegrendszer
+  - kontroll
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -44,3 +46,5 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[sema|Sémák]]
 - [[lampalaz|Lámpaláz]]
 - [[tulterheltseg|Túlterheltség]]
+- [[idegrendszer|Az idegrendszer és a biztonság érzete]]
+- [[kontroll|Kontroll és bizonytalanság]]

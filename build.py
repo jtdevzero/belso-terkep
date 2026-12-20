@@ -10,14 +10,14 @@ import yaml
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TARTALOM = os.path.join(ROOT, "tartalom")
 WEB = os.path.join(ROOT, "docs")
-W, H = 2400, 1000
+W, H = 2400, 1300
 SZEKCIOK = {
     "Mi ez?": "mi", "A testben": "test", "A viselkedésben": "viselkedes",
     "Mit lehet vele kezdeni?": "tedd", "Szülőknek": "szulo",
     "Tiniknek és fiatal felnőtteknek": "tini",
 }
 GY = "Gyerekeknek (ovisoknak, szülővel)"
-RETEG_Y = {"minta": 0.16, "jelenseg": 0.50, "erzes": 0.84}
+RETEG_Y = {"minta": 0.11, "jelenseg": 0.37, "erzes": 0.64, "gyoker": 0.89}
 
 
 def parse(path):
@@ -71,12 +71,12 @@ def spread(items, gap):
 
 def main():
     nodes = {}
-    for p in sorted(glob.glob(os.path.join(TARTALOM, "0[123]-*", "*.md"))):
+    for p in sorted(glob.glob(os.path.join(TARTALOM, "0[1234]-*", "*.md"))):
         fm, body = parse(p)
         if fm["id"] != os.path.basename(p)[:-3]:
             sys.exit(f"Az id nem egyezik a fájlnévvel: {p}")
         n = {k: fm[k] for k in ("id", "cim", "reteg", "szin", "megfogo")}
-        n["kapcsolatok"] = fm.get("kapcsolatok") or []
+        n["kapcsolatok"] = list(fm.get("kapcsolatok") or [])
         n["kep"] = fm.get("kep") or ""
         n["allapot"] = fm.get("allapot", "vazlat")
         n.update(szekciok(body))
@@ -91,6 +91,11 @@ def main():
                 sys.exit(f"Törött kapcsolat: {i} -> {t}")
             bejovo[t] += 1
             edges.add(tuple(sorted((i, t))))
+    for a, c in edges:
+        if c not in nodes[a]["kapcsolatok"]:
+            nodes[a]["kapcsolatok"].append(c)
+        if a not in nodes[c]["kapcsolatok"]:
+            nodes[c]["kapcsolatok"].append(a)
     arva = [i for i, c in bejovo.items() if c == 0]
     if arva:
         sys.exit(f"Árva csomópont: {arva}")
@@ -104,7 +109,7 @@ def main():
     def szomszed(i):
         return {t for e in edges if i in e for t in e if t != i}
 
-    for reteg, gap in (("jelenseg", 0.036), ("minta", 0.085)):
+    for reteg, gap in (("jelenseg", 0.036), ("minta", 0.085), ("gyoker", 0.1)):
         ids = [i for i, n in nodes.items() if n["reteg"] == reteg]
         init = []
         for i in ids:
@@ -115,13 +120,15 @@ def main():
     # a jelenségek két sorba csúsznak (váltakozva), hogy elférjenek
     sor = {}
     for k, i in enumerate(sorted((i for i, n in nodes.items() if n["reteg"] == "jelenseg"), key=lambda q: x[q])):
-        sor[i] = -0.075 if k % 2 == 0 else 0.075
+        sor[i] = -0.055 if k % 2 == 0 else 0.055
+    for k, i in enumerate(sorted((i for i, n in nodes.items() if n["reteg"] == "gyoker"), key=lambda q: x[q])):
+        sor[i] = -0.04 if k % 2 == 0 else 0.04
     out_nodes = []
     for i, n in nodes.items():
         n = dict(n)
         n["x"] = round(x[i] * W)
         n["y"] = round((RETEG_Y[n["reteg"]] + sor.get(i, 0) + jitter(i, 0.025)) * H)
-        n["r"] = {"erzes": 11, "jelenseg": 14, "minta": 17}[n["reteg"]]
+        n["r"] = {"erzes": 11, "jelenseg": 14, "minta": 17, "gyoker": 19}[n["reteg"]]
         out_nodes.append(n)
 
     # check-in
@@ -153,10 +160,17 @@ def main():
     yj = tordel(by["jelenseg"], 5, yj0, 160)
     ee0 = yj + 300
     yl = tordel(by["erzes"], 4, ee0, 175)
-    PH = yl + 150
-    layers = {"land": [RETEG_Y["minta"], RETEG_Y["jelenseg"], RETEG_Y["erzes"]],
-              "port": [110, yj0 - 135, ee0 - 135]}
-    data = {"w": W, "h": H, "pw": PW, "ph": PH, "layers": layers, "nodes": out_nodes,
+    gg0 = yl + 300
+    yg = tordel(by["gyoker"], 4, gg0, 185)
+    PH = yg + 150
+    layers = {"land": [RETEG_Y["minta"], RETEG_Y["jelenseg"], RETEG_Y["erzes"], RETEG_Y["gyoker"]],
+              "port": [110, yj0 - 135, ee0 - 135, gg0 - 135]}
+    temak = yaml.safe_load(open(os.path.join(TARTALOM, "temak.yml"), encoding="utf-8"))
+    for t in temak:
+        for c in t["csomopontok"]:
+            if c not in nodes:
+                sys.exit(f"Téma ismeretlen csomópont: {t['id']}: {c}")
+    data = {"temak": temak, "w": W, "h": H, "pw": PW, "ph": PH, "layers": layers, "nodes": out_nodes,
             "edges": [list(e) for e in sorted(edges)], "checkin": checkin}
     os.makedirs(WEB, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, indent=1)

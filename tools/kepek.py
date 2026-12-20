@@ -24,6 +24,8 @@ MOTIF = {
     "onegyuttereze": "petals", "kivancsisag": "burst", "csodalat": "pop", "nosztalgia": "waves",
     "zavar": "hide", "tulterheltseg": "fog", "magabiztossag": "burst", "megvetes": "turn",
     "konfliktuskerules": "turn", "asszertivitas": "balance", "onertekeles": "orbit",
+    "alapszuksegletek": "balance", "koragi-kotodes": "orbit", "idegrendszer": "waves", "ertekek": "constel",
+    "hovatartozas": "orbit", "kontroll": "rings", "sebezhetoseg": "petals", "erzelmi-tanulas": "drops",
 }
 
 
@@ -150,7 +152,7 @@ def render(id_, cim, szin, kind):
 def main():
     os.makedirs(OUT, exist_ok=True)
     n = 0
-    for p in sorted(glob.glob(os.path.join(ROOT, "tartalom", "0[123]-*", "*.md"))):
+    for p in sorted(glob.glob(os.path.join(ROOT, "tartalom", "0[1234]-*", "*.md"))):
         t = open(p, encoding="utf-8").read()
         id_ = re.search(r"^id: (.+)$", t, re.M).group(1)
         cim = re.search(r"^cim: (.+)$", t, re.M).group(1)

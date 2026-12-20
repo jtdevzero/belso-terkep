@@ -15,6 +15,7 @@ kapcsolatok:
   - zavar
   - megvetes
   - onertekeles
+  - sebezhetoseg
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -52,3 +53,4 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[zavar|Zavar]]
 - [[megvetes|Megvetés]]
 - [[onertekeles|Önértékelés]]
+- [[sebezhetoseg|Sebezhetőség és bátorság]]

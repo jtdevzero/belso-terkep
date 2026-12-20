@@ -13,6 +13,7 @@ kapcsolatok:
   - perfekcionizmus
   - magabiztossag
   - asszertivitas
+  - alapszuksegletek
 kep: "kepek/onertekeles.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Az értéked nem a mai teljesítményed. Az, hogy ki vagy, nem szavazás kérdé
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[magabiztossag|Magabiztosság]]
 - [[asszertivitas|Asszertivitás]]
+- [[alapszuksegletek|Alapvető lelki szükségletek]]

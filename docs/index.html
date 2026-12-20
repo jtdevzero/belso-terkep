@@ -90,23 +90,34 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 .legend{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;font:12px var(--sans);color:#475569;pointer-events:none;line-height:1.5}
 @media (max-width:700px){
   .listb{left:78px!important;min-height:40px}
-  .style{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;padding:0 12px;min-height:40px;font-size:12.5px}.help{bottom:calc(12px + env(safe-area-inset-bottom));left:134px;padding:0 12px;min-height:40px;font-size:12.5px}#stylep,#helpp{bottom:62px}
+  .themeb{left:140px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;padding:0 12px;min-height:40px;font-size:12.5px}
+  .style{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;padding:0 12px;min-height:40px;font-size:12.5px}.help{bottom:calc(12px + env(safe-area-inset-bottom));left:208px;padding:0 12px;min-height:40px;font-size:12.5px}#stylep,#helpp{bottom:62px}
+  #temap{top:auto;left:12px;right:12px;bottom:62px;width:auto;max-height:46vh;transform:translateY(130%)}#temap.open{transform:none}
   header h1{font-size:20px}header h1 small{font-size:11px}
   header .btn{padding:0 12px;min-height:40px;font-size:12.5px;white-space:nowrap}header>div{gap:6px!important}
   #detail,#check{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:62vh;border-radius:18px 18px 14px 14px;transform:translateY(120%)}
   #detail.open,#check.open{transform:none}
   .legend{display:none}
 }
+#temap{top:70px;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));border-radius:18px;padding:20px 18px;transform:translateX(120%);opacity:0}#temap.open{transform:none;opacity:1}
+#temap h2{font-family:var(--serif);font-size:24px;margin:0 0 4px;color:var(--sapphire)}
+#tlist{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.to{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink2);min-height:44px}
+.to i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px}
+.to b{display:block;font:600 14px var(--sans);color:var(--ink)}.to span{font-size:12.5px;color:var(--mute)}
+.to.on{outline:2px solid var(--gold);background:#fffdf5}
+.themeb{bottom:calc(112px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
 <canvas id="c" role="img" aria-label="Belső térkép: érzések, jelenségek és minták csillagtérképe. A Lista gombbal szöveges listában is böngészhető."></canvas>
 <header>
-  <h1>Belső térkép<small>érzések · jelenségek · minták</small></h1>
+  <h1>Belső térkép<small>érzések · jelenségek · minták · gyökerek</small></h1>
   <div style="display:flex;gap:8px"><button class="btn" id="bkid">Gyerekeknek</button><button class="btn" id="bcheck">Most mit érzek?</button></div>
 </header>
 <button class="style" id="bstyle">Stílus</button>
 <button class="style listb" id="blist">Lista</button>
+<button class="style themeb" id="btema">Témák</button>
 <button class="help" id="bhelp">Segítség kell?</button>
 <div class="legend">Húzd, nagyítsd, kattints egy csillagra.</div>
 
@@ -116,6 +127,13 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
   <h2>Összes csillag</h2>
   <p style="font-size:13.5px;color:var(--mute);margin:0">Billentyűzettel és képernyőolvasóval is böngészhető lista.</p>
   <div id="llist"></div>
+</aside>
+<aside class="panel" id="temap" aria-label="Témák">
+  <button class="x" id="xtema" aria-label="Bezár">&times;</button>
+  <h2>Témák</h2>
+  <p style="font-size:13.5px;color:var(--mute);margin:0">Válassz egy témát, és a térképen kigyúlnak az összetartozó csillagok, az érzésektől a gyökerekig.</p>
+  <div id="tlist"></div>
+  <button class="reset" id="treset">Kijelölés törlése</button>
 </aside>
 <aside class="panel" id="stylep">
   <button class="x" id="xstyle" aria-label="Bezár">&times;</button>
@@ -148,11 +166,12 @@ const D = window.TERKEP;
 const N = {}; D.nodes.forEach(n => N[n.id] = n);
 const adj = {}; D.nodes.forEach(n => adj[n.id] = []);
 D.edges.forEach(([a,b]) => { adj[a].push(b); adj[b].push(a); });
-const RETEG = {erzes:'Érzés', jelenseg:'Jelenség', minta:'Minta'};
+const RETEG = {erzes:'Érzés', jelenseg:'Jelenség', minta:'Minta', gyoker:'Gyökér'};
 const LAYERS = [
-  {y:.16, t:'MINTÁK', s:'miért reagálok úgy, ahogy'},
-  {y:.50, t:'JELENSÉGEK', s:'amikor az érzések összeállnak'},
-  {y:.84, t:'ÉRZÉSEK', s:'a nyers élmények'}];
+  {t:'MINTÁK', s:'miért reagálok úgy, ahogy'},
+  {t:'JELENSÉGEK', s:'amikor az érzések összeállnak'},
+  {t:'ÉRZÉSEK', s:'a nyers élmények'},
+  {t:'GYÖKEREK', s:'ahonnan mindez nő'}];
 
 const cv = document.getElementById('c'), cx = cv.getContext('2d');
 let dpr = Math.min(window.devicePixelRatio||1, 2), vw=0, vh=0;
@@ -227,7 +246,7 @@ function draw(t){
   const g=cx.createLinearGradient(0,0,0,vh); g.addColorStop(0,T.bg[0]); g.addColorStop(.55,T.bg[1]); g.addColorStop(1,T.bg[2]);
   cx.fillStyle=g; cx.fillRect(0,0,vw,vh);
 
-  if(T.fog){ const fogs=[[.25,.84,'#2E6BD6'],[.75,.84,'#F5B700'],[.5,.5,'#8E2F6B'],[.3,.5,'#2FA36B'],[.65,.16,'#B8860B'],[.2,.16,'#7A3FC4']];
+  if(T.fog){ const fogs=[[.25,.64,'#2E6BD6'],[.75,.64,'#F5B700'],[.5,.37,'#8E2F6B'],[.3,.37,'#2FA36B'],[.65,.11,'#B8860B'],[.2,.11,'#7A3FC4'],[.35,.89,'#7A1F3D'],[.7,.89,'#0F5C4A']];
     fogs.forEach(([fx,fy,c])=>{ const [sx,sy]=w2s(fx*D.w,fy*D.h), R=420*cam.s;
       const rg=cx.createRadialGradient(sx,sy,0,sx,sy,R); rg.addColorStop(0,hexA(c,T.fog)); rg.addColorStop(1,hexA(c,0)); cx.fillStyle=rg; cx.fillRect(sx-R,sy-R,2*R,2*R); }); }
   if(T.grid){ const [ox,oy]=w2s(D.w/2,D.h/2); cx.strokeStyle='rgba(71,85,105,.13)'; cx.lineWidth=1;
@@ -239,7 +258,7 @@ function draw(t){
     cx.fillStyle=hexA(c,Math.min(1,(.12+.22*tw)*dn)); cx.beginPath(); cx.arc(sx,sy,d.r*Math.max(.7,cam.s)*(T.dark?1.2:1),0,6.283); cx.fill(); });
 
   cx.textAlign='left';
-  LAYERS.forEach((L,li)=>{ const wy = port ? D.layers.port[li] : L.y*D.h-(L.t==='JELENSÉGEK'?185:80); const [sx,sy]=w2s(40,wy);
+  LAYERS.forEach((L,li)=>{ const wy = port ? D.layers.port[li] : D.layers.land[li]*D.h-(L.t==='JELENSÉGEK'?150:80); const [sx,sy]=w2s(40,wy);
     cx.fillStyle=T.ll; cx.font=`600 ${Math.max(10,11*cam.s)}px Inter,sans-serif`; cx.fillText(L.t.split('').join(' '),sx,sy);
     cx.fillStyle=T.ls; cx.font=`italic ${Math.max(11,14*cam.s)}px Cardo,serif`; cx.fillText(L.s,sx,sy+17*Math.max(.8,cam.s)); });
 
@@ -270,15 +289,15 @@ function draw(t){
       const glow=cx.createRadialGradient(sx,sy,0,sx,sy,R*3.4); glow.addColorStop(0,hexA(n.szin,(T.dark?.8:.55)*a)); glow.addColorStop(.4,hexA(n.szin,(T.dark?.28:.18)*a)); glow.addColorStop(1,hexA(n.szin,0));
       cx.fillStyle=glow; cx.beginPath(); cx.arc(sx,sy,R*3.4,0,6.283); cx.fill(); cx.restore();
       if(wgt){ cx.strokeStyle=hexA(n.szin,.65); cx.lineWidth=2; cx.beginPath(); cx.arc(sx,sy,R*(1.8+.35*tw),0,6.283); cx.stroke(); }
-      if(n.reteg==='minta'){ starPath(cx,sx,sy,R*1.35,R*.62,8); cx.fillStyle=hexA(n.szin,a); cx.fill(); cx.strokeStyle=rim; cx.lineWidth=1.5; cx.stroke(); }
+      if(n.reteg==='minta'||n.reteg==='gyoker'){ starPath(cx,sx,sy,R*1.35,R*.62,n.reteg==='gyoker'?6:8); cx.fillStyle=hexA(n.szin,a); cx.fill(); cx.strokeStyle=rim; cx.lineWidth=1.5; cx.stroke(); }
       else{ cx.beginPath(); cx.arc(sx,sy,R,0,6.283); cx.fillStyle=hexA(n.szin,a); cx.fill(); cx.strokeStyle=rim; cx.lineWidth=n.reteg==='jelenseg'?2.5:1.5; cx.stroke();
         if(n.reteg==='jelenseg'){ cx.beginPath(); cx.arc(sx,sy,R*1.5,0,6.283); cx.strokeStyle=hexA(n.szin,.45*a); cx.lineWidth=1; cx.stroke(); } }
       cx.fillStyle=`rgba(255,255,255,${.75*a})`; cx.beginPath(); cx.arc(sx-R*.3,sy-R*.3,R*.22,0,6.283); cx.fill();
     } else if(T.style==='wash'){
       for(let k=0;k<6;k++){ const ang=hrand(n.id,k)*6.283, dist=R*(.2+hrand(n.id,k+9)*.7), rr=R*(1.0+hrand(n.id,k+17)*1.1);
         cx.fillStyle=hexA(n.szin,(.16+.06*(k%2))*a); cx.beginPath(); cx.arc(sx+Math.cos(ang)*dist,sy+Math.sin(ang)*dist,rr*(1+.04*tw),0,6.283); cx.fill(); }
-      cx.fillStyle=hexA(n.szin,.62*a); cx.beginPath(); cx.arc(sx,sy,R*(n.reteg==='minta'?1.0:.78),0,6.283); cx.fill();
-      if(n.reteg==='minta'){ cx.strokeStyle=hexA(n.szin,.8*a); cx.lineWidth=1.4; cx.beginPath(); cx.arc(sx,sy,R*1.35,0,6.283); cx.stroke(); }
+      cx.fillStyle=hexA(n.szin,.62*a); cx.beginPath(); cx.arc(sx,sy,R*(n.reteg==='minta'||n.reteg==='gyoker'?1.0:.78),0,6.283); cx.fill();
+      if(n.reteg==='minta'||n.reteg==='gyoker'){ cx.strokeStyle=hexA(n.szin,.8*a); cx.lineWidth=1.4; cx.beginPath(); cx.arc(sx,sy,R*1.35,0,6.283); cx.stroke(); }
       if(wgt){ cx.strokeStyle=hexA(n.szin,.7); cx.lineWidth=2; cx.beginPath(); cx.arc(sx,sy,R*(2+.3*tw),0,6.283); cx.stroke(); }
     } else if(T.style==='atlas'){
       const col=hexA(n.szin,a);
@@ -290,8 +309,8 @@ function draw(t){
       const Rb=R*1.5; const gr=cx.createRadialGradient(sx-Rb*.3,sy-Rb*.35,Rb*.1,sx,sy,Rb);
       gr.addColorStop(0,hexA('#ffffff',.95*a)); gr.addColorStop(.35,hexA(n.szin,.75*a)); gr.addColorStop(1,hexA(n.szin,.95*a));
       cx.fillStyle=gr; cx.beginPath(); cx.arc(sx,sy,Rb,0,6.283); cx.fill(); cx.strokeStyle=hexA(n.szin,.9*a); cx.lineWidth=2; cx.stroke();
-      if(n.reteg==='minta'){ starPath(cx,sx,sy,Rb*1.35,Rb*.9,10); cx.strokeStyle=hexA(n.szin,.6*a); cx.lineWidth=2; cx.stroke(); }
-      if(n.reteg!=='minta') face(cx,sx,sy,Rb,n.id,a);
+      if(n.reteg==='minta'||n.reteg==='gyoker'){ starPath(cx,sx,sy,Rb*1.35,Rb*.9,n.reteg==='gyoker'?6:10); cx.strokeStyle=hexA(n.szin,.6*a); cx.lineWidth=2; cx.stroke(); }
+      if(n.reteg!=='minta'&&n.reteg!=='gyoker') face(cx,sx,sy,Rb,n.id,a);
       if(wgt){ cx.strokeStyle=hexA(n.szin,.7); cx.lineWidth=2.5; cx.setLineDash([2,6]); cx.beginPath(); cx.arc(sx,sy,Rb*(1.35+.12*tw),0,6.283); cx.stroke(); cx.setLineDash([]); }
     }
     if(cam.s>(port?.2:.3)||n.id===sel||n.id===hov){
@@ -325,7 +344,7 @@ cv.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); drag=null; pin
 function zoomAt(px,py,ns,abs){ ns=Math.min(Math.max(ns,fitScale()*.8),3.2); const [wx,wy]=s2w(px,py); cam.s=ns; cam.x=wx-(px-vw/2)/ns; cam.y=wy-(py-vh/2)/ns; }
 cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.clientX,e.clientY,cam.s*Math.exp(-e.deltaY*.0015)); target=null; },{passive:false});
 addEventListener('resize',()=>{ const was=port; resize(); applyLayout(); if(was!==port){ sel=null; fit(false);} else if(!sel) fit(); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); hp.classList.remove('open'); sp.classList.remove('open'); lp.classList.remove('open'); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(); hp.classList.remove('open'); sp.classList.remove('open'); lp.classList.remove('open'); tp.classList.remove('open'); } });
 
 // --- részletek ---
 const det=document.getElementById('detail');
@@ -356,7 +375,7 @@ function closeDetail(){ det.classList.remove('open'); sel=null; if(history.repla
 const chk=document.getElementById('check'), cats=document.getElementById('cats'), res=document.getElementById('res');
 cats.innerHTML=D.checkin.map(c=>`<details><summary><i style="background:${c.szin}"></i>${c.cim}</summary>${c.mondatok.map((m,i)=>`<label class="s"><input type="checkbox" data-c="${c.id}" data-i="${i}"><span>${m.szoveg}</span></label>`).join('')}</details>`).join('');
 cats.addEventListener('change',()=>{
-  weights={}; let any=false;
+  tema=null; if(typeof renderTemak==='function') renderTemak(); weights={}; let any=false;
   cats.querySelectorAll('input:checked').forEach(inp=>{ const c=D.checkin.find(x=>x.id===inp.dataset.c); c.mondatok[+inp.dataset.i].csomopontok.forEach(id=>{weights[id]=(weights[id]||0)+1; any=true;}); });
   const mx=Math.max(0,...Object.values(weights)); Object.keys(weights).forEach(k=>weights[k]=weights[k]/mx);
   hasW=any; renderRes();
@@ -368,7 +387,7 @@ function renderRes(){
   res.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); });
 }
 document.getElementById('reset').onclick=()=>{ cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; hasW=false; renderRes(); fit(true); };
-function openCheck(){ closeDetail(); chk.classList.add('open'); }
+function openCheck(){ closeDetail(); tp.classList.remove('open'); chk.classList.add('open'); }
 function closeCheck(){ chk.classList.remove('open'); }
 document.getElementById('bcheck').onclick=()=> chk.classList.contains('open')?closeCheck():openCheck();
 document.getElementById('xcheck').onclick=closeCheck;
@@ -380,10 +399,21 @@ renderStyles();
 document.getElementById('bstyle').onclick=()=>{ sp.classList.toggle('open'); };
 document.getElementById('xstyle').onclick=()=>sp.classList.remove('open');
 const lp=document.getElementById('listp'), ll=document.getElementById('llist');
-(function(){ const groups=[['erzes','Érzések'],['jelenseg','Jelenségek'],['minta','Minták']];
+(function(){ const groups=[['erzes','Érzések'],['jelenseg','Jelenségek'],['minta','Minták'],['gyoker','Gyökerek']];
   ll.innerHTML=groups.map(([k,t])=>`<h3>${t}</h3><div class="chips">${[...D.nodes].filter(n=>n.reteg===k).sort((a,b)=>a.cim.localeCompare(b.cim,'hu')).map(n=>`<button class="chip" data-go="${n.id}"><i style="background:${n.szin}"></i>${n.cim}</button>`).join('')}</div>`).join('');
   ll.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ openNode(b.dataset.go); lp.classList.remove('open'); }); })();
-document.getElementById('blist').onclick=()=>{ closeDetail(); closeCheck(); lp.classList.toggle('open'); };
+document.getElementById('blist').onclick=()=>{ closeDetail(); closeCheck(); tp.classList.remove('open'); lp.classList.toggle('open'); };
+// --- témák ---
+const tp=document.getElementById('temap'), tl=document.getElementById('tlist'); let tema=null;
+function renderTemak(){ tl.innerHTML=(D.temak||[]).map(t=>`<button class="to ${t.id===tema?'on':''}" data-t="${t.id}" aria-pressed="${t.id===tema}"><i style="background:${t.szin}"></i><div><b>${t.cim}</b><span>${t.leiras} (${t.csomopontok.length} csillag)</span></div></button>`).join('');
+  tl.querySelectorAll('.to').forEach(b=>b.onclick=()=>setTema(b.dataset.t===tema?null:b.dataset.t)); }
+function setTema(id){ tema=id; closeDetail(); cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; hasW=false; renderRes();
+  if(id){ const t=D.temak.find(x=>x.id===id); t.csomopontok.forEach(c=>weights[c]=1); hasW=true; fit(true); }
+  else fit(true); renderTemak(); }
+renderTemak();
+document.getElementById('btema').onclick=()=>{ closeDetail(); closeCheck(); lp.classList.remove('open'); tp.classList.toggle('open'); };
+document.getElementById('xtema').onclick=()=>tp.classList.remove('open');
+document.getElementById('treset').onclick=()=>setTema(null);
 document.getElementById('xlist').onclick=()=>lp.classList.remove('open');
 const hp=document.getElementById('helpp');
 document.getElementById('bhelp').onclick=()=>hp.classList.toggle('open');

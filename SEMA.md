@@ -8,7 +8,7 @@ Minden csomópont egy Obsidian-jegyzet a `tartalom/` mappában. A frontmatter ad
 |---|---|---|
 | `id` | szöveg | Egyedi azonosító, megegyezik a fájlnévvel (kisbetű, kötőjel). A `[[wikilink]]` is erre mutat. |
 | `cim` | szöveg | Megjelenő név. |
-| `reteg` | `erzes` / `jelenseg` / `minta` | Melyik réteghez tartozik. |
+| `reteg` | `erzes` / `jelenseg` / `minta` / `gyoker` | Melyik réteghez tartozik. |
 | `szin` | hex | A csillag színe a térképen. Az érzéseké az érzelemkerék színe, a jelenségeké a hozzájuk tartozó érzések keveréke, a mintáké arany/barna. |
 | `megfogo` | szöveg | Egy mondat, amely a csillagra kattintva elsőként látszik. |
 | `kapcsolatok` | lista | Az `id`-k, amelyekhez csillagvonal vezet. |
@@ -53,3 +53,9 @@ A későbbi gyerekes, mesés nézet új szakaszként kerül ide (`## Gyerekeknek
 A `tartalom/00-check-in/` mappában kategóriák vannak, mindegyikben olyan mondatok, amelyeket az ember önmagáról mondana ("Folyton másokhoz hasonlítom magam"). Minden mondat 1-2 csomópontra mutat (`csomopontok`). A felhasználó kiválaszt egy vagy több mondatot, a térkép pedig kiemeli a hozzájuk tartozó csillagokat, és onnan lehet barangolni. Ez nem diagnózis, hanem irány: "ez lehet, hogy ez".
 
 Az első verzióban 11 kategória és 44 mondat van. A mondatok a saját megfogalmazásaink, külső anyagból nem másolunk.
+
+## Gyökerek és témák
+
+- A **gyökér** réteg (`tartalom/04-gyokerek/`, 8 csomópont) a legmélyebb szint: alapvető szükségletek, korai kötődés, idegrendszer, értékek, hovatartozás, kontroll, sebezhetőség, érzelmi tanulás. Fentről lefelé: minta, jelenség, érzés, gyökér.
+- A **témák** (`tartalom/temak.yml`, 7 db) csillagképek: összetartozó csomópontok listája minden rétegből. A térképen a "Témák" gombbal választhatók, kigyúlnak a tagjai. Új téma: egy új elem a fájlban (`id`, `cim`, `szin`, `leiras`, `csomopontok`).
+- A kapcsolatokat a build kölcsönössé teszi, így egy gyökér chipje megjelenik a hozzá kapcsolt csomópontnál is.
