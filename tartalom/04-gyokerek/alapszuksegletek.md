@@ -14,6 +14,7 @@ kapcsolatok:
 - kotodesi-stilusok
 - sema
 - hovatartozas
+- hangulatingadozas
 kep: "kepek/alapszuksegletek.svg"
 allapot: ellenorzendo
 ---
@@ -49,3 +50,4 @@ Amit nagyon erősen akarsz vagy amitől nagyon felhúzod magad, az gyakran egy s
 - [[kotodesi-stilusok]]
 - [[sema]]
 - [[hovatartozas]]
+- [[hangulatingadozas|Hangulatingadozás kamaszkorban]]

@@ -17,6 +17,7 @@ kapcsolatok:
   - onertekeles
   - sebezhetoseg
   - elutasitas
+  - jo-szulo-nyomas
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -61,3 +62,4 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[onertekeles|Önértékelés]]
 - [[sebezhetoseg|Sebezhetőség és bátorság]]
 - [[elutasitas|Elutasítás fájdalma]]
+- [[jo-szulo-nyomas|A „jó szülő” nyomása]]

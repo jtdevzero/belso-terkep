@@ -14,6 +14,7 @@ kapcsolatok:
 - onegyuttereze
 - belso-kritikus
 - koragi-kotodes
+- hangulatingadozas
 kep: "kepek/erzelmi-tanulas.svg"
 allapot: vazlat
 ---
@@ -50,3 +51,4 @@ Ha nem tanították meg neked, mit kezdj az érzéseiddel, nem te vagy a hibás.
 - [[onegyuttereze]]
 - [[belso-kritikus]]
 - [[koragi-kotodes]]
+- [[hangulatingadozas|Hangulatingadozás kamaszkorban]]

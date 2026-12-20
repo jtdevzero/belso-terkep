@@ -10,6 +10,7 @@ kapcsolatok:
   - megbanas
   - bizalom
   - nosztalgia
+  - elengedes
 kep: "kepek/gyasz.svg"
 allapot: ellenorzendo
 ---
@@ -47,3 +48,4 @@ A gyász mindenkinél másképp néz ki. Nem kell 'jól lenned', és nem vagy eg
 - [[megbanas|Megbánás]]
 - [[bizalom|Bizalom és szeretet]]
 - [[nosztalgia|Nosztalgia]]
+- [[elengedes|Elengedés]]

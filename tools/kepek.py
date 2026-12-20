@@ -11,6 +11,8 @@ W, H = 640, 360
 CX, CY = W / 2, H / 2
 
 MOTIF = {
+    "szuloi-kimerultseg": "fog", "jo-szulo-nyomas": "constel", "fuggetlenedes": "orbit", "identitas": "petals",
+    "osszehasonlitas": "twin", "hangulatingadozas": "waves", "elengedes": "drops", "kibekules": "orbit",
     "orom": "burst", "bizalom": "orbit", "felelem": "rings", "meglepetes": "pop",
     "szomorusag": "drops", "duh": "shards", "undor": "turn", "varakozas": "ember",
     "bunt": "fog", "szegyen": "hide", "bosszu": "shards", "irigyseg": "twin",

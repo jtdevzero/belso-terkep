@@ -13,6 +13,7 @@ kapcsolatok:
   - igazsagerzet
   - szorongas
   - onertekeles
+  - jo-szulo-nyomas
 kep: "kepek/sema.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Ha valami túl nagyot üt, érdemes megkérdezni: ez a mostani helyzet, vagy egy
 - [[igazsagerzet|Igazságérzet]]
 - [[szorongas|Szorongás]]
 - [[onertekeles|Önértékelés]]
+- [[jo-szulo-nyomas|A „jó szülő” nyomása]]

@@ -19,6 +19,8 @@ kapcsolatok:
   - csodalat
   - magabiztossag
   - asszertivitas
+  - fuggetlenedes
+  - kibekules
 kep: "kepek/bizalom.svg"
 allapot: vazlat
 ---
@@ -65,3 +67,5 @@ Nem vagy gyenge attól, ha megbízol valakiben. A kockázat valós, ezért kell 
 - [[csodalat|Csodálat]]
 - [[magabiztossag|Magabiztosság]]
 - [[asszertivitas|Asszertivitás]]
+- [[fuggetlenedes|Függetlenedés és kapaszkodás]]
+- [[kibekules|Konfliktus utáni kibékülés]]

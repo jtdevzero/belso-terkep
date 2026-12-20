@@ -118,7 +118,7 @@ def main():
     def szomszed(i):
         return {t for e in edges if i in e for t in e if t != i}
 
-    for reteg, gap in (("jelenseg", 0.036), ("minta", 0.085), ("gyoker", 0.1)):
+    for reteg, gap in (("jelenseg", 0.036), ("minta", 0.06), ("gyoker", 0.1)):
         ids = [i for i, n in nodes.items() if n["reteg"] == reteg]
         init = []
         for i in ids:
@@ -130,6 +130,8 @@ def main():
     sor = {}
     for k, i in enumerate(sorted((i for i, n in nodes.items() if n["reteg"] == "jelenseg"), key=lambda q: x[q])):
         sor[i] = -0.055 if k % 2 == 0 else 0.055
+    for k, i in enumerate(sorted((i for i, n in nodes.items() if n["reteg"] == "minta"), key=lambda q: x[q])):
+        sor[i] = -0.035 if k % 2 == 0 else 0.035
     for k, i in enumerate(sorted((i for i, n in nodes.items() if n["reteg"] == "gyoker"), key=lambda q: x[q])):
         sor[i] = -0.04 if k % 2 == 0 else 0.04
     out_nodes = []

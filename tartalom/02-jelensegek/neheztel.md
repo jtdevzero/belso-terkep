@@ -12,6 +12,7 @@ kapcsolatok:
   - hatarok
   - megvetes
   - konfliktuskerules
+  - elengedes
 kep: "kepek/neheztel.svg"
 allapot: vazlat
 ---
@@ -46,3 +47,4 @@ Nem kell mindent lenyelni. A kimondott sérelem kisebb teher, mint a hordozott.
 - [[hatarok|Személyes határok]]
 - [[megvetes|Megvetés]]
 - [[konfliktuskerules|Konfliktuskerülés]]
+- [[elengedes|Elengedés]]

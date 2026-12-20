@@ -14,6 +14,7 @@ kapcsolatok:
 - bosszu
 - remeny
 - hatarok
+- identitas
 kep: "kepek/ertekek.svg"
 allapot: vazlat
 ---
@@ -49,3 +50,4 @@ Mi számít neked igazán? Nem azt, amit mások elvárnak, hanem amit te érezn�
 - [[bosszu]]
 - [[remeny]]
 - [[hatarok]]
+- [[identitas|Ki vagyok én? Az identitás keresése]]

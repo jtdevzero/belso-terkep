@@ -10,6 +10,8 @@ kapcsolatok:
   - bizalom
   - lampalaz
   - onertekeles
+  - identitas
+  - osszehasonlitas
 kep: "kepek/magabiztossag.svg"
 allapot: vazlat
 ---
@@ -47,3 +49,5 @@ A magabiztosság nem azt jelenti, hogy nem félsz. Azt jelenti, hogy megteszed f
 - [[bizalom|Bizalom és szeretet]]
 - [[lampalaz|Lámpaláz]]
 - [[onertekeles|Önértékelés]]
+- [[identitas|Ki vagyok én? Az identitás keresése]]
+- [[osszehasonlitas|Összehasonlítás és közösségi média]]

@@ -13,6 +13,10 @@ kapcsolatok:
   - hatarok
   - halogatas
   - ertekek
+  - szuloi-kimerultseg
+  - jo-szulo-nyomas
+  - elengedes
+  - kibekules
 kep: "kepek/bunt.svg"
 allapot: vazlat
 ---
@@ -53,3 +57,7 @@ A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy seg�
 - [[hatarok|Személyes határok]]
 - [[halogatas|Halogatás]]
 - [[ertekek|Értékeink]]
+- [[szuloi-kimerultseg|Szülői kimerültség]]
+- [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[elengedes|Elengedés]]
+- [[kibekules|Konfliktus utáni kibékülés]]

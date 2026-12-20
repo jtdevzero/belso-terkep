@@ -4,18 +4,18 @@
 'use strict';
 const LEVELS=['erzes','jelenseg','minta','gyoker'];
 const titles={
-bizalom:'Két egymásba fonódó ív',duh:'Izzó, feszülő kristály',felelem:'Fényt kereső kapu',meglepetes:'Szétpattanó csillag',orom:'Felfelé nyíló virág',szomorusag:'Lebegő vízcseppek',undor:'Távolodó gyűrűk',varakozas:'Nyitott horizont',
+bizalom:'Két egymásba fonódó ív','szuloi-kimerultseg':'Lassan kifogyó lámpás','jo-szulo-nyomas':'Túl sok irányba húzó szál',fuggetlenedes:'Távolodó, de összekötött pályák',identitas:'Formát kereső fény',osszehasonlitas:'Szerkesztett kirakatfalak',hangulatingadozas:'Hullámzó fényfelszín',elengedes:'Szálló, könnyedülő gömbök',kibekules:'Újra összeérő ívek',duh:'Izzó, feszülő kristály',felelem:'Fényt kereső kapu',meglepetes:'Szétpattanó csillag',orom:'Felfelé nyíló virág',szomorusag:'Lebegő vízcseppek',undor:'Távolodó gyűrűk',varakozas:'Nyitott horizont',
 bosszu:'Visszatérő spirál',bunt:'Két súly egyensúlya',buszkeseg:'Felfelé törő oszlop',csalodas:'Megszakadt ív',csodalat:'Sokszögű fénykorona',elutasitas:'Két elváló tér',empatia:'Egymást tükröző felületek',felteketenyseg:'Egymásra vetülő gyűrűk',fomo:'Elágazó ablakok',gyasz:'Üres középpont', 'gyozelmi-mamor':'Kitörő fénysáv',hala:'Fényből szövődő háló',igazsagerzet:'Mérlegelő szimmetria',irigyseg:'Párhuzamos tükrök',kiegeses:'Elvékonyodó fény',kivancsisag:'Nyíló hullámfront',lampalaz:'Keskeny fénynyaláb',magabiztossag:'Középponti oszlop',magany:'Magányos sziget',megbanas:'Visszahajló szalag',megkonnyebbules:'Szétoldódó gyűrű',megvetes:'Élesen elváló síkok',neheztel:'Rátekert szalag',nosztalgia:'Távoli fényrétegek',remeny:'Világító átjáró',stresszvalasz:'Elágazó impulzusok',szegyen:'Befelé forduló héj',szerelem:'Egymáshoz közelítő pályák','szorongas-formak':'Többféle hullámtér',szorongas:'Összehúzódó spirál','tarsas-szorongas':'Távoli csillagok és középpont',tulterheltseg:'Egymásra rétegződő formák',unalom:'Ismétlődő horizont',zavar:'Kereszteződő irányok',
 asszertivitas:'Egyensúlyban álló kapuk','belso-kritikus':'Többszöröződő visszhang',halogatas:'Elhaladó pályák',hatarok:'Átjárható külső gyűrű',konfliktuskerules:'Egymást kerülő sávok','kotodesi-stilusok':'Különböző közelségi pályák',megallas:'Tér két mozdulat között','megfeleles-kenyszer':'Sokfelé húzó szálak',onegyuttereze:'Befogadó ívek',onertekeles:'Stabil középpont',perfekcionizmus:'Ismétlődő geometria',sema:'Rétegzett öntőforma',szeretetnyelvek:'Öt egymáshoz simuló út',
 alapszuksegletek:'Alátámasztó gyökérháló',ertekek:'Iránytű a térben','erzelmi-tanulas':'Régi és új lenyomatok',hovatartozas:'Összekapcsolt szigetek',idegrendszer:'Elágazó fényháló',kontroll:'Két egymásba ágyazott kör','koragi-kotodes':'Mélyen összefonódó szálak',sebezhetoseg:'Nyitott kristályhéj'};
 const groups=[
- ['bizalom','empatia','szerelem','onegyuttereze','hovatartozas','koragi-kotodes','kotodesi-stilusok','szeretetnyelvek','hala'],
- ['duh','bosszu','megvetes','igazsagerzet','neheztel','asszertivitas','hatarok','undor'],
+ ['bizalom','empatia','szerelem','onegyuttereze','hovatartozas','koragi-kotodes','kotodesi-stilusok','szeretetnyelvek','hala','fuggetlenedes'],
+ ['duh','bosszu','megvetes','igazsagerzet','neheztel','asszertivitas','hatarok','undor','kibekules'],
  ['felelem','lampalaz','elutasitas','szorongas','szorongas-formak','tarsas-szorongas','fomo','stresszvalasz','idegrendszer','kontroll'],
  ['orom','csodalat','gyozelmi-mamor','buszkeseg','kivancsisag','meglepetes','remeny','megkonnyebbules'],
- ['szomorusag','gyasz','magany','csalodas','nosztalgia','megbanas','bunt','szegyen'],
- ['varakozas','unalom','halogatas','kiegeses','tulterheltseg','zavar','konfliktuskerules','megallas'],
- ['onertekeles','belso-kritikus','magabiztossag','perfekcionizmus','megfeleles-kenyszer','sema','alapszuksegletek','ertekek','erzelmi-tanulas','sebezhetoseg','irigyseg','felteketenyseg']
+ ['szomorusag','gyasz','magany','csalodas','nosztalgia','megbanas','bunt','szegyen','elengedes','hangulatingadozas'],
+ ['varakozas','unalom','halogatas','kiegeses','tulterheltseg','zavar','konfliktuskerules','megallas','szuloi-kimerultseg'],
+ ['onertekeles','belso-kritikus','magabiztossag','perfekcionizmus','megfeleles-kenyszer','sema','alapszuksegletek','ertekek','erzelmi-tanulas','sebezhetoseg','irigyseg','felteketenyseg','jo-szulo-nyomas','identitas','osszehasonlitas']
 ];
 const palettes=[['#77e4d7','#1b6d84'],['#ffb16e','#9f334a'],['#a3bcff','#5968bc'],['#ffe399','#ce8c40'],['#a8c9ef','#4d6897'],['#c4baef','#705fa5'],['#e1c4a4','#8265a2']];
 function seed(id){let n=2166136261;for(const c of id)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}

@@ -14,6 +14,8 @@ kapcsolatok:
   - magabiztossag
   - asszertivitas
   - alapszuksegletek
+  - identitas
+  - osszehasonlitas
 kep: "kepek/onertekeles.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +52,5 @@ Az értéked nem a mai teljesítményed. Az, hogy ki vagy, nem szavazás kérdé
 - [[magabiztossag|Magabiztosság]]
 - [[asszertivitas|Asszertivitás]]
 - [[alapszuksegletek|Alapvető lelki szükségletek]]
+- [[identitas|Ki vagyok én? Az identitás keresése]]
+- [[osszehasonlitas|Összehasonlítás és közösségi média]]

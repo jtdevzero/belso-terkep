@@ -10,6 +10,7 @@ kapcsolatok:
   - szomorusag
   - perfekcionizmus
   - tulterheltseg
+  - szuloi-kimerultseg
 kep: "kepek/kiegeses.svg"
 allapot: ellenorzendo
 ---
@@ -42,3 +43,4 @@ A tanulási teljesítménykényszer miatt kamaszok is kiéghetnek. Ha kimerült 
 - [[szomorusag|Szomorúság]]
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[tulterheltseg|Túlterheltség]]
+- [[szuloi-kimerultseg|Szülői kimerültség]]

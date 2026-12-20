@@ -11,6 +11,8 @@ kapcsolatok:
   - gyasz
   - onegyuttereze
   - megallas
+  - elengedes
+  - kibekules
 kep: "kepek/megbanas.svg"
 allapot: vazlat
 ---
@@ -49,3 +51,5 @@ A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.
 - [[gyasz|Gyász]]
 - [[onegyuttereze|Önegyüttérzés]]
 - [[megallas|A megállás]]
+- [[elengedes|Elengedés]]
+- [[kibekules|Konfliktus utáni kibékülés]]

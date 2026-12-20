@@ -15,6 +15,7 @@ kapcsolatok:
   - megvetes
   - asszertivitas
   - stresszvalasz
+  - hangulatingadozas
 kep: "kepek/duh.svg"
 allapot: vazlat
 ---
@@ -57,3 +58,4 @@ A düh érzése nem rossz. Az számít, mit teszel vele.
 - [[megvetes|Megvetés]]
 - [[asszertivitas|Asszertivitás]]
 - [[stresszvalasz|Stresszválaszok]]
+- [[hangulatingadozas|Hangulatingadozás kamaszkorban]]

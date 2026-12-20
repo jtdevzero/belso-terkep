@@ -14,6 +14,7 @@ kapcsolatok:
 - onegyuttereze
 - konfliktuskerules
 - erzelmi-tanulas
+- kibekules
 kep: "kepek/megallas.svg"
 allapot: vazlat
 ---
@@ -50,3 +51,4 @@ Nem kell tökéletesnek lenned, és nem baj, ha nem sikerül. Már az is előrel
 - [[onegyuttereze]]
 - [[konfliktuskerules]]
 - [[erzelmi-tanulas]]
+- [[kibekules|Konfliktus utáni kibékülés]]

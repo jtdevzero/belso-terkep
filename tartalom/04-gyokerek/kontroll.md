@@ -13,6 +13,8 @@ kapcsolatok:
 - halogatas
 - remeny
 - zavar
+- fuggetlenedes
+- elengedes
 kep: "kepek/kontroll.svg"
 allapot: vazlat
 ---
@@ -48,3 +50,5 @@ Nem kell mindent előre tudnod. A bizonytalanság elviselése olyan készség, a
 - [[halogatas]]
 - [[remeny]]
 - [[zavar]]
+- [[fuggetlenedes|Függetlenedés és kapaszkodás]]
+- [[elengedes|Elengedés]]

@@ -12,6 +12,8 @@ kapcsolatok:
   - konfliktuskerules
   - onertekeles
   - megallas
+  - fuggetlenedes
+  - kibekules
 kep: "kepek/asszertivitas.svg"
 allapot: vazlat
 ---
@@ -46,3 +48,5 @@ Az asszertivitás nem udvariatlanság. A világos beszéd tiszteli a másikat is
 - [[konfliktuskerules|Konfliktuskerülés]]
 - [[onertekeles|Önértékelés]]
 - [[megallas|A megállás]]
+- [[fuggetlenedes|Függetlenedés és kapaszkodás]]
+- [[kibekules|Konfliktus utáni kibékülés]]

@@ -14,6 +14,7 @@ kapcsolatok:
 - lampalaz
 - halogatas
 - stresszvalasz
+- hangulatingadozas
 kep: "kepek/idegrendszer.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +51,4 @@ Ha leblokkolsz vagy elönt valami, az nem gyengeség. A tested védeni akart. El
 - [[lampalaz]]
 - [[halogatas]]
 - [[stresszvalasz|Stresszválaszok]]
+- [[hangulatingadozas|Hangulatingadozás kamaszkorban]]

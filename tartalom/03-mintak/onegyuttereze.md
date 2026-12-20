@@ -11,6 +11,8 @@ kapcsolatok:
   - megbanas
   - perfekcionizmus
   - onertekeles
+  - szuloi-kimerultseg
+  - jo-szulo-nyomas
 kep: "kepek/onegyuttereze.svg"
 allapot: ellenorzendo
 ---
@@ -44,3 +46,5 @@ Az önegyüttérzés nem kifogáskeresés. Ez az alap, amelyről újra lehet ind
 - [[megbanas|Megbánás]]
 - [[perfekcionizmus|Perfekcionizmus]]
 - [[onertekeles|Önértékelés]]
+- [[szuloi-kimerultseg|Szülői kimerültség]]
+- [[jo-szulo-nyomas|A „jó szülő” nyomása]]

@@ -9,6 +9,7 @@ kapcsolatok:
   - igazsagerzet
   - felelem
   - neheztel
+  - elengedes
 kep: "kepek/bosszu.svg"
 allapot: vazlat
 ---
@@ -40,3 +41,4 @@ A bosszú gondolata normális. A tett a probléma, a vágy nem.
 - [[igazsagerzet|Igazságérzet]]
 - [[felelem|Félelem]]
 - [[neheztel|Neheztelés]]
+- [[elengedes|Elengedés]]

@@ -15,6 +15,8 @@ kapcsolatok:
   - halogatas
   - kiegeses
   - megallas
+  - szuloi-kimerultseg
+  - hangulatingadozas
 kep: "kepek/stresszvalasz.svg"
 allapot: ellenorzendo
 ---
@@ -57,3 +59,5 @@ Nem vagy "gyenge", ha lefagysz, és nem vagy "rossz", ha kiabálsz. A tested vé
 - [[halogatas|Halogatás]]
 - [[kiegeses|Kiégés]]
 - [[megallas|A megállás]]
+- [[szuloi-kimerultseg|Szülői kimerültség]]
+- [[hangulatingadozas|Hangulatingadozás kamaszkorban]]

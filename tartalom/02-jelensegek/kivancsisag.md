@@ -9,6 +9,7 @@ kapcsolatok:
   - varakozas
   - meglepetes
   - csodalat
+  - identitas
 kep: "kepek/kivancsisag.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ A kíváncsiság nem időpazarlás. Az új irányok többnyire innen indulnak.
 - [[varakozas|Várakozás]]
 - [[meglepetes|Meglepetés]]
 - [[csodalat|Csodálat]]
+- [[identitas|Ki vagyok én? Az identitás keresése]]

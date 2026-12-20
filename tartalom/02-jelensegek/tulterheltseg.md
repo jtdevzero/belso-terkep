@@ -9,6 +9,7 @@ kapcsolatok:
   - kiegeses
   - szorongas
   - halogatas
+  - szuloi-kimerultseg
 kep: "kepek/tulterheltseg.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pih
 - [[kiegeses|Kiégés]]
 - [[szorongas|Szorongás]]
 - [[halogatas|Halogatás]]
+- [[szuloi-kimerultseg|Szülői kimerültség]]

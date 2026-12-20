@@ -14,6 +14,7 @@ kapcsolatok:
 - empatia
 - bizalom
 - konfliktuskerules
+- identitas
 kep: "kepek/hovatartozas.svg"
 allapot: vazlat
 ---
@@ -49,3 +50,4 @@ A valódi hovatartozás nem 'mindenkinek tetszeni'. Inkább megtalálni azokat, 
 - [[empatia]]
 - [[bizalom]]
 - [[konfliktuskerules]]
+- [[identitas|Ki vagyok én? Az identitás keresése]]

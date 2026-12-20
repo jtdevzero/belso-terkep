@@ -9,6 +9,7 @@ kapcsolatok:
   - orom
   - bizalom
   - csalodas
+  - elengedes
 kep: "kepek/remeny.svg"
 allapot: vazlat
 ---
@@ -45,3 +46,4 @@ A remény nem naivitás. Az a döntés, hogy megteszed a következő lépést.
 - [[orom|Öröm]]
 - [[bizalom|Bizalom és szeretet]]
 - [[csalodas|Csalódottság]]
+- [[elengedes|Elengedés]]

@@ -8,6 +8,7 @@ kapcsolatok:
   - orom
   - felelem
   - varakozas
+  - elengedes
 kep: "kepek/megkonnyebbules.svg"
 allapot: vazlat
 ---
@@ -43,3 +44,4 @@ Ha megkönnyebbülés után fáradt vagy, az normális. A test most engedi ki a 
 - [[orom|Öröm]]
 - [[felelem|Félelem]]
 - [[varakozas|Várakozás]]
+- [[elengedes|Elengedés]]

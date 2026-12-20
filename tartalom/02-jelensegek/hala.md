@@ -9,6 +9,8 @@ kapcsolatok:
   - bizalom
   - szerelem
   - empatia
+  - osszehasonlitas
+  - kibekules
 kep: "kepek/hala.svg"
 allapot: vazlat
 ---
@@ -45,3 +47,5 @@ A hála nem kötelező érzés. Ha nem megy, nem kell erőltetni.
 - [[bizalom|Bizalom és szeretet]]
 - [[szerelem|Szerelem]]
 - [[empatia|Empátia]]
+- [[osszehasonlitas|Összehasonlítás és közösségi média]]
+- [[kibekules|Konfliktus utáni kibékülés]]

@@ -13,6 +13,8 @@ kapcsolatok:
   - empatia
   - konfliktuskerules
   - asszertivitas
+  - szuloi-kimerultseg
+  - fuggetlenedes
 kep: "kepek/hatarok.svg"
 allapot: vazlat
 ---
@@ -48,3 +50,5 @@ A határ nem önzés. A tiszteletteljes nem a kapcsolat része.
 - [[empatia|Empátia]]
 - [[konfliktuskerules|Konfliktuskerülés]]
 - [[asszertivitas|Asszertivitás]]
+- [[szuloi-kimerultseg|Szülői kimerültség]]
+- [[fuggetlenedes|Függetlenedés és kapaszkodás]]

@@ -13,6 +13,7 @@ kapcsolatok:
 - tulterheltseg
 - szorongas
 - unalom
+- osszehasonlitas
 kep: "kepek/fomo.svg"
 allapot: vazlat
 ---
@@ -48,3 +49,4 @@ Amit mások feltesznek, a legjobb húsz másodpercük. Nem kell mindent látnod 
 - [[tulterheltseg]]
 - [[szorongas]]
 - [[unalom]]
+- [[osszehasonlitas|Összehasonlítás és közösségi média]]

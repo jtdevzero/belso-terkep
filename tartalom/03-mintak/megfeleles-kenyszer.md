@@ -18,6 +18,7 @@ kapcsolatok:
   - hatarok
   - konfliktuskerules
   - asszertivitas
+  - jo-szulo-nyomas
 kep: "kepek/megfeleles-kenyszer.svg"
 allapot: vazlat
 ---
@@ -58,3 +59,4 @@ Nem kötelező mindenkinek tetszened. Az igazán fontos emberek akkor is szeretn
 - [[hatarok|Személyes határok]]
 - [[konfliktuskerules|Konfliktuskerülés]]
 - [[asszertivitas|Asszertivitás]]
+- [[jo-szulo-nyomas|A „jó szülő” nyomása]]

@@ -10,6 +10,7 @@ kapcsolatok:
   - orom
   - hatarok
   - hala
+  - kibekules
 kep: "kepek/empatia.svg"
 allapot: vazlat
 ---
@@ -47,3 +48,4 @@ Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia rés
 - [[orom|Öröm]]
 - [[hatarok|Személyes határok]]
 - [[hala|Hála]]
+- [[kibekules|Konfliktus utáni kibékülés]]

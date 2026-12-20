@@ -12,6 +12,8 @@ kapcsolatok:
   - halogatas
   - kiegeses
   - onertekeles
+  - jo-szulo-nyomas
+  - osszehasonlitas
 kep: "kepek/perfekcionizmus.svg"
 allapot: ellenorzendo
 ---
@@ -46,3 +48,5 @@ A hiba a tanulás része, nem az értékedről szóló ítélet.
 - [[halogatas|Halogatás]]
 - [[kiegeses|Kiégés]]
 - [[onertekeles|Önértékelés]]
+- [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[osszehasonlitas|Összehasonlítás és közösségi média]]

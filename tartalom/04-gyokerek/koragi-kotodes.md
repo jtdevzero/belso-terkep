@@ -13,6 +13,7 @@ kapcsolatok:
 - hatarok
 - belso-kritikus
 - erzelmi-tanulas
+- fuggetlenedes
 kep: "kepek/koragi-kotodes.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Hogy mit kaptál vagy mit nem, nem a te hibád. Hogy mit kezdesz vele felnőttk�
 - [[hatarok]]
 - [[belso-kritikus]]
 - [[erzelmi-tanulas]]
+- [[fuggetlenedes|Függetlenedés és kapaszkodás]]

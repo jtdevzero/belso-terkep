@@ -15,6 +15,7 @@ kapcsolatok:
   - kontroll
   - tarsas-szorongas
   - szorongas-formak
+  - hangulatingadozas
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -52,3 +53,4 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[kontroll|Kontroll és bizonytalanság]]
 - [[tarsas-szorongas|Társas szorongás]]
 - [[szorongas-formak|A szorongás különböző formái]]
+- [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
