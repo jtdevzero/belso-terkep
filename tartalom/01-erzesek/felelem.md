@@ -35,6 +35,11 @@ A gyerek félelmét ne kicsinyítsd ('nincs mitől félni'). Nevezd meg, maradj 
 ## Tiniknek és fiatal felnőtteknek
 A félelem nem azt jelenti, hogy nem vagy elég jó. Azt jelenti, hogy fontos valami.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: A félelem figyelmeztet: vigyázz!
+- Mese: Pille, a kis egér, meghallott egy nagy zajt az éjszakában. A szíve dobogott, a lába remegett. Aztán odabújt anyukájához, és együtt megnézték: csak a szél volt. A félelem néha csak szól, hogy nézzük meg együtt.
+- Együtt: Tegyétek a kezeteket a szívetekre, és lélegezzetek lassan: hármat be az orron, hármat ki a szájon. Mondd el, mitől félsz, és közösen kitaláltok egy kis lépést.
+
 ## Hová vezet tovább?
 - [[lampalaz|Lámpaláz]]
 - [[szegyen|Szégyen]]

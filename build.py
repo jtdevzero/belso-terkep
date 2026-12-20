@@ -16,6 +16,7 @@ SZEKCIOK = {
     "Mit lehet vele kezdeni?": "tedd", "Szülőknek": "szulo",
     "Tiniknek és fiatal felnőtteknek": "tini",
 }
+GY = "Gyerekeknek (ovisoknak, szülővel)"
 RETEG_Y = {"minta": 0.16, "jelenseg": 0.50, "erzes": 0.84}
 
 
@@ -31,6 +32,14 @@ def szekciok(body):
     out = {}
     for blk in re.split(r"^## ", body, flags=re.M)[1:]:
         head, _, rest = blk.partition("\n")
+        if head.strip() == GY:
+            gy = {}
+            for ln in rest.strip().splitlines():
+                m = re.match(r"- (Mondat|Mese|Együtt): (.+)", ln)
+                if m:
+                    gy[{"Mondat": "mondat", "Mese": "mese", "Együtt": "egyutt"}[m.group(1)]] = m.group(2)
+            out["gy"] = gy
+            continue
         k = SZEKCIOK.get(head.strip())
         if k:
             out[k] = rest.strip()

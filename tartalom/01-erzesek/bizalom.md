@@ -36,6 +36,11 @@ A gyerek bizalma abból épül, hogy kiszámítható vagy neki, nem abból, hogy
 ## Tiniknek és fiatal felnőtteknek
 Nem vagy gyenge attól, ha megbízol valakiben. A kockázat valós, ezért kell fokozatosan.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Biztonságban vagyok, és szeretnek.
+- Mese: Bóbita, a kis nyuszi, félt a sötét alagúttól. Anyuka megfogta a kezét, és Bóbita már nem félt: tudta, hogy nincs egyedül. Ez a bizalom: amikor tudod, hogy vigyáznak rád.
+- Együtt: Öleljétek meg egymást 10 másodpercig. Közben mondd el: mikor érzed magad a legbiztonságosabban?
+
 ## Hová vezet tovább?
 - [[orom|Öröm]]
 - [[felelem|Félelem]]

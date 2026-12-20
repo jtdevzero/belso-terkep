@@ -22,6 +22,8 @@ header{position:fixed;top:0;left:0;right:0;padding:calc(14px + env(safe-area-ins
 header h1{margin:0;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.2px;color:var(--sapphire)}
 header h1 small{display:block;font:400 12px var(--sans);color:var(--mute);letter-spacing:.3px;margin-top:2px}
 .btn{pointer-events:auto;border:1px solid var(--gold);background:linear-gradient(180deg,#fffdf5,#f6ecc9);color:#5b4306;font:600 14px var(--sans);padding:11px 16px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(184,134,11,.18)}
+.btn.on{background:linear-gradient(180deg,#0f766e,#065f46);color:#fff;border-color:#065f46}
+.kid h2{font-size:36px}.kid .mese{font-size:19px;line-height:1.6;color:var(--ink)}.kid .egy{margin-top:16px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.5;color:#064e3b}.kid .egy b{display:block;font:600 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px}
 .btn:hover{filter:brightness(.98)}
 .panel{position:fixed;z-index:10;background:rgba(248,250,252,.96);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 10px 40px rgba(15,23,42,.14);overflow:auto;transition:transform .28s ease,opacity .28s}
 #detail{top:70px;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));border-radius:18px;padding:22px 22px 26px;transform:translateX(120%);opacity:0}
@@ -67,7 +69,7 @@ details[open] summary{border-bottom:1px solid var(--bg3)}
 <canvas id="c"></canvas>
 <header>
   <h1>Belső térkép<small>érzések · jelenségek · minták</small></h1>
-  <button class="btn" id="bcheck">Most mit érzek?</button>
+  <div style="display:flex;gap:8px"><button class="btn" id="bkid">Gyerekeknek</button><button class="btn" id="bcheck">Most mit érzek?</button></div>
 </header>
 <div class="legend">Húzd, nagyítsd, kattints egy csillagra.</div>
 
@@ -98,7 +100,7 @@ const LAYERS = [
 const cv = document.getElementById('c'), cx = cv.getContext('2d');
 let dpr = Math.min(window.devicePixelRatio||1, 2), vw=0, vh=0;
 const cam = {x:D.w/2, y:D.h/2, s:1};
-let target = null, sel = null, hov = null, weights = {}, hasW = false;
+let target = null, sel = null, hov = null, weights = {}, hasW = false, kid = false;
 
 function resize(){
   vw = innerWidth; vh = innerHeight;
@@ -122,6 +124,7 @@ function hexA(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${(n>
 function starPath(c,x,y,R,r,k){ c.beginPath(); for(let i=0;i<k*2;i++){ const rad=i%2?r:R, an=Math.PI*i/k-Math.PI/2; c.lineTo(x+Math.cos(an)*rad,y+Math.sin(an)*rad);} c.closePath(); }
 
 function active(id){
+  if(kid && !N[id].gy) return false;
   if(sel) return id===sel || adj[sel].includes(id);
   if(hasW) return (weights[id]||0)>0;
   return true;
@@ -154,7 +157,7 @@ function draw(t){
   // élek
   D.edges.forEach(([a,b])=>{
     const A=N[a],B=N[b]; const on = sel ? (a===sel||b===sel) : (hasW ? ((weights[a]||0)>0&&(weights[b]||0)>0) : true);
-    const dim = sel||hasW ? (on?.8:.07) : .22;
+    const kidOn = kid ? (!!A.gy && !!B.gy) : true; const dim = !kidOn ? .04 : (sel||hasW ? (on?.8:.07) : .22);
     const [x1,y1]=w2s(A.x,A.y),[x2,y2]=w2s(B.x,B.y);
     const mx=(x1+x2)/2+(y2-y1)*.12, my=(y1+y2)/2-(x2-x1)*.12;
     const lg=cx.createLinearGradient(x1,y1,x2,y2); lg.addColorStop(0,hexA(A.szin,dim)); lg.addColorStop(1,hexA(B.szin,dim));
@@ -192,7 +195,7 @@ function draw(t){
 
 // --- bevitel ---
 function nodeAt(px,py){ let best=null,bd=1e9;
-  D.nodes.forEach(n=>{ const [sx,sy]=w2s(n.x,n.y); const d=Math.hypot(sx-px,sy-py); const lim=Math.max(n.r*cam.s*2.2,18); if(d<lim&&d<bd){bd=d;best=n;} }); return best; }
+  D.nodes.forEach(n=>{ if(kid&&!n.gy) return; const [sx,sy]=w2s(n.x,n.y); const d=Math.hypot(sx-px,sy-py); const lim=Math.max(n.r*cam.s*2.2,18); if(d<lim&&d<bd){bd=d;best=n;} }); return best; }
 let drag=null, pts=new Map(), pinch=null;
 cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===1) drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false,t:Date.now()};
@@ -217,15 +220,17 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(
 const det=document.getElementById('detail');
 function sec(h,t){ return t?`<h3>${h}</h3><p>${t.replace(/</g,'&lt;')}</p>`:''; }
 function chip(id){ const n=N[id]; return `<button class="chip" data-go="${id}"><i style="background:${n.szin}"></i>${n.cim}</button>`; }
+function kidBody(n){ const g=n.gy; const e=t=>t.replace(/</g,'&lt;');
+  return `<div class="kid"><p class="mese">${e(g.mese)}</p><div class="egy"><b>Csináljuk együtt</b>${e(g.egyutt)}</div></div>`; }
+function adultBody(n){ return `${sec('Mi ez?',n.mi)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd)}${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}${n.gy?sec('Gyerekeknek',n.gy.mondat+' '+n.gy.mese):''}`; }
 function openNode(id){
   const n=N[id]; sel=id; closeCheck();
   det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
-    <h2>${n.cim}</h2><div class="quote">${n.megfogo}</div>
-    ${sec('Mi ez?',n.mi)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd)}
-    ${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}
-    <h3>Hová vezet tovább?</h3><div class="chips">${n.kapcsolatok.map(chip).join('')}</div>
-    <div class="note">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
+    <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
+    ${kid&&n.gy?kidBody(n):adultBody(n)}
+    <h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
+    <div class="note" style="${kid?'display:none':''}">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
   det.scrollTop=0; det.classList.add('open');
   document.getElementById('xd').onclick=closeDetail;
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
@@ -257,6 +262,8 @@ function closeCheck(){ chk.classList.remove('open'); }
 document.getElementById('bcheck').onclick=()=> chk.classList.contains('open')?closeCheck():openCheck();
 document.getElementById('xcheck').onclick=closeCheck;
 
+const bk=document.getElementById('bkid');
+bk.onclick=()=>{ kid=!kid; bk.classList.toggle('on',kid); bk.textContent=kid?'Felnőtteknek':'Gyerekeknek'; closeDetail(); closeCheck(); document.getElementById('bcheck').style.display=kid?'none':''; };
 resize(); fit(false);
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);

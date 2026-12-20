@@ -23,6 +23,11 @@
    "tedd": "A bizalom apró lépésekben épül. Kérj és adj kis dolgokat, és figyeld, mi történik.",
    "szulo": "A gyerek bizalma abból épül, hogy kiszámítható vagy neki, nem abból, hogy tökéletes.",
    "tini": "Nem vagy gyenge attól, ha megbízol valakiben. A kockázat valós, ezért kell fokozatosan.",
+   "gy": {
+    "mondat": "Biztonságban vagyok, és szeretnek.",
+    "mese": "Bóbita, a kis nyuszi, félt a sötét alagúttól. Anyuka megfogta a kezét, és Bóbita már nem félt: tudta, hogy nincs egyedül. Ez a bizalom: amikor tudod, hogy vigyáznak rád.",
+    "egyutt": "Öleljétek meg egymást 10 másodpercig. Közben mondd el: mikor érzed magad a legbiztonságosabban?"
+   },
    "x": 300,
    "y": 858,
    "r": 11
@@ -47,6 +52,11 @@
    "tedd": "Először lehűlj: lélegezz, mozogj, várj. Utána mondd el, mi sérült, és mit kérsz. A düh információ, nem parancs.",
    "szulo": "A gyerek dühét ne büntesd el, a viselkedését igen, ha bántó. A kettő különbözik: 'dühös lehetsz, de nem üthetsz.'",
    "tini": "A düh érzése nem rossz. Az számít, mit teszel vele.",
+   "gy": {
+    "mondat": "A düh azt mondja: ez nekem nem tetszik!",
+    "mese": "Zsuzsi, a kis róka, nagyon mérges lett, mert elvették a játékát. Dobbantott, és a feje is piros lett. Aztán nagyot sóhajtott, és azt mondta: Ez az enyém, kérem vissza! Mérges lehetsz, de nem bánthatsz senkit.",
+    "egyutt": "Dobbantsatok nagyot, majd gyúrjatok egy képzeletbeli gombócot a kezetekben, és fújjátok el. Mondd el: Mérges vagyok, mert..."
+   },
    "x": 1300,
    "y": 840,
    "r": 11
@@ -71,6 +81,11 @@
    "tedd": "Lassíts a kilégzést. Kérdezd meg: mi a konkrét veszély, és mekkora az esélye? Kis lépésekben menj a félelmetes dolog felé, ne ugorj bele.",
    "szulo": "A gyerek félelmét ne kicsinyítsd ('nincs mitől félni'). Nevezd meg, maradj mellette, aztán együtt keressetek egy kis lépést.",
    "tini": "A félelem nem azt jelenti, hogy nem vagy elég jó. Azt jelenti, hogy fontos valami.",
+   "gy": {
+    "mondat": "A félelem figyelmeztet: vigyázz!",
+    "mese": "Pille, a kis egér, meghallott egy nagy zajt az éjszakában. A szíve dobogott, a lába remegett. Aztán odabújt anyukájához, és együtt megnézték: csak a szél volt. A félelem néha csak szól, hogy nézzük meg együtt.",
+    "egyutt": "Tegyétek a kezeteket a szívetekre, és lélegezzetek lassan: hármat be az orron, hármat ki a szájon. Mondd el, mitől félsz, és közösen kitaláltok egy kis lépést."
+   },
    "x": 900,
    "y": 861,
    "r": 11
@@ -95,6 +110,11 @@
    "tedd": "Hagyj magadnak pár másodpercet, mielőtt reagálsz. Az első reakció a váratlanra ritkán a legjobb.",
    "szulo": "A gyerek meglepetésénél ne siess a magyarázattal, hagyd, hogy ő mondja ki először, mit érzett.",
    "tini": "Ha valami váratlanul ért, nem kell azonnal véleményt alkotnod.",
+   "gy": {
+    "mondat": "Hűha, ezt nem vártam!",
+    "mese": "Csillagszem, a kis bagoly, kinyitotta a dobozt, és kiugrott belőle egy rugós béka! Nagyot kiáltott: Hűha! Aztán nevetni kezdett. A meglepetés olyan, mint egy kis villanás.",
+    "egyutt": "Játsszatok meglepetés-játékot: az egyik elbújtat valamit a háta mögött, a másik tippel. Aztán beszélgessetek: milyen volt, amikor nem tudtad, mi jön?"
+   },
    "x": 500,
    "y": 879,
    "r": 11
@@ -119,6 +139,11 @@
    "tedd": "Állj meg pár másodpercre, és vedd észre, mi okozta. Mondd el valakinek. Az öröm megosztva tovább tart.",
    "szulo": "Nevezd meg az örömöt a gyerekkel is ('látom, hogy örülsz'), ne csak a nehéz érzéseket.",
    "tini": "Nem kell bűntudat az örömért akkor sem, ha körülötted valakinek éppen nehéz.",
+   "gy": {
+    "mondat": "Az öröm olyan, mint a napsütés a hasamban.",
+    "mese": "Pötty, a kis sün, megtalálta a legszebb falevelet az erdőben. Úgy érezte, mintha a pocakjában kis nap sütne. Ugrált, nevetett, és mindenkinek megmutatta a levelet.",
+    "egyutt": "Álljatok föl, és mutassátok el együtt az örömöt: ugorjatok, tapsoljatok! Aztán mondjátok el egymásnak, mi tett ma örömet."
+   },
    "x": 100,
    "y": 810,
    "r": 11
@@ -143,6 +168,11 @@
    "tedd": "Engedd meg magadnak. Beszélj róla valakivel, mozogj egy keveset, aludj és egyél rendesen. Ha hetekig nem enyhül és elnyomja az életed, fordulj szakemberhez.",
    "szulo": "A gyereknek ne mondd, hogy 'ne sírj'. Mondd: 'látom, hogy szomorú vagy, itt vagyok.'",
    "tini": "A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra, ami történt.",
+   "gy": {
+    "mondat": "A szomorúság azt mondja: ez fontos volt nekem.",
+    "mese": "Habók, a kis medve, elvesztette a kedvenc labdáját. Lekuporodott, és könnyek gördültek le az arcán. Apa mellé ült, és azt mondta: Itt vagyok. Habók kicsit később már jobban érezte magát. Sírni szabad.",
+    "egyutt": "Rajzoljatok egy szomorú felhőt, és beszéljétek meg: mi szokott szomorúvá tenni? Mi szokott segíteni?"
+   },
    "x": 1500,
    "y": 819,
    "r": 11
@@ -165,6 +195,11 @@
    "tedd": "Kérdezd meg, mi váltotta ki, és hogy valóban veszélyes-e. A megvetés sokat árt a kapcsolatnak, ezért érdemes észrevenni.",
    "szulo": "Az undor tanulható: a gyerek a környezetétől vesz mintát. Figyelj, mit mutatsz neki.",
    "tini": "Nem kell mindenkit szeretned, de a megvetés kapcsolatokat tesz tönkre.",
+   "gy": {
+    "mondat": "Fúj! Ezt nem szeretem.",
+    "mese": "Cinke, a kis madár, belenézett a spenótos tálba, és elfintorította az orrát: Fúj! Nem kell megennie, de megkérdezhetik: kóstolod egy kicsit? Az undor megvéd, de néha érdemes újra megpróbálni.",
+    "egyutt": "Játsszatok: mit szeretsz, és mit nem? Mutassátok el arccal az undort és a finomat. Nincs rossz válasz."
+   },
    "x": 1100,
    "y": 840,
    "r": 11
@@ -189,6 +224,11 @@
    "tedd": "Nevezd meg, mit vársz, és mi van a kezedben. Amit nem tudsz befolyásolni, azt engedd el, a többire csinálj tervet.",
    "szulo": "A gyerekeknek az 'hamarosan' nehéz. Konkrét időpontot mondj ('két alvás múlva').",
    "tini": "A várakozás lehet izgalom és szorongás is egyszerre. Mindkettő normális.",
+   "gy": {
+    "mondat": "Alig várom, hogy megtörténjen!",
+    "mese": "Pipacs, a kis katica, holnap kirándulni megy. Alig tud aludni, mert annyira vár! A várakozás izgalmas, és néha nehéz.",
+    "egyutt": "Számoljátok meg közösen, hány alvás van még a várva várt dologig. Rajzoljatok róla egy képet, és tegyétek a naptárba."
+   },
    "x": 700,
    "y": 842,
    "r": 11
@@ -237,6 +277,11 @@
    "tedd": "Kérdezd meg: valóban tettem valamit? Ha igen, kérj bocsánatot és tegyél jóvá. Ha nem, a bűntudat téves lehet, és a megfelelési kényszerből jön.",
    "szulo": "Segíts a gyereknek különválasztani: 'amit tettél, azt nem szabadott, de te nem vagy rossz.'",
    "tini": "A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy segítséget.",
+   "gy": {
+    "mondat": "A bűntudat azt súgja: bántottam valakit, jóvá akarom tenni.",
+    "mese": "Mazsola, a kis mókus, véletlenül letörte barátja homokvárát. A gyomra összeszorult. Elmondta: Sajnálom! Segítek újraépíteni. A bűntudat jó, ha jóvátételhez vezet, és nem kell szégyellned magad érte.",
+    "egyutt": "Beszéljétek meg: mit lehet tenni, ha valakit megbántottunk? Játsszátok el a bocsánatkérést és a jóvátételt."
+   },
    "x": 1160,
    "y": 482,
    "r": 14
@@ -331,6 +376,11 @@
    "tedd": "Kérdezd meg: mit akarok valójában? Használd térképnek. Ha a közösségi média táplálja, szabj korlátot.",
    "szulo": "A testvérek közti irigységet ne tiltsd, nevezd meg: 'ő kapott valamit, és te is szeretnél.'",
    "tini": "A közösségi média szépített képet mutat. Az összehasonlítás sosem fair.",
+   "gy": {
+    "mondat": "Én is szeretnék olyat!",
+    "mese": "Berta, a kis őz, meglátta, hogy barátjának új sapkája van. Ő is szeretett volna olyat. Elmondta: Nagyon szép! Nekem is tetszik. Az irigység megmutatja, mit szeretnénk. Beszélhetünk róla.",
+    "egyutt": "Kérdezzétek meg egymástól: mit szeretnél, ami másnak van? Mit kérhetnél érte, vagy mit tehetnél, hogy közelebb kerülj hozzá?"
+   },
    "x": 1280,
    "y": 483,
    "r": 14
@@ -354,6 +404,11 @@
    "tedd": "Fogadd el a testi jeleket. Mondd magadnak: 'izgatott vagyok', ne azt, hogy 'félek'. Lassú kilégzés, begyakorolt nyitás, és mozgás előtte.",
    "szulo": "A gyerek fellépés előtt ne hallja: 'ne izgulj.' Mondd: 'az izgalom azt jelenti, hogy fontos.'",
    "tini": "Az izgalom és a lámpaláz energiája ugyanaz. A jelentést te adod neki.",
+   "gy": {
+    "mondat": "A pillangók a hasamban táncolnak.",
+    "mese": "Gomba, a kis békakirály, először énekelt a tó partján mindenki előtt. A hasában pillangók repkedtek. Mély levegőt vett, és énekelni kezdett, és megtapsolták. Ha izgulsz, az azt jelenti, hogy fontos.",
+    "egyutt": "Álljatok föl, és adjatok elő egymásnak egy dalt vagy mondókát. Közben vegyetek mély levegőt, és mondjátok: izgulok, de megcsinálom."
+   },
    "x": 560,
    "y": 472,
    "r": 14
@@ -377,6 +432,11 @@
    "tedd": "Tegyél egy kis lépést: írj egy embernek, menj el egy közös programra. Egy mély kapcsolat többet ér, mint sok felszínes. Tartós magánynál kérj segítséget.",
    "szulo": "Figyeld a gyereknél a visszahúzódást. Ne csak a barátok számát nézd, hanem azt is, van-e valaki, akivel őszintén beszélhet.",
    "tini": "Ha magányos vagy, az nem azt jelenti, hogy veled van baj. Sok ember érzi ugyanezt, csak nem mondja.",
+   "gy": {
+    "mondat": "Néha hiányzik valaki, aki velem játszik.",
+    "mese": "Csöpi, a kis csiga, egyedül ült a falevélen. Hiányzott neki valaki, akivel játszhat. Odamászott egy másik csigához, és megkérdezte: Játszol velem? Ha magányos vagy, kérdezz, és kapcsolódj.",
+    "egyutt": "Gondoljatok közösen három embert, akivel szívesen játszol. Rajzoljatok egy képet vele, és beszéljétek meg, mikor találkozhattok."
+   },
    "x": 800,
    "y": 506,
    "r": 14

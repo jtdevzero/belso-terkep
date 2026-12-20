@@ -34,6 +34,11 @@ A gyerek fellépés előtt ne hallja: 'ne izgulj.' Mondd: 'az izgalom azt jelent
 ## Tiniknek és fiatal felnőtteknek
 Az izgalom és a lámpaláz energiája ugyanaz. A jelentést te adod neki.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: A pillangók a hasamban táncolnak.
+- Mese: Gomba, a kis békakirály, először énekelt a tó partján mindenki előtt. A hasában pillangók repkedtek. Mély levegőt vett, és énekelni kezdett, és megtapsolták. Ha izgulsz, az azt jelenti, hogy fontos.
+- Együtt: Álljatok föl, és adjatok elő egymásnak egy dalt vagy mondókát. Közben vegyetek mély levegőt, és mondjátok: izgulok, de megcsinálom.
+
 ## Hová vezet tovább?
 - [[felelem|Félelem]]
 - [[varakozas|Várakozás]]

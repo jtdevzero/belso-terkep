@@ -35,6 +35,11 @@ Nevezd meg az örömöt a gyerekkel is ('látom, hogy örülsz'), ne csak a neh�
 ## Tiniknek és fiatal felnőtteknek
 Nem kell bűntudat az örömért akkor sem, ha körülötted valakinek éppen nehéz.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Az öröm olyan, mint a napsütés a hasamban.
+- Mese: Pötty, a kis sün, megtalálta a legszebb falevelet az erdőben. Úgy érezte, mintha a pocakjában kis nap sütne. Ugrált, nevetett, és mindenkinek megmutatta a levelet.
+- Együtt: Álljatok föl, és mutassátok el együtt az örömöt: ugorjatok, tapsoljatok! Aztán mondjátok el egymásnak, mi tett ma örömet.
+
 ## Hová vezet tovább?
 - [[bizalom|Bizalom és szeretet]]
 - [[meglepetes|Meglepetés]]

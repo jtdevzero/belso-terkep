@@ -35,6 +35,11 @@ A gyerek dühét ne büntesd el, a viselkedését igen, ha bántó. A kettő kü
 ## Tiniknek és fiatal felnőtteknek
 A düh érzése nem rossz. Az számít, mit teszel vele.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: A düh azt mondja: ez nekem nem tetszik!
+- Mese: Zsuzsi, a kis róka, nagyon mérges lett, mert elvették a játékát. Dobbantott, és a feje is piros lett. Aztán nagyot sóhajtott, és azt mondta: Ez az enyém, kérem vissza! Mérges lehetsz, de nem bánthatsz senkit.
+- Együtt: Dobbantsatok nagyot, majd gyúrjatok egy képzeletbeli gombócot a kezetekben, és fújjátok el. Mondd el: Mérges vagyok, mert...
+
 ## Hová vezet tovább?
 - [[igazsagerzet|Igazságérzet]]
 - [[bosszu|Bosszú]]

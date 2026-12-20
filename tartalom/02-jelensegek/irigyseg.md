@@ -35,6 +35,11 @@ A testvérek közti irigységet ne tiltsd, nevezd meg: 'ő kapott valamit, és t
 ## Tiniknek és fiatal felnőtteknek
 A közösségi média szépített képet mutat. Az összehasonlítás sosem fair.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Én is szeretnék olyat!
+- Mese: Berta, a kis őz, meglátta, hogy barátjának új sapkája van. Ő is szeretett volna olyat. Elmondta: Nagyon szép! Nekem is tetszik. Az irigység megmutatja, mit szeretnénk. Beszélhetünk róla.
+- Együtt: Kérdezzétek meg egymástól: mit szeretnél, ami másnak van? Mit kérhetnél érte, vagy mit tehetnél, hogy közelebb kerülj hozzá?
+
 ## Hová vezet tovább?
 - [[felelem|Félelem]]
 - [[szomorusag|Szomorúság]]

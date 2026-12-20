@@ -35,6 +35,11 @@ A gyereknek ne mondd, hogy 'ne sírj'. Mondd: 'látom, hogy szomorú vagy, itt v
 ## Tiniknek és fiatal felnőtteknek
 A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra, ami történt.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: A szomorúság azt mondja: ez fontos volt nekem.
+- Mese: Habók, a kis medve, elvesztette a kedvenc labdáját. Lekuporodott, és könnyek gördültek le az arcán. Apa mellé ült, és azt mondta: Itt vagyok. Habók kicsit később már jobban érezte magát. Sírni szabad.
+- Együtt: Rajzoljatok egy szomorú felhőt, és beszéljétek meg: mi szokott szomorúvá tenni? Mi szokott segíteni?
+
 ## Hová vezet tovább?
 - [[bunt|Bűntudat]]
 - [[megbanas|Megbánás]]

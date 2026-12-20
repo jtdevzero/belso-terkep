@@ -34,6 +34,11 @@ Figyeld a gyereknél a visszahúzódást. Ne csak a barátok számát nézd, han
 ## Tiniknek és fiatal felnőtteknek
 Ha magányos vagy, az nem azt jelenti, hogy veled van baj. Sok ember érzi ugyanezt, csak nem mondja.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Néha hiányzik valaki, aki velem játszik.
+- Mese: Csöpi, a kis csiga, egyedül ült a falevélen. Hiányzott neki valaki, akivel játszhat. Odamászott egy másik csigához, és megkérdezte: Játszol velem? Ha magányos vagy, kérdezz, és kapcsolódj.
+- Együtt: Gondoljatok közösen három embert, akivel szívesen játszol. Rajzoljatok egy képet vele, és beszéljétek meg, mikor találkozhattok.
+
 ## Hová vezet tovább?
 - [[szomorusag|Szomorúság]]
 - [[bizalom|Bizalom és szeretet]]

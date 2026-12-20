@@ -36,6 +36,11 @@ Segíts a gyereknek különválasztani: 'amit tettél, azt nem szabadott, de te 
 ## Tiniknek és fiatal felnőtteknek
 A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy segítséget.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: A bűntudat azt súgja: bántottam valakit, jóvá akarom tenni.
+- Mese: Mazsola, a kis mókus, véletlenül letörte barátja homokvárát. A gyomra összeszorult. Elmondta: Sajnálom! Segítek újraépíteni. A bűntudat jó, ha jóvátételhez vezet, és nem kell szégyellned magad érte.
+- Együtt: Beszéljétek meg: mit lehet tenni, ha valakit megbántottunk? Játsszátok el a bocsánatkérést és a jóvátételt.
+
 ## Hová vezet tovább?
 - [[szomorusag|Szomorúság]]
 - [[felelem|Félelem]]

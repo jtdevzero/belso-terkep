@@ -33,6 +33,11 @@ Az undor tanulható: a gyerek a környezetétől vesz mintát. Figyelj, mit muta
 ## Tiniknek és fiatal felnőtteknek
 Nem kell mindenkit szeretned, de a megvetés kapcsolatokat tesz tönkre.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Fúj! Ezt nem szeretem.
+- Mese: Cinke, a kis madár, belenézett a spenótos tálba, és elfintorította az orrát: Fúj! Nem kell megennie, de megkérdezhetik: kóstolod egy kicsit? Az undor megvéd, de néha érdemes újra megpróbálni.
+- Együtt: Játsszatok: mit szeretsz, és mit nem? Mutassátok el arccal az undort és a finomat. Nincs rossz válasz.
+
 ## Hová vezet tovább?
 - [[szegyen|Szégyen]]
 - [[megfeleles-kenyszer|Megfelelési kényszer]]

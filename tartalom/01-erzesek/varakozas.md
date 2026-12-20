@@ -35,6 +35,11 @@ A gyerekeknek az 'hamarosan' nehéz. Konkrét időpontot mondj ('két alvás mú
 ## Tiniknek és fiatal felnőtteknek
 A várakozás lehet izgalom és szorongás is egyszerre. Mindkettő normális.
 
+## Gyerekeknek (ovisoknak, szülővel)
+- Mondat: Alig várom, hogy megtörténjen!
+- Mese: Pipacs, a kis katica, holnap kirándulni megy. Alig tud aludni, mert annyira vár! A várakozás izgalmas, és néha nehéz.
+- Együtt: Számoljátok meg közösen, hány alvás van még a várva várt dologig. Rajzoljatok róla egy képet, és tegyétek a naptárba.
+
 ## Hová vezet tovább?
 - [[lampalaz|Lámpaláz]]
 - [[gyozelmi-mamor|Győzelmi mámor]]
