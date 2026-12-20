@@ -1,0 +1,25 @@
+name: Napi kártya (kézi indítás)
+# Csak kézzel indítható. Közzétételre kizárólag átnézett (felulvizsgalt/kesz) csomópontot választ.
+# Ha ütemezni szeretnéd, add hozzá: schedule: [{cron: '0 5 * * *'}] — és döntsd el, hova kerüljön a kép.
+on:
+  workflow_dispatch:
+    inputs:
+      engedd_vazlat:
+        description: 'Előnézet vázlat állapotú csomópontból is (NEM közzétételre)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  kartya:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow pyyaml fonttools brotli
+      - run: python3 tools/napi_kartya.py ${{ inputs.engedd_vazlat && '--engedd-vazlat' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: napi-kartya
+          path: docs/napi
