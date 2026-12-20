@@ -11,6 +11,7 @@ kapcsolatok:
   - hatarok
   - asszertivitas
   - kibekules
+  - kapcsolati-kommunikacio
 kep: "kepek/konfliktuskerules.svg"
 allapot: vazlat
 ---
@@ -44,3 +45,4 @@ A konfliktus nem a kapcsolat vége. A kimondott dolog gyakran közelebb visz.
 - [[hatarok|Személyes határok]]
 - [[asszertivitas|Asszertivitás]]
 - [[kibekules|Konfliktus utáni kibékülés]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]

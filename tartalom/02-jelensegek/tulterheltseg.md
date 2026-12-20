@@ -12,6 +12,8 @@ kapcsolatok:
   - szuloi-kimerultseg
   - alvas-es-hangulat
   - iskolai-nyomas
+  - munka-es-onertek
+  - penz-es-szorongas
 kep: "kepek/tulterheltseg.svg"
 allapot: vazlat
 ---
@@ -51,3 +53,5 @@ Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pih
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[alvas-es-hangulat|Alvás és hangulat]]
 - [[iskolai-nyomas|Iskolai nyomás]]
+- [[munka-es-onertek|Munka és önértékelés]]
+- [[penz-es-szorongas|Pénz és szorongás]]

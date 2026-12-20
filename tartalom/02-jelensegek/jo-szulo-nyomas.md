@@ -17,6 +17,9 @@ kapcsolatok:
   - kepernyoido-es-figyelem
   - testverfeltekenyseg
   - szulo-valas-es-kapcsolat
+  - dackorszak-es-duh
+  - uj-testver-erkezese
+  - nehez-beszelgetesek
 kep: "kepek/jo-szulo-nyomas.svg"
 allapot: ellenorzendo
 ---
@@ -56,3 +59,6 @@ Ha úgy érzed, a szüleid elvárásai túl nagyok, lehet, hogy ők is egy ilyen
 - [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
 - [[testverfeltekenyseg|Testvérféltékenység]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]
+- [[uj-testver-erkezese|Új testvér érkezése]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]

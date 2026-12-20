@@ -15,6 +15,7 @@ kapcsolatok:
   - fuggetlenedes
   - kibekules
   - baratsag-es-kirekesztes
+  - kapcsolati-kommunikacio
 kep: "kepek/asszertivitas.svg"
 allapot: vazlat
 ---
@@ -52,3 +53,4 @@ Az asszertivitás nem udvariatlanság. A világos beszéd tiszteli a másikat is
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
 - [[kibekules|Konfliktus utáni kibékülés]]
 - [[baratsag-es-kirekesztes|Barátság és kirekesztés]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]

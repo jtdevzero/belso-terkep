@@ -18,6 +18,8 @@ kapcsolatok:
   - osszehasonlitas
   - testkep-es-onkep
   - iskolai-nyomas
+  - szakitas
+  - munka-es-onertek
 kep: "kepek/onertekeles.svg"
 allapot: ellenorzendo
 ---
@@ -58,3 +60,5 @@ Az értéked nem a mai teljesítményed. Az, hogy ki vagy, nem szavazás kérdé
 - [[osszehasonlitas|Összehasonlítás]]
 - [[testkep-es-onkep|Testkép és önkép]]
 - [[iskolai-nyomas|Iskolai nyomás]]
+- [[szakitas|Szakítás és veszteség]]
+- [[munka-es-onertek|Munka és önértékelés]]

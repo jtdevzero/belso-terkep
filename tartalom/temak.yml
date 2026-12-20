@@ -3,7 +3,7 @@
   cim: Önbecsülés és belső kritikus
   szin: "#B8860B"
   leiras: Hogyan látom magam, és milyen hangon beszélek magammal.
-  csomopontok: [onertekeles, belso-kritikus, perfekcionizmus, onegyuttereze, szegyen, bunt, magabiztossag, buszkeseg, sema, erzelmi-tanulas, osszehasonlitas, identitas, testkep-es-onkep]
+  csomopontok: [onertekeles, belso-kritikus, perfekcionizmus, onegyuttereze, szegyen, bunt, magabiztossag, buszkeseg, sema, erzelmi-tanulas, osszehasonlitas, identitas, testkep-es-onkep, munka-es-onertek]
   seta: [belso-kritikus, szegyen, perfekcionizmus, onegyuttereze, onertekeles]
 - id: kapcsolatok
   cim: Kapcsolatok és kötődés
@@ -27,7 +27,7 @@
   cim: Veszteség és újrakezdés
   szin: "#475569"
   leiras: Ami elmúlt, és ami utána jöhet.
-  csomopontok: [szomorusag, gyasz, magany, nosztalgia, csalodas, megbanas, remeny, megkonnyebbules, elengedes, vesztes-beletorodes, szulo-valas-es-kapcsolat]
+  csomopontok: [szomorusag, gyasz, magany, nosztalgia, csalodas, megbanas, remeny, megkonnyebbules, elengedes, vesztes-beletorodes, szulo-valas-es-kapcsolat, szakitas, gyasz-gyerekkel, valtozas-es-bizonytalansag]
   seta: [szomorusag, gyasz, magany, remeny, megkonnyebbules]
 - id: ertelem-orom
   cim: Öröm, kíváncsiság, értelem
@@ -39,11 +39,11 @@
   cim: Energia és kiégés
   szin: "#7C3AED"
   leiras: Mikor merül le az ember, és hogyan töltődhet újra.
-  csomopontok: [kiegeses, tulterheltseg, unalom, halogatas, onegyuttereze, idegrendszer, hatarok, szuloi-kimerultseg, alvas-es-hangulat, iskolai-nyomas, kepernyoido-es-figyelem]
+  csomopontok: [kiegeses, tulterheltseg, unalom, halogatas, onegyuttereze, idegrendszer, hatarok, szuloi-kimerultseg, alvas-es-hangulat, iskolai-nyomas, kepernyoido-es-figyelem, penz-es-szorongas]
   seta: [tulterheltseg, kiegeses, halogatas, onegyuttereze, hatarok]
 - id: szulo-kamasz
   cim: Szülő és kamasz
   szin: "#0E7C66"
   leiras: Függetlenedés, vita, kibékülés – a családi hétköznapok érzelmi oldala.
-  csomopontok: [fuggetlenedes, identitas, hangulatingadozas, kibekules, szuloi-kimerultseg, jo-szulo-nyomas, osszehasonlitas, hatarok, empatia, koragi-kotodes, megallas, szulo-valas-es-kapcsolat, testverfeltekenyseg, iskolai-nyomas, baratsag-es-kirekesztes, alvas-es-hangulat, kepernyoido-es-figyelem, testkep-es-onkep]
+  csomopontok: [fuggetlenedes, identitas, hangulatingadozas, kibekules, szuloi-kimerultseg, jo-szulo-nyomas, osszehasonlitas, hatarok, empatia, koragi-kotodes, megallas, szulo-valas-es-kapcsolat, testverfeltekenyseg, iskolai-nyomas, baratsag-es-kirekesztes, alvas-es-hangulat, kepernyoido-es-figyelem, testkep-es-onkep, dackorszak-es-duh, esti-szorongas, uj-testver-erkezese, nehez-beszelgetesek, gyasz-gyerekkel]
   seta: [fuggetlenedes, hangulatingadozas, szuloi-kimerultseg, jo-szulo-nyomas, kibekules]

@@ -13,6 +13,8 @@ kapcsolatok:
   - alapszuksegletek
   - szuloi-kimerultseg
   - jo-szulo-nyomas
+  - nehez-beszelgetesek
+  - gyasz-gyerekkel
 kep: "kepek/szulo-valas-es-kapcsolat.svg"
 allapot: ellenorzendo
 ---
@@ -58,3 +60,5 @@ Nem te okoztad. A szüleid kapcsolata az ő dolguk, a te dolgod nem az, hogy meg
 - [[alapszuksegletek|Alapszükségletek]]
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

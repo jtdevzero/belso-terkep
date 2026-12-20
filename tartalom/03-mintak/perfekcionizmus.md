@@ -17,6 +17,7 @@ kapcsolatok:
   - testkep-es-onkep
   - iskolai-nyomas
   - vesztes-beletorodes
+  - munka-es-onertek
 kep: "kepek/perfekcionizmus.svg"
 allapot: ellenorzendo
 ---
@@ -56,3 +57,4 @@ A hiba a tanulás része, nem az értékedről szóló ítélet.
 - [[testkep-es-onkep|Testkép és önkép]]
 - [[iskolai-nyomas|Iskolai nyomás]]
 - [[vesztes-beletorodes|Veszteség és kudarc]]
+- [[munka-es-onertek|Munka és önértékelés]]

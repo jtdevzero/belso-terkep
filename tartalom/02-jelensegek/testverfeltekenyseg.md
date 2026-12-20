@@ -13,6 +13,7 @@ kapcsolatok:
   - koragi-kotodes
   - alapszuksegletek
   - jo-szulo-nyomas
+  - uj-testver-erkezese
 kep: "kepek/testverfeltekenyseg.svg"
 allapot: ellenorzendo
 ---
@@ -58,3 +59,4 @@ Ha a testvéred miatt úgy érzed, kevesebbet kapsz, az fájdalmas, és teljesen
 - [[koragi-kotodes|Korai kötődés]]
 - [[alapszuksegletek|Alapszükségletek]]
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
+- [[uj-testver-erkezese|Új testvér érkezése]]

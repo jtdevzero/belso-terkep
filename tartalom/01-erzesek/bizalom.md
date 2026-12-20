@@ -21,6 +21,7 @@ kapcsolatok:
   - asszertivitas
   - fuggetlenedes
   - kibekules
+  - nehez-beszelgetesek
 kep: "kepek/bizalom.svg"
 allapot: vazlat
 ---
@@ -69,3 +70,4 @@ Nem vagy gyenge attól, ha megbízol valakiben. A kockázat valós, ezért kell 
 - [[asszertivitas|Asszertivitás]]
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
 - [[kibekules|Konfliktus utáni kibékülés]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]

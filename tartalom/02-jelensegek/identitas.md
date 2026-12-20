@@ -14,6 +14,8 @@ kapcsolatok:
   - kivancsisag
   - magabiztossag
   - testkep-es-onkep
+  - munka-es-onertek
+  - valtozas-es-bizonytalansag
 kep: "kepek/identitas.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +52,5 @@ Nem kell most mindent tudnod magadról. A „még nem tudom” teljes értékű 
 - [[kivancsisag]]
 - [[magabiztossag]]
 - [[testkep-es-onkep|Testkép és önkép]]
+- [[munka-es-onertek|Munka és önértékelés]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]

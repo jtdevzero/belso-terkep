@@ -15,6 +15,9 @@ kapcsolatok:
 - zavar
 - fuggetlenedes
 - elengedes
+- penz-es-szorongas
+- valtozas-es-bizonytalansag
+- esti-szorongas
 kep: "kepek/kontroll.svg"
 allapot: vazlat
 ---
@@ -52,3 +55,6 @@ Nem kell mindent előre tudnod. A bizonytalanság elviselése olyan készség, a
 - [[zavar]]
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
 - [[elengedes|Elengedés]]
+- [[penz-es-szorongas|Pénz és szorongás]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]

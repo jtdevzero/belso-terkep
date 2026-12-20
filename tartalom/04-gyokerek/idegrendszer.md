@@ -17,6 +17,9 @@ kapcsolatok:
 - hangulatingadozas
 - alvas-es-hangulat
 - kepernyoido-es-figyelem
+- valtozas-es-bizonytalansag
+- dackorszak-es-duh
+- esti-szorongas
 kep: "kepek/idegrendszer.svg"
 allapot: ellenorzendo
 ---
@@ -56,3 +59,6 @@ Ha leblokkolsz vagy elönt valami, az nem gyengeség. A tested védeni akart. El
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
 - [[alvas-es-hangulat|Alvás és hangulat]]
 - [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]

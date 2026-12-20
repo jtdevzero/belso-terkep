@@ -55,3 +55,27 @@
   cim: Szégyellem magam
   leiras: A szégyen, az önegyüttérzés és a bátorság.
   csomopontok: [szegyen, onegyuttereze, sebezhetoseg, belso-kritikus, elutasitas]
+- id: szakitas
+  cim: Vége lett egy kapcsolatnak
+  leiras: A veszteség hullámai és a következő lépések.
+  csomopontok: [szakitas, gyasz, szomorusag, elengedes, magany, onertekeles]
+- id: penz
+  cim: A pénz miatt nem tudok nyugodtan aludni
+  leiras: Pénzügyi szorongás, kontroll és a segítségkérés.
+  csomopontok: [penz-es-szorongas, szorongas, kontroll, alvas-es-hangulat, szegyen]
+- id: dackorszak
+  cim: A kisgyerekem a földön fekve visít
+  leiras: Dackorszak, túlcsordulás és a nyugodt jelenlét.
+  csomopontok: [dackorszak-es-duh, duh, megallas, hatarok, szuloi-kimerultseg]
+- id: esti-felelem
+  cim: A gyerek nem mer egyedül elaludni
+  leiras: Esti félelmek és a lefekvés rutinja.
+  csomopontok: [esti-szorongas, felelem, alvas-es-hangulat, koragi-kotodes, nehez-beszelgetesek]
+- id: halal-a-csaladban
+  cim: Meghalt valaki a családban, és a gyerek kérdez
+  leiras: Őszinte, egyszerű szavak a gyásszal.
+  csomopontok: [gyasz-gyerekkel, gyasz, nehez-beszelgetesek, empatia, szomorusag]
+- id: uj-baba
+  cim: Új baba érkezik, és a nagyobbik megváltozott
+  leiras: Testvérféltékenység és közös idő.
+  csomopontok: [uj-testver-erkezese, testverfeltekenyseg, felteketenyseg, szuloi-kimerultseg, empatia]

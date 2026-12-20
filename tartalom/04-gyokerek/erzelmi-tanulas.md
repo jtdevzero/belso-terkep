@@ -15,6 +15,10 @@ kapcsolatok:
 - belso-kritikus
 - koragi-kotodes
 - hangulatingadozas
+- dackorszak-es-duh
+- uj-testver-erkezese
+- nehez-beszelgetesek
+- gyasz-gyerekkel
 kep: "kepek/erzelmi-tanulas.svg"
 allapot: vazlat
 ---
@@ -52,3 +56,7 @@ Ha nem tanították meg neked, mit kezdj az érzéseiddel, nem te vagy a hibás.
 - [[belso-kritikus]]
 - [[koragi-kotodes]]
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]
+- [[uj-testver-erkezese|Új testvér érkezése]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

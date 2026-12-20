@@ -13,6 +13,9 @@ kapcsolatok:
   - elengedes
   - vesztes-beletorodes
   - szulo-valas-es-kapcsolat
+  - szakitas
+  - nehez-beszelgetesek
+  - gyasz-gyerekkel
 kep: "kepek/gyasz.svg"
 allapot: ellenorzendo
 ---
@@ -53,3 +56,6 @@ A gyász mindenkinél másképp néz ki. Nem kell 'jól lenned', és nem vagy eg
 - [[elengedes|Elengedés]]
 - [[vesztes-beletorodes|Veszteség és kudarc]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[szakitas|Szakítás és veszteség]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

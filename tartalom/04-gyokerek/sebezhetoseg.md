@@ -13,6 +13,7 @@ kapcsolatok:
 - magany
 - onegyuttereze
 - empatia
+- kapcsolati-kommunikacio
 kep: "kepek/sebezhetoseg.svg"
 allapot: vazlat
 ---
@@ -48,3 +49,4 @@ Az őszinteség kockázatos, de a folyamatos álarc fárasztóbb. Nem kell minde
 - [[magany]]
 - [[onegyuttereze]]
 - [[empatia]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]

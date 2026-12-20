@@ -17,6 +17,7 @@ kapcsolatok:
   - erzelmi-tanulas
   - testkep-es-onkep
   - iskolai-nyomas
+  - munka-es-onertek
 kep: "kepek/belso-kritikus.svg"
 allapot: vazlat
 ---
@@ -56,3 +57,4 @@ A belső hang nem tény. Nem kell mindent elhinned, amit mond.
 - [[erzelmi-tanulas|Hogyan tanultuk az érzéseket]]
 - [[testkep-es-onkep|Testkép és önkép]]
 - [[iskolai-nyomas|Iskolai nyomás]]
+- [[munka-es-onertek|Munka és önértékelés]]

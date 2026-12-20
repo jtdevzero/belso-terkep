@@ -21,6 +21,7 @@ kapcsolatok:
   - jo-szulo-nyomas
   - testkep-es-onkep
   - iskolai-nyomas
+  - munka-es-onertek
 kep: "kepek/megfeleles-kenyszer.svg"
 allapot: vazlat
 ---
@@ -64,3 +65,4 @@ Nem kötelező mindenkinek tetszened. Az igazán fontos emberek akkor is szeretn
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
 - [[testkep-es-onkep|Testkép és önkép]]
 - [[iskolai-nyomas|Iskolai nyomás]]
+- [[munka-es-onertek|Munka és önértékelés]]

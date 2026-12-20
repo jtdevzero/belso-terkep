@@ -17,6 +17,11 @@ kapcsolatok:
 - hangulatingadozas
 - testverfeltekenyseg
 - szulo-valas-es-kapcsolat
+- penz-es-szorongas
+- valtozas-es-bizonytalansag
+- esti-szorongas
+- uj-testver-erkezese
+- gyasz-gyerekkel
 kep: "kepek/alapszuksegletek.svg"
 allapot: ellenorzendo
 ---
@@ -55,3 +60,8 @@ Amit nagyon erősen akarsz vagy amitől nagyon felhúzod magad, az gyakran egy s
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
 - [[testverfeltekenyseg|Testvérféltékenység]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[penz-es-szorongas|Pénz és szorongás]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]
+- [[uj-testver-erkezese|Új testvér érkezése]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

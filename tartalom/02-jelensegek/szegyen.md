@@ -20,6 +20,8 @@ kapcsolatok:
   - jo-szulo-nyomas
   - testkep-es-onkep
   - baratsag-es-kirekesztes
+  - penz-es-szorongas
+  - nehez-beszelgetesek
 kep: "kepek/szegyen.svg"
 allapot: vazlat
 ---
@@ -67,3 +69,5 @@ Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.
 - [[jo-szulo-nyomas|A „jó szülő” nyomása]]
 - [[testkep-es-onkep|Testkép és önkép]]
 - [[baratsag-es-kirekesztes|Barátság és kirekesztés]]
+- [[penz-es-szorongas|Pénz és szorongás]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]

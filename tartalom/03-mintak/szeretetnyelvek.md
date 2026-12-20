@@ -8,6 +8,7 @@ kapcsolatok:
   - bizalom
   - szerelem
   - kotodesi-stilusok
+  - kapcsolati-kommunikacio
 kep: "kepek/szeretetnyelvek.svg"
 allapot: ellenorzendo
 ---
@@ -38,3 +39,4 @@ Nem kell megfejteni a másikat egy tesztből. Elég megkérdezni.
 - [[bizalom|Bizalom és szeretet]]
 - [[szerelem|Szerelem]]
 - [[kotodesi-stilusok|Kötődési stílusok]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]

@@ -14,6 +14,7 @@ kapcsolatok:
 - koragi-kotodes
 - szomorusag
 - baratsag-es-kirekesztes
+- szakitas
 kep: "kepek/elutasitas.svg"
 allapot: vazlat
 ---
@@ -55,3 +56,4 @@ Nem kellesz mindenkinek, és ez nem jelenti, hogy értéktelen vagy. Attól, hog
 - [[koragi-kotodes]]
 - [[szomorusag]]
 - [[baratsag-es-kirekesztes|Barátság és kirekesztés]]
+- [[szakitas|Szakítás és veszteség]]

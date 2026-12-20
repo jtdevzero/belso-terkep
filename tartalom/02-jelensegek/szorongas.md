@@ -18,6 +18,9 @@ kapcsolatok:
   - hangulatingadozas
   - alvas-es-hangulat
   - iskolai-nyomas
+  - penz-es-szorongas
+  - valtozas-es-bizonytalansag
+  - esti-szorongas
 kep: "kepek/szorongas.svg"
 allapot: ellenorzendo
 ---
@@ -58,3 +61,6 @@ A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
 - [[alvas-es-hangulat|Alvás és hangulat]]
 - [[iskolai-nyomas|Iskolai nyomás]]
+- [[penz-es-szorongas|Pénz és szorongás]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]

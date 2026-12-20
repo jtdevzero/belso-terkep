@@ -10,6 +10,7 @@ kapcsolatok:
   - lampalaz
   - meglepetes
   - identitas
+  - kapcsolati-kommunikacio
 kep: "kepek/zavar.svg"
 allapot: vazlat
 ---
@@ -47,3 +48,4 @@ A kínos pillanat gyorsan elmúlik, és mások többnyire hamarabb elfelejtik, m
 - [[lampalaz|Lámpaláz]]
 - [[meglepetes|Meglepetés]]
 - [[identitas|Identitás keresése]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]

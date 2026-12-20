@@ -18,6 +18,7 @@ kapcsolatok:
   - elengedes
   - kibekules
   - szulo-valas-es-kapcsolat
+  - gyasz-gyerekkel
 kep: "kepek/bunt.svg"
 allapot: vazlat
 ---
@@ -63,3 +64,4 @@ A bűntudat hasznos, ha vezet valahová. Ha csak kínoz, keress kiutat vagy seg�
 - [[elengedes|Elengedés]]
 - [[kibekules|Konfliktus utáni kibékülés]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

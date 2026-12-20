@@ -16,6 +16,10 @@ kapcsolatok:
 - fuggetlenedes
 - testverfeltekenyseg
 - szulo-valas-es-kapcsolat
+- esti-szorongas
+- uj-testver-erkezese
+- nehez-beszelgetesek
+- gyasz-gyerekkel
 kep: "kepek/koragi-kotodes.svg"
 allapot: ellenorzendo
 ---
@@ -54,3 +58,7 @@ Hogy mit kaptál vagy mit nem, nem a te hibád. Hogy mit kezdesz vele felnőttk�
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
 - [[testverfeltekenyseg|Testvérféltékenység]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]
+- [[uj-testver-erkezese|Új testvér érkezése]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

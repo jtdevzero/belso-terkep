@@ -13,6 +13,7 @@ kapcsolatok:
   - nosztalgia
   - szuloi-kimerultseg
   - baratsag-es-kirekesztes
+  - szakitas
 kep: "kepek/magany.svg"
 allapot: vazlat
 ---
@@ -53,3 +54,4 @@ Ha magányos vagy, az nem azt jelenti, hogy veled van baj. Sok ember érzi ugyan
 - [[nosztalgia|Nosztalgia]]
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[baratsag-es-kirekesztes|Barátság és kirekesztés]]
+- [[szakitas|Szakítás és veszteség]]

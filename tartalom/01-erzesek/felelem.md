@@ -18,6 +18,9 @@ kapcsolatok:
   - tulterheltseg
   - konfliktuskerules
   - szulo-valas-es-kapcsolat
+  - penz-es-szorongas
+  - valtozas-es-bizonytalansag
+  - esti-szorongas
 kep: "kepek/felelem.svg"
 allapot: vazlat
 ---
@@ -63,3 +66,6 @@ A félelem nem azt jelenti, hogy nem vagy elég jó. Azt jelenti, hogy fontos va
 - [[tulterheltseg|Túlterheltség]]
 - [[konfliktuskerules|Konfliktuskerülés]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[penz-es-szorongas|Pénz és szorongás]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]

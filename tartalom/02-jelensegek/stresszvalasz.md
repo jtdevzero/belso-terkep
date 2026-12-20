@@ -18,6 +18,9 @@ kapcsolatok:
   - szuloi-kimerultseg
   - hangulatingadozas
   - alvas-es-hangulat
+  - penz-es-szorongas
+  - dackorszak-es-duh
+  - esti-szorongas
 kep: "kepek/stresszvalasz.svg"
 allapot: ellenorzendo
 ---
@@ -63,3 +66,6 @@ Nem vagy "gyenge", ha lefagysz, és nem vagy "rossz", ha kiabálsz. A tested vé
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
 - [[alvas-es-hangulat|Alvás és hangulat]]
+- [[penz-es-szorongas|Pénz és szorongás]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]

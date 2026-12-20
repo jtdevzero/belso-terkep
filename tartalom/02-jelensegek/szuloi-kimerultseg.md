@@ -14,6 +14,8 @@ kapcsolatok:
   - stresszvalasz
   - magany
   - szulo-valas-es-kapcsolat
+  - dackorszak-es-duh
+  - uj-testver-erkezese
 kep: "kepek/szuloi-kimerultseg.svg"
 allapot: ellenorzendo
 ---
@@ -50,3 +52,5 @@ Ha a szüleid fáradtnak, ingerlékenynek tűnnek, az ritkán rólad szól, és 
 - [[stresszvalasz]]
 - [[magany]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]
+- [[uj-testver-erkezese|Új testvér érkezése]]

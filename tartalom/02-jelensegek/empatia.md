@@ -12,6 +12,9 @@ kapcsolatok:
   - hala
   - kibekules
   - baratsag-es-kirekesztes
+  - kapcsolati-kommunikacio
+  - dackorszak-es-duh
+  - nehez-beszelgetesek
 kep: "kepek/empatia.svg"
 allapot: vazlat
 ---
@@ -51,3 +54,6 @@ Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia rés
 - [[hala|Hála]]
 - [[kibekules|Konfliktus utáni kibékülés]]
 - [[baratsag-es-kirekesztes|Barátság és kirekesztés]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]
+- [[nehez-beszelgetesek|Nehéz témák a gyerekkel]]

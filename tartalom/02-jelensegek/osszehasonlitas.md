@@ -16,6 +16,8 @@ kapcsolatok:
   - testkep-es-onkep
   - kepernyoido-es-figyelem
   - testverfeltekenyseg
+  - munka-es-onertek
+  - penz-es-szorongas
 kep: "kepek/osszehasonlitas.svg"
 allapot: ellenorzendo
 ---
@@ -59,3 +61,5 @@ Amit mások mutatnak, nem az egész élet. Ha egy fiók miatt rendszeresen rossz
 - [[testkep-es-onkep|Testkép és önkép]]
 - [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
 - [[testverfeltekenyseg|Testvérféltékenység]]
+- [[munka-es-onertek|Munka és önértékelés]]
+- [[penz-es-szorongas|Pénz és szorongás]]

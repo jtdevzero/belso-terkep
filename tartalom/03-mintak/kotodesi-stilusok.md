@@ -11,6 +11,7 @@ kapcsolatok:
   - sema
   - szeretetnyelvek
   - szulo-valas-es-kapcsolat
+  - szakitas
 kep: "kepek/kotodesi-stilusok.svg"
 allapot: ellenorzendo
 ---
@@ -44,3 +45,4 @@ A kötődési stílusod nem a sorsod. A kapcsolataid és a munkád által válto
 - [[sema|Sémák]]
 - [[szeretetnyelvek|Szeretetnyelvek]]
 - [[szulo-valas-es-kapcsolat|Válás és a gyerek]]
+- [[szakitas|Szakítás és veszteség]]

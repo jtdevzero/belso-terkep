@@ -18,6 +18,8 @@ kapcsolatok:
   - hangulatingadozas
   - alvas-es-hangulat
   - vesztes-beletorodes
+  - szakitas
+  - gyasz-gyerekkel
 kep: "kepek/szomorusag.svg"
 allapot: vazlat
 ---
@@ -63,3 +65,5 @@ A szomorúság nem gyengeség és nem hiba. Néha a legőszintébb reakció arra
 - [[hangulatingadozas|Hangulatingadozás kamaszkorban]]
 - [[alvas-es-hangulat|Alvás és hangulat]]
 - [[vesztes-beletorodes|Veszteség és kudarc]]
+- [[szakitas|Szakítás és veszteség]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]

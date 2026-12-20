@@ -16,6 +16,9 @@ kapcsolatok:
   - szuloi-kimerultseg
   - fuggetlenedes
   - baratsag-es-kirekesztes
+  - szakitas
+  - kapcsolati-kommunikacio
+  - dackorszak-es-duh
 kep: "kepek/hatarok.svg"
 allapot: vazlat
 ---
@@ -54,3 +57,6 @@ A határ nem önzés. A tiszteletteljes nem a kapcsolat része.
 - [[szuloi-kimerultseg|Szülői kimerültség]]
 - [[fuggetlenedes|Függetlenedés és kapaszkodás]]
 - [[baratsag-es-kirekesztes|Barátság és kirekesztés]]
+- [[szakitas|Szakítás és veszteség]]
+- [[kapcsolati-kommunikacio|Én-üzenet és meghallgatás]]
+- [[dackorszak-es-duh|Dackorszak és dühkitörés]]

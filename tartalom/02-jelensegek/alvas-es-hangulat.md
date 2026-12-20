@@ -12,6 +12,7 @@ kapcsolatok:
   - idegrendszer
   - megallas
   - szomorusag
+  - esti-szorongas
 kep: "kepek/alvas-es-hangulat.svg"
 allapot: ellenorzendo
 ---
@@ -57,3 +58,4 @@ A rossz kedved nem mindig „veled van a baj”: néha csak kevés az alvás. Pr
 - [[idegrendszer|Az idegrendszer]]
 - [[megallas|Megállás]]
 - [[szomorusag|Szomorúság]]
+- [[esti-szorongas|Lefekvés és esti félelmek]]

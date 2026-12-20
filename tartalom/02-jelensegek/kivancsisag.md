@@ -11,6 +11,7 @@ kapcsolatok:
   - csodalat
   - identitas
   - kepernyoido-es-figyelem
+  - valtozas-es-bizonytalansag
 kep: "kepek/kivancsisag.svg"
 allapot: vazlat
 ---
@@ -49,3 +50,4 @@ A kíváncsiság nem időpazarlás. Az új irányok többnyire innen indulnak.
 - [[csodalat|Csodálat]]
 - [[identitas|Identitás keresése]]
 - [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
+- [[valtozas-es-bizonytalansag|Változás és bizonytalanság]]

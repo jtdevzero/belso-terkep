@@ -13,6 +13,7 @@ kapcsolatok:
   - tulterheltseg
   - iskolai-nyomas
   - kepernyoido-es-figyelem
+  - munka-es-onertek
 kep: "kepek/halogatas.svg"
 allapot: vazlat
 ---
@@ -48,3 +49,4 @@ A halogatás nem a jellemed hibája. A feladat körüli érzés a valódi probl�
 - [[tulterheltseg|Túlterheltség]]
 - [[iskolai-nyomas|Iskolai nyomás]]
 - [[kepernyoido-es-figyelem|Képernyőidő és figyelem]]
+- [[munka-es-onertek|Munka és önértékelés]]

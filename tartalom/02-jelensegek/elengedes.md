@@ -14,6 +14,9 @@ kapcsolatok:
   - bunt
   - remeny
   - vesztes-beletorodes
+  - szakitas
+  - uj-testver-erkezese
+  - gyasz-gyerekkel
 kep: "kepek/elengedes.svg"
 allapot: ellenorzendo
 ---
@@ -55,3 +58,6 @@ Elengedni nem gyengeség. Lehet lassan, részekben is. Ha valami nagyon nyomaszt
 - [[bunt]]
 - [[remeny]]
 - [[vesztes-beletorodes|Veszteség és kudarc]]
+- [[szakitas|Szakítás és veszteség]]
+- [[uj-testver-erkezese|Új testvér érkezése]]
+- [[gyasz-gyerekkel|Gyász a gyerek szemével]]
