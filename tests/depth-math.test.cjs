@@ -37,3 +37,17 @@ assert.equal(sculptures.size,32,'every theme/depth combination has a distinct 3D
 for(let i=0;i<4;i++){const c=S.journeyCamera(i*S.STEP-S.DIST);assert.ok(Math.abs(c.x)<1e-8&&Math.abs(c.y)<1e-8&&Math.abs(c.zoom-1)<1e-8);}
 assert.ok(S.journeyCamera(.5*S.STEP-S.DIST).zoom<1,'mid-journey camera pulls back');
 console.log('PASS: 32 sculptural environments, normals, camera endpoints');
+
+
+global.window={};require('../docs/data.js');
+const works=new Set(),seeds=new Set();
+for(const n of window.TERKEP.nodes){
+ const layer=['erzes','jelenseg','minta','gyoker'].indexOf(n.reteg),mesh=S.conceptMesh(n.id,layer,16);
+ assert.equal(mesh.length,256);
+ assert.ok(mesh.every(f=>[f.a,f.b,f.c].every(p=>[p.x,p.y,p.z].every(Number.isFinite))&&f.light>=.219&&f.light<=1.001));
+ works.add(JSON.stringify(mesh));seeds.add(S.conceptSeed(n.id));assert.ok(S.conceptMesh(n.id,layer,10).length<mesh.length);
+}
+assert.equal(works.size,window.TERKEP.nodes.length);assert.equal(seeds.size,works.size);
+assert.ok(S.sculptureGeometry('orbit',0,24,6).length<S.sculptureGeometry('orbit',0).length);
+for(const t of window.TERKEP.temak)assert.ok(t.seta.length>1&&t.seta.every(id=>window.TERKEP.nodes.some(n=>n.id===id)));
+console.log('PASS: unique concept exhibits, adaptive geometry and all curated walks');
