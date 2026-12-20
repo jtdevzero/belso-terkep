@@ -24,3 +24,16 @@ for(const [id,w] of Object.entries(S.WORLDS)){
 assert.equal(signatures.size,8,'all environments must have unique geometry');
 const a={x:1,y:2,z:3},b={x:3,y:4,z:9};assert.deepEqual(S.curve(a,b,0),a);assert.deepEqual(S.curve(a,b,1),b);assert.notDeepEqual(S.curve(a,b,.5),{x:2,y:3,z:6});
 console.log('PASS: 8 distinct worlds, 96 layout configurations, curved links');
+
+
+const sculptures=new Set();
+for(const [id,w] of Object.entries(S.WORLDS))for(let layer=0;layer<4;layer++){
+ const mesh=S.sculptureGeometry(w.pattern,layer);
+ assert.equal(mesh.length,1536);
+ assert.ok(mesh.every(f=>[f.a,f.b,f.c].every(p=>[p.x,p.y,p.z].every(Number.isFinite))&&f.light>=.199&&f.light<=1.001));
+ sculptures.add(JSON.stringify(mesh.slice(0,20)));
+}
+assert.equal(sculptures.size,32,'every theme/depth combination has a distinct 3D sculpture');
+for(let i=0;i<4;i++){const c=S.journeyCamera(i*S.STEP-S.DIST);assert.ok(Math.abs(c.x)<1e-8&&Math.abs(c.y)<1e-8&&Math.abs(c.zoom-1)<1e-8);}
+assert.ok(S.journeyCamera(.5*S.STEP-S.DIST).zoom<1,'mid-journey camera pulls back');
+console.log('PASS: 32 sculptural environments, normals, camera endpoints');
