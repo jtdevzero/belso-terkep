@@ -21,9 +21,9 @@ for(const [id,w] of Object.entries(S.WORLDS)){
   for(const n of S.positions(items,layer,width,height,cols,id)){const p=S.project(n,camera,width,height);assert.ok(p&&p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height);}
  }
 }
-assert.equal(signatures.size,8,'all environments must have unique geometry');
+assert.equal(signatures.size,Object.keys(S.WORLDS).length,'all environments must have unique geometry');
 const a={x:1,y:2,z:3},b={x:3,y:4,z:9};assert.deepEqual(S.curve(a,b,0),a);assert.deepEqual(S.curve(a,b,1),b);assert.notDeepEqual(S.curve(a,b,.5),{x:2,y:3,z:6});
-console.log('PASS: 8 distinct worlds, 96 layout configurations, curved links');
+console.log('PASS: all distinct worlds, layout configurations and curved links');
 
 
 const sculptures=new Set();
@@ -33,10 +33,10 @@ for(const [id,w] of Object.entries(S.WORLDS))for(let layer=0;layer<4;layer++){
  assert.ok(mesh.every(f=>[f.a,f.b,f.c].every(p=>[p.x,p.y,p.z].every(Number.isFinite))&&f.light>=.199&&f.light<=1.001));
  sculptures.add(JSON.stringify(mesh.slice(0,20)));
 }
-assert.equal(sculptures.size,32,'every theme/depth combination has a distinct 3D sculpture');
+assert.equal(sculptures.size,Object.keys(S.WORLDS).length*4,'every theme/depth combination has a distinct 3D sculpture');
 for(let i=0;i<4;i++){const c=S.journeyCamera(i*S.STEP-S.DIST);assert.ok(Math.abs(c.x)<1e-8&&Math.abs(c.y)<1e-8&&Math.abs(c.zoom-1)<1e-8);}
 assert.ok(S.journeyCamera(.5*S.STEP-S.DIST).zoom<1,'mid-journey camera pulls back');
-console.log('PASS: 32 sculptural environments, normals, camera endpoints');
+console.log('PASS: all sculptural environments, normals, camera endpoints');
 
 
 global.window={};require('../docs/data.js');
@@ -49,11 +49,11 @@ for(const n of window.TERKEP.nodes){
 }
 assert.equal(works.size,window.TERKEP.nodes.length);assert.equal(seeds.size,works.size);
 assert.ok(S.sculptureGeometry('orbit',0,24,6).length<S.sculptureGeometry('orbit',0).length);
-for(const t of window.TERKEP.temak)assert.ok(t.seta.length>1&&t.seta.every(id=>window.TERKEP.nodes.some(n=>n.id===id)));
+for(const t of window.TERKEP.temak)assert.ok(S.WORLDS[t.id]&&t.seta.length>1&&t.seta.every(id=>window.TERKEP.nodes.some(n=>n.id===id)));
 console.log('PASS: unique concept exhibits, adaptive geometry and all curated walks');
 
 const L=require('../docs/living-psychology.js'),ids=new Set(window.TERKEP.nodes.map(n=>n.id));
-assert.equal(Object.keys(L.MODELS).length,7);
+assert.equal(Object.keys(L.MODELS).length,window.TERKEP.temak.length);
 for(const [id,m] of Object.entries(L.MODELS)){
  assert.ok(S.WORLDS[id]&&m.options.length===2&&m.stages.length===3);
  for(const step of m.stages)assert.ok(ids.has(step.id)&&step.texts.length===2&&step.texts.every(t=>t.length>10));
@@ -62,7 +62,7 @@ assert.deepEqual(L.cleanRoute(['bizalom','bizalom','unknown','duh',null],ids),['
 assert.equal(L.cleanRoute([...ids],ids).length,8);
 assert.deepEqual(L.cleanRoute(null,ids),[]);
 for(let layer=0;layer<4;layer++){const c=S.materialShade([.4,.6,.8],layer,{x:0,y:0,z:0},{x:1,y:0,z:0},{x:0,y:1,z:0});assert.ok(c.every(v=>Number.isFinite(v)&&v>=0&&v<=1));}
-console.log('PASS: seven teaching models, 42 stage/variant explanations, valid concept references, route safeguards and four material families');
+console.log('PASS: all teaching models and stage/variant explanations, valid concept references, route safeguards and four material families');
 
 const A=require('../docs/atlas-nexus.js'),G=window.TERKEP,points=A.layout(G.nodes),edgeSet=new Set(G.edges.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
 assert.equal(points.length,G.nodes.length);assert.equal(new Set(points.map(p=>p.id)).size,G.nodes.length);
