@@ -14,7 +14,7 @@ python3 build.py        # tartalom/ -> docs/terkep.json + docs/data.js
 open docs/index.html     # vagy bármilyen statikus szerverrel
 ```
 
-A `build.py` hibával áll le, ha törött kapcsolat, árva csomópont vagy ismeretlen check-in hivatkozás van.
+A `build.py` hibával áll le, ha törött kapcsolat, árva csomópont, ismeretlen check-in hivatkozás, ismeretlen szakaszcím, hibás színkód, hiányos gyerekszakasz (Mondat/Mese/Együtt) vagy dupla id van. A kimenet determinisztikus; a `build-check` CI munkafolyamat hibázik, ha a `docs/data.js` vagy `docs/terkep.json` elmarad a jegyzetektől (futtasd a buildet commit előtt).
 
 ## Napi kártya
 
