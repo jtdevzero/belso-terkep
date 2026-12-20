@@ -271,6 +271,35 @@ body.depth-view .panel.open{visibility:visible}
 #dive-world-caption{z-index:3;letter-spacing:.035em;background:#07121cdd}
 @media(max-width:700px){#dive-scene{border-radius:18px}#dive-rail:before{background:linear-gradient(to right,var(--world-accent) 0%,var(--world-accent) var(--journey-progress),#365062 var(--journey-progress),#365062 100%)}}
 
+/* Immersive 6.0 – individually inspectable exhibits and guided galleries. */
+#dive-quality{position:absolute;top:10px;right:12px;z-index:4;border:1px solid #728da455;background:#07121cdd;color:#d9e8f4;border-radius:20px;padding:4px 8px;font:500 11px var(--sans);min-height:27px}
+#dive-scene[data-renderer=flat] #dive-quality{display:none}
+#dive-scene .depth-node{opacity:var(--label-settle,1)}
+#dive-scene[data-focus]:not([data-focus=""]) .depth-node:not([data-focus=true]){opacity:.42}
+#dive-scene .depth-node[data-focus=true],#dive-scene .depth-node:focus-visible,#dive-scene .depth-node:hover{opacity:1}
+#dive-tour{color:var(--world-accent);background:#102333;border-color:color-mix(in srgb,var(--world-accent) 45%,#344b5e)}
+#detail .hero.exhibit-source{width:100%;margin:12px 0;border-radius:12px}
+#detail .concept-exhibit{margin:12px 0 16px;border:1px solid #55748a55;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--exhibit-color) 20%,#071421),#070f1c 76%);color:#e5f1f8;border-radius:16px;overflow:hidden;padding:10px}
+#detail .concept-exhibit canvas{display:block;width:100%;height:128px}
+#detail .concept-exhibit figcaption{font:500 11px var(--sans);color:#b0c9d9;text-align:center;padding:0 6px 6px}
+#detail .concept-exhibit nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:relative;padding-top:12px}
+#detail .concept-exhibit nav:before{content:"";position:absolute;left:16%;right:16%;top:5px;border-top:1px solid #577487;pointer-events:none}
+#detail .concept-exhibit nav button{min-width:0;min-height:44px;font:500 11px/1.2 var(--sans);color:#e6f4f9;background:#152838;border:1px solid #577487;border-radius:10px;position:relative;padding:5px;overflow-wrap:anywhere;cursor:pointer}
+#detail .concept-exhibit nav button:before{content:"";position:absolute;top:-8px;left:50%;height:7px;border-left:1px solid #577487}
+#detail .concept-exhibit nav button:hover,#detail .concept-exhibit nav button:focus-visible{border-color:var(--exhibit-color)}
+#detail .exhibit-tour{border:1px solid var(--line);border-radius:14px;padding:10px;margin:12px 0;background:var(--card)}
+#detail .exhibit-tour p{font-size:12px}
+#detail .exhibit-tour .tour-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--ink)}
+#detail .exhibit-tour .tour-steps{display:flex;gap:5px;margin:10px 0}
+#detail .exhibit-tour .tour-steps button{flex:1;min-width:0;height:27px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--bg3);cursor:pointer}
+#detail .exhibit-tour .tour-steps button[aria-current=step]{background:var(--sapphire);color:#fff;border-color:var(--sapphire)}
+#detail .exhibit-tour .tour-controls{display:flex;gap:6px;margin-top:8px}
+#detail .exhibit-tour .tour-controls button{flex:1;min-height:38px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--card);cursor:pointer;font:600 12px var(--sans)}
+#detail .exhibit-tour .tour-controls button:disabled{opacity:.4;cursor:default}
+body.depth-view #walk:not([hidden]){display:none}
+@media(max-width:700px){#dive-quality{top:5px;right:6px;font-size:10px;padding:3px 4px;min-height:23px}#dive-nav button{padding:0 8px;font-size:11px}#detail .concept-exhibit canvas{height:110px}}
+@media(prefers-reduced-motion:reduce){#detail{transition:none!important}}
+
 .today{position:fixed;left:16px;top:84px;z-index:4;border:1px solid var(--gold);background:#fffdf5;color:#5b4306;font:600 12.5px var(--sans);padding:0 12px;min-height:36px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(184,134,11,.15)}.today[hidden]{display:none}
 @media (max-width:700px){.today{display:none}}
 .t-night .today{background:#2a2440;color:#fde68a;border-color:#b8860b}
@@ -295,9 +324,9 @@ body.depth-view .two .a{background:var(--bg3)}body.depth-view .two .t{background
   <main id="dive-main">
    <div id="dive-head"><div id="dive-kicker"></div><h2 id="dive-title"></h2><select id="dive-world-pick" aria-label="Téma és térvilág"></select></div>
    <p id="dive-desc"></p>
-   <div id="dive-scene" data-renderer="flat"><canvas id="depth-gl" aria-hidden="true"></canvas><span id="dive-world-caption"></span><div id="dive-grid" aria-label="A réteg fogalmai"></div></div>
+   <div id="dive-scene" data-renderer="flat"><canvas id="depth-gl" aria-hidden="true"></canvas><span id="dive-world-caption"></span><select id="dive-quality" aria-label="Grafikai minőség"><option value="auto">Automata</option><option value="full">Részletes</option><option value="eco">Takarékos</option></select><div id="dive-grid" aria-label="A réteg fogalmai"></div></div>
    <div id="dive-pages"><button id="dive-p-prev" type="button">‹ Előző</button><span id="dive-count"></span><button id="dive-p-next" type="button">Következő ›</button></div>
-   <div id="dive-nav"><button id="dive-up" type="button">↑ Felszín felé</button><span id="dive-hint">Görgess a mélyebb réteghez</span><button id="dive-down" type="button">Mélyebbre ↓</button></div>
+   <div id="dive-nav"><button id="dive-up" type="button">↑ Felszín felé</button><button id="dive-tour" type="button">Vezetett séta</button><button id="dive-down" type="button">Mélyebbre ↓</button></div>
   </main>
  </div>
  <div id="dive-spacer" aria-hidden="true"></div>
@@ -362,7 +391,7 @@ body.depth-view .two .a{background:var(--bg3)}body.depth-view .two .t{background
 </aside>
 
 <script src="data.js"></script>
-<script src="depth-3d.js?v=5"></script>
+<script src="depth-3d.js?v=6"></script>
 <script>
 (function(){
 const D = window.TERKEP;
@@ -562,15 +591,16 @@ function kidBody(n){ const g=n.gy; const e=t=>t.replace(/</g,'&lt;');
   return `<div class="kid"><p class="mese">${e(g.mese)}</p><div class="egy"><b>Csináljuk együtt</b>${e(g.egyutt)}</div></div>`; }
 function adultBody(n){ return `${sec('Mi ez?',n.mi,1)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd,1)}${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}${n.gy?sec('Gyerekeknek',n.gy.mondat+' '+n.gy.mese):''}`; }
 function openNode(id){
-  const n=N[id]; sel=id; syncDepthNode(id); closeCheck(); lp.classList.remove('open');
-  det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
+  const n=N[id]; sel=id; syncDepthNode(id); closeCheck(); stopExhibit(); lp.classList.remove('open');
+  det.innerHTML=`${n.kep&&(!depthMode||kid)?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
     <span class="tag"><span class="dot" style="color:${n.szin};background:${n.szin}"></span>${RETEG[n.reteg]}</span>
     <h2>${n.cim}</h2><div class="quote">${kid&&n.gy?n.gy.mondat:n.megfogo}</div>
-    ${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}${!kid&&GYAK[n.id]?GYAK[n.id].html:''}
+    ${!kid&&depthMode?tourMarkup(id)+exhibitMarkup(n)+(n.kep?`<img class="hero exhibit-source" src="${n.kep}" alt="${n.cim}">`:""):""}${kid&&n.gy?kidBody(n):adultBody(n)}${!kid&&n.id==='kontroll'?kontrollTool():''}${!kid&&GYAK[n.id]?GYAK[n.id].html:''}
     ${kid?'':'<div class="cardrow"><button class="sbtn cardb" id="cardb">Megosztható kártya (kép)</button><select id="cardfmt" aria-label="Kártya formátuma"><option value="post">Poszt 4:5</option><option value="sq">Négyzet</option><option value="story">Sztori 9:16</option></select></div>'}${deeperLinks(n)}<h3>${kid?'Ide is elmehettek':'Hová vezet tovább?'}</h3><div class="chips">${n.kapcsolatok.filter(x=>!kid||N[x].gy).map(chip).join('')}</div>
     <div class="note" style="${kid?'display:none':''}">Ez általános tájékoztatás, nem diagnózis. Ha egy állapot tartós, vagy akadályoz a mindennapokban, érdemes szakemberhez fordulni.</div>`;
   const cb=document.getElementById('cardb'); if(cb) cb.onclick=()=>makeCard(n,document.getElementById('cardfmt').value); initKontroll(); if(!kid&&GYAK[id]) GYAK[id].init(); det.scrollTop=0; det.classList.add('open'); det.setAttribute('role','dialog'); det.setAttribute('aria-label',n.cim);
   document.getElementById('xd').onclick=closeDetail;
+  if(depthMode&&!kid){if(spatial)spatial.setFocus(id);startExhibit(n);bindTour(id);}
   det.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openNode(b.dataset.go));
   const wide=vw>700; const offx = wide? 210/cam.s : 0, offy = wide?0: vh*.2;
   target={x:n.x+offx, y:n.y+offy/ Math.max(cam.s,.6), s:Math.max(cam.s,port?.7:Math.min(1.25,homeScale()*1.9))};
@@ -662,7 +692,7 @@ function makeCard(n,fmt){ const W=1080,H={post:1350,sq:1080,story:1920}[fmt]||13
   cv2.toBlob(async b=>{ const f=new File([b],n.id+'-kartya-'+(fmt||'post')+'.png',{type:'image/png'});
     try{ if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:n.cim}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
     const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },'image/png'); }
-function closeDetail(){ det.classList.remove('open'); sel=null; if(history.replaceState) history.replaceState(null,'',location.pathname+location.search); if(!hasW) fit(true); }
+function closeDetail(){ stopExhibit(); if(spatial)spatial.setFocus(null); det.classList.remove('open'); sel=null; if(history.replaceState) history.replaceState(null,'',location.pathname+location.search); if(!hasW) fit(true); }
 
 // --- check-in ---
 const chk=document.getElementById('check'), cats=document.getElementById('cats'), res=document.getElementById('res');
@@ -708,16 +738,18 @@ document.getElementById('blist').onclick=()=>{ closeDetail(); closeCheck(); tp.c
 const tp=document.getElementById('temap'), tl=document.getElementById('tlist'); let tema=null;
 function renderTemak(){ tl.innerHTML=(D.temak||[]).map(t=>`<button class="to ${t.id===tema?'on':''}" data-t="${t.id}" aria-pressed="${t.id===tema}"><i style="background:${t.szin}"></i><div><b>${t.cim}</b><span>${t.leiras} (${t.csomopontok.length} csillag)</span></div></button>`).join('');
   tl.querySelectorAll('.to').forEach(b=>b.onclick=()=>setTema(b.dataset.t===tema?null:b.dataset.t)); }
-function setTema(id){ tema=id; closeDetail(); cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; hasW=false; renderRes();
+function setTema(id){ if(walk&&walk.t.id!==id)endWalk(); tema=id; closeDetail(); cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; hasW=false; renderRes();
   if(id){ const t=D.temak.find(x=>x.id===id); t.csomopontok.forEach(c=>weights[c]=1); hasW=true; fit(true); }
   else fit(true); renderTemak(); renderWalkBtn(); depthPage=0; renderDepth(); }
 let walk=null;
-function renderWalkBtn(){ const w=document.getElementById('twalk'); const t=tema&&D.temak.find(x=>x.id===tema); w.innerHTML=t&&t.seta?`<button class="sbtn" id="sgo">Séta indítása (${t.seta.length} állomás)</button>`:''; const g=document.getElementById('sgo'); if(g) g.onclick=()=>{ walk={t,i:0}; tp.classList.remove('open'); stepWalk(0); }; }
+function endWalk(){walk=null;document.getElementById('walk').hidden=true;if(det.classList.contains('open'))det.querySelector('.exhibit-tour')?.remove();}
+function startWalk(t){if(!t||!Array.isArray(t.seta)||!t.seta.length)return;walk={t,i:0};tp.classList.remove('open');stepWalk(0);}
+function renderWalkBtn(){ const w=document.getElementById('twalk'); const t=tema&&D.temak.find(x=>x.id===tema); w.innerHTML=t&&t.seta?`<button class="sbtn" id="sgo">Séta indítása (${t.seta.length} állomás)</button>`:''; const g=document.getElementById('sgo'); if(g) g.onclick=()=>startWalk(t); }
 function stepWalk(d){ if(!walk) return; walk.i=Math.min(Math.max(walk.i+d,0),walk.t.seta.length-1); const id=walk.t.seta[walk.i]; openNode(id);
   document.getElementById('walk').hidden=false; document.getElementById('wtxt').textContent=`${walk.t.cim}: ${walk.i+1}/${walk.t.seta.length}`;
   document.getElementById('wprev').disabled=walk.i===0; document.getElementById('wnext').disabled=walk.i===walk.t.seta.length-1; }
 document.getElementById('wprev').onclick=()=>stepWalk(-1); document.getElementById('wnext').onclick=()=>stepWalk(1);
-document.getElementById('wx').onclick=()=>{ walk=null; document.getElementById('walk').hidden=true; };
+document.getElementById('wx').onclick=endWalk;
 renderTemak();
 document.getElementById('btema').onclick=()=>{ closeDetail(); closeCheck(); lp.classList.remove('open'); tp.classList.toggle('open'); };
 document.getElementById('xtema').onclick=()=>tp.classList.remove('open');
@@ -796,6 +828,17 @@ function goDepth(i,smooth,keepPage=false){
  if(!depthMode)return; i=Math.min(3,Math.max(0,i));if(!keepPage)depthPage=0;depthIndex=i;renderDepth();
  const animated=smooth&&!reduced.matches&&Math.abs(dive.scrollTop-i*dive.clientHeight)>2;requestedDepth=animated?i:null;if(!animated)stage.style.setProperty("--journey-progress",(i/3*100)+"%");if(spatial&&!animated)spatial.setDepth(i,true);dive.scrollTo({top:i*dive.clientHeight,behavior:animated?'smooth':'instant'});
 }
+// Visual object + real, clickable graph connections: no inferred causal links.
+let exhibitCleanup=null;
+function stopExhibit(){if(exhibitCleanup){exhibitCleanup();exhibitCleanup=null;}}
+function exhibitMarkup(n){const related=n.kapcsolatok.filter(id=>N[id]).slice(0,3);
+ return '<figure class="concept-exhibit" style="--exhibit-color:'+n.szin+'"><canvas id="concept-art" aria-hidden="true"></canvas><figcaption>Absztrakt térbeli forma · kapcsolódó fogalmak</figcaption><nav aria-label="A fogalom közvetlen kapcsolatai">'+related.map(id=>'<button type="button" data-go="'+escH(id)+'">'+escH(N[id].cim)+'</button>').join('')+'</nav></figure>';
+}
+function startExhibit(n){const c=document.getElementById('concept-art');if(c&&window.DepthScene)exhibitCleanup=window.DepthScene.drawExhibit(c,n.id,DEPTHS.findIndex(d=>d.id===n.reteg),n.szin);}
+function tourMarkup(id){if(!walk||walk.t.seta[walk.i]!==id)return '';
+ const {t,i}=walk;return '<section class="exhibit-tour" aria-label="Vezetett séta"><div class="tour-head"><span>'+escH(t.cim)+'</span><span>'+ (i+1)+' / '+t.seta.length+'</span></div><div class="tour-steps">'+t.seta.map((id,k)=>'<button type="button" data-tour-step="'+k+'" '+(k===i?'aria-current="step"':'')+' aria-label="'+escH(N[id].cim)+'">'+(k+1)+'</button>').join('')+'</div><p>Tematikus felfedezőút, nem ok-okozati sorrend.</p><div class="tour-controls"><button id="tour-prev" '+(i===0?'disabled':'')+'>Előző</button><button id="tour-next" '+(i===t.seta.length-1?'disabled':'')+'>Következő</button><button id="tour-end">Befejezés</button></div></section>';
+}
+function bindTour(id){if(!walk||walk.t.seta[walk.i]!==id)return;det.querySelectorAll('[data-tour-step]').forEach(b=>b.onclick=()=>stepWalk(+b.dataset.tourStep-walk.i));const prev=document.getElementById('tour-prev'),next=document.getElementById('tour-next'),end=document.getElementById('tour-end');if(prev)prev.onclick=()=>stepWalk(-1);if(next)next.onclick=()=>stepWalk(1);if(end)end.onclick=endWalk;}
 function syncDepthNode(id){
  if(!depthMode)return;
  const idx=DEPTHS.findIndex(d=>d.id===N[id].reteg);if(idx<0)return;
@@ -819,7 +862,7 @@ document.getElementById('dive-p-prev').onclick=()=>{depthPage--;renderDepth();};
 document.getElementById('dive-p-next').onclick=()=>{depthPage++;renderDepth();};
 function setDepthMode(on,persist=true){
  depthMode=!!on&&!kid;document.body.classList.toggle('depth-view',depthMode);viewBtn.textContent=depthMode?'Csillagtérkép':'Mélység';viewBtn.setAttribute('aria-pressed',String(depthMode));if(spatial)spatial.setVisible(depthMode);
- if(depthMode){goDepth(depthIndex,false,true);if(sel)syncDepthNode(sel);}else{if(sel){const id=sel;openNode(id);}else fit(false);}
+ if(depthMode){goDepth(depthIndex,false,true);if(sel)openNode(sel);}else{if(spatial)spatial.setFocus(null);if(sel){const id=sel;openNode(id);}else fit(false);}
  if(persist)try{localStorage.setItem('bt_view',depthMode?'depth':'map');}catch(e){}
 }
 viewBtn.onclick=()=>{if(kid){bk.click();}setDepthMode(!depthMode);};
@@ -830,14 +873,20 @@ function deeperLinks(n){
  if(!deeper.length)return '';
  return '<div class="depth-related"><h3>Mélyebb kapcsolatok</h3><p>Lehetséges összefüggések, nem szükségszerű okok. Válassz egy fogalmat a folytatáshoz.</p><div class="chips">'+deeper.map(chip).join('')+'</div></div>';
 }
+const qualityPick=document.getElementById('dive-quality');let savedQuality='auto';try{savedQuality=localStorage.getItem('bt_quality')||'auto';}catch(e){}
+qualityPick.value=['auto','full','eco'].includes(savedQuality)?savedQuality:'auto';
+if(spatial)spatial.setQuality(qualityPick.value);
+qualityPick.onchange=()=>{if(spatial)spatial.setQuality(qualityPick.value);try{localStorage.setItem('bt_quality',qualityPick.value);}catch(e){}};
+document.getElementById('dive-tour').onclick=()=>{const t=tema&&D.temak.find(x=>x.id===tema);if(t&&t.seta){if(walk&&walk.t.id===t.id)stepWalk(0);else startWalk(t);}else{closeDetail();closeCheck();lp.classList.remove('open');tp.classList.add('open');}};
 let initialDepth=true;try{initialDepth=localStorage.getItem('bt_view')!=='map'&&!new URLSearchParams(location.search).has('stilus');}catch(e){}
 setDepthMode(initialDepth,false);
 
 const h=location.hash.slice(1); if(h&&N[h]) openNode(h);
 requestAnimationFrame(draw);
-window.__terkep={cam,N,openNode,depth:{get renderer(){return spatial?spatial.mode():'flat';},get current(){return depthIndex;},get world(){return stage.dataset.world;},get flying(){return spatial?spatial.flying:false;},get cameraDepth(){return spatial?spatial.cameraDepth:depthIndex;},get sceneStats(){return spatial?spatial.sceneStats:null;}}};
+window.__terkep={cam,N,openNode,depth:{get renderer(){return spatial?spatial.mode():'flat';},get current(){return depthIndex;},get world(){return stage.dataset.world;},get flying(){return spatial?spatial.flying:false;},get cameraDepth(){return spatial?spatial.cameraDepth:depthIndex;},get sceneStats(){return spatial?spatial.sceneStats:null;},get focus(){return spatial?spatial.focus:null;},get focusAmount(){return spatial?spatial.focusAmount:0;}}};
 })();
 </script>
 </body>
 </html>
+
 
