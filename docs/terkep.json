@@ -70,6 +70,7 @@
     "zavar",
     "varakozas",
     "perfekcionizmus",
+    "stresszvalasz",
     "idegrendszer",
     "kontroll",
     "alapszuksegletek"
@@ -164,11 +165,11 @@
     "csodalat",
     "magabiztossag",
     "asszertivitas",
+    "hovatartozas",
     "sebezhetoseg",
     "alapszuksegletek",
-    "hovatartozas",
-    "koragi-kotodes",
-    "magany"
+    "magany",
+    "koragi-kotodes"
    ],
    "kep": "kepek/bizalom.svg",
    "allapot": "vazlat",
@@ -205,9 +206,10 @@
     "hatarok",
     "megvetes",
     "asszertivitas",
+    "stresszvalasz",
+    "idegrendszer",
     "meglepetes",
-    "erzelmi-tanulas",
-    "idegrendszer"
+    "erzelmi-tanulas"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -247,18 +249,19 @@
     "zavar",
     "tulterheltseg",
     "konfliktuskerules",
-    "koragi-kotodes",
-    "felteketenyseg",
-    "alapszuksegletek",
-    "irigyseg",
-    "kontroll",
     "sebezhetoseg",
-    "meglepetes",
-    "idegrendszer",
+    "irigyseg",
     "bizalom",
     "duh",
+    "idegrendszer",
+    "meglepetes",
+    "bosszu",
+    "kontroll",
     "bunt",
-    "bosszu"
+    "alapszuksegletek",
+    "felteketenyseg",
+    "stresszvalasz",
+    "koragi-kotodes"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -371,8 +374,8 @@
     "empatia",
     "csalodas",
     "nosztalgia",
-    "irigyseg",
-    "erzelmi-tanulas"
+    "erzelmi-tanulas",
+    "irigyseg"
    ],
    "kep": "kepek/szomorusag.svg",
    "allapot": "vazlat",
@@ -482,7 +485,7 @@
    "tedd": "Írd le, mi sérült. Kérdezd meg: mit szeretnék igazán, jóvátételt, elismerést vagy véget? Ez általában más, mint a bosszú.",
    "szulo": "A gyerek bosszúját ('visszaütök') csillapítsd azzal, hogy elismered a sérelmet, mielőtt megoldást keresel.",
    "tini": "A bosszú gondolata normális. A tett a probléma, a vágy nem.",
-   "x": 1585,
+   "x": 1537,
    "y": 549,
    "r": 14,
    "x2": 1030,
@@ -518,10 +521,10 @@
     "mese": "Mazsola, a kis mókus, véletlenül letörte barátja homokvárát. A gyomra összeszorult. Elmondta: Sajnálom! Segítek újraépíteni. A bűntudat jó, ha jóvátételhez vezet, és nem kell szégyellned magad érte.",
     "egyutt": "Beszéljétek meg: mit lehet tenni, ha valakit megbántottunk? Játsszátok el a bocsánatkérést és a jóvátételt."
    },
-   "x": 1817,
-   "y": 396,
+   "x": 1835,
+   "y": 539,
    "r": 14,
-   "x2": 550,
+   "x2": 770,
    "y2": 1540
   },
   {
@@ -583,10 +586,10 @@
     "mese": "Gyöngyi, a kis kacsa, nagyon várta a kirándulást, de esett az eső. Elszomorodott: Pedig annyira vártam! Anya megölelte, aztán bent közösen kitaláltak egy másik játékot.",
     "egyutt": "Beszéljétek meg: mikor csalódtál utoljára? Mit csináltál, ami segített? Találjatok ki egy B tervet."
    },
-   "x": 1740,
-   "y": 562,
+   "x": 1760,
+   "y": 419,
    "r": 14,
-   "x2": 330,
+   "x2": 550,
    "y2": 1540
   },
   {
@@ -614,7 +617,7 @@
     "mese": "Lili, a kis egér, felnézett az éjszakai égre, és megpillantotta a csillagokat. Elállt a lélegzete, és csak nézte őket sokáig. A csodálat olyan, mint egy csendes nagy öröm.",
     "egyutt": "Menjetek ki este vagy nézzetek ki az ablakon. Maradjatok csendben egy percig, aztán mondjátok el, mit láttatok."
    },
-   "x": 423,
+   "x": 412,
    "y": 379,
    "r": 14,
    "x2": 990,
@@ -632,8 +635,8 @@
     "orom",
     "hatarok",
     "hala",
-    "hovatartozas",
-    "sebezhetoseg"
+    "sebezhetoseg",
+    "hovatartozas"
    ],
    "kep": "kepek/empatia.svg",
    "allapot": "vazlat",
@@ -643,7 +646,7 @@
    "tedd": "Hallgasd meg, mielőtt tanácsot adsz. Mondd: 'ez nagyon nehéznek hangzik'. Közben figyelj magadra is, mert nem kell mindent átvenned.",
    "szulo": "Az empátiát példából tanulják: nevezd meg a saját és mások érzéseit is ('szomorú lett, mert...').",
    "tini": "Az empátia nem azt jelenti, hogy mindenkit megoldasz. A határ az empátia része.",
-   "x": 811,
+   "x": 789,
    "y": 553,
    "r": 14,
    "x2": 1030,
@@ -669,7 +672,7 @@
    "tedd": "Mondd el a félelmet vádolás nélkül: 'félek, hogy elveszítelek.' Ez közelebb visz. Vizsgáld meg, honnan jön a bizonytalanság.",
    "szulo": "A kamaszoknál a féltékenység a barátságban is megjelenik. Vedd komolyan, és ne becsüld le.",
    "tini": "Nem a szeretet mércéje, ha valaki féltékeny. Nagyobb félelem, nem nagyobb szerelem.",
-   "x": 1199,
+   "x": 1164,
    "y": 413,
    "r": 14,
    "x2": 990,
@@ -701,7 +704,7 @@
     "mese": "Pepi, a kis kutya, nagyon szerette a barátját, aki elköltözött. Hiányzott neki. Odabújt a gazdájához, és sírt egy kicsit. A hiányérzés azt jelenti, hogy nagyon szerettük.",
     "egyutt": "Nézzetek meg együtt egy közös képet vagy emléket. Mondd el, mi volt benne a kedvenced."
    },
-   "x": 1276,
+   "x": 1239,
    "y": 574,
    "r": 14,
    "x2": 150,
@@ -727,7 +730,7 @@
    "tedd": "Élvezd, és oszd meg a segítőiddel. Figyeld meg, mi történik a győzelem után, mert az 'utána' lehet üres. Az értékedet ne csak a győzelmek adják.",
    "szulo": "A gyerek győzelmét dicsérd a munkáért, ne csak az eredményért. Így a vereség sem rombol.",
    "tini": "A versengésben a vesztes is tanul. A győzelem nem azonos azzal, hogy értékes vagy.",
-   "x": 578,
+   "x": 563,
    "y": 405,
    "r": 14,
    "x2": 370,
@@ -744,8 +747,8 @@
     "bizalom",
     "szerelem",
     "empatia",
-    "buszkeseg",
-    "ertekek"
+    "ertekek",
+    "buszkeseg"
    ],
    "kep": "kepek/hala.svg",
    "allapot": "vazlat",
@@ -760,7 +763,7 @@
     "mese": "Dió, a kis mókus, kapott egy mogyorót a barátjától. Nagyon megörült, és azt mondta: Köszönöm! A barátja is mosolygott. A hála jó érzés, és másnak is jó érzést ad.",
     "egyutt": "Mondjátok el egymásnak, mit köszöntök ma. Rajzoljatok egy képet a hálás pillanatról."
    },
-   "x": 189,
+   "x": 185,
    "y": 549,
    "r": 14,
    "x2": 330,
@@ -787,10 +790,10 @@
    "tedd": "Kérdezd meg: ebben mi a fair, és mi nem? Mit tudok megváltoztatni? A fontos ügyekért kiállni jó, a kicsinyekért kimerülni felesleges.",
    "szulo": "A gyerek 'ez nem fair!' mondatát ne söpörd le. Kérdezd meg, mit érez igazságtalannak.",
    "tini": "Az igazságosság fontos, de a világ nem mindig az. Az a kérdés, mit teszel vele.",
-   "x": 2126,
-   "y": 412,
+   "x": 2132,
+   "y": 555,
    "r": 14,
-   "x2": 480,
+   "x2": 590,
    "y2": 1700
   },
   {
@@ -819,10 +822,10 @@
     "mese": "Berta, a kis őz, meglátta, hogy barátjának új sapkája van. Ő is szeretett volna olyat. Elmondta: Nagyon szép! Nekem is tetszik. Az irigység megmutatja, mit szeretnénk. Beszélhetünk róla.",
     "egyutt": "Kérdezzétek meg egymástól: mit szeretnél, ami másnak van? Mit kérhetnél érte, vagy mit tehetnél, hogy közelebb kerülj hozzá?"
    },
-   "x": 1894,
-   "y": 540,
+   "x": 1909,
+   "y": 397,
    "r": 14,
-   "x2": 770,
+   "x2": 990,
    "y2": 1540
   },
   {
@@ -837,7 +840,8 @@
     "szomorusag",
     "perfekcionizmus",
     "tulterheltseg",
-    "idegrendszer"
+    "idegrendszer",
+    "stresszvalasz"
    ],
    "kep": "kepek/kiegeses.svg",
    "allapot": "ellenorzendo",
@@ -847,11 +851,11 @@
    "tedd": "Vedd komolyan a jeleket. Csökkentsd a terhet, ahol lehet, tarts valódi pihenőt, és beszélj a munkáltatóval vagy szakemberrel. Egy szabadság ritkán elég.",
    "szulo": "A szülői kiégés is létezik. Kérj segítséget, és ne várd magadtól a tökéletességet.",
    "tini": "A tanulási teljesítménykényszer miatt kamaszok is kiéghetnek. Ha kimerült vagy, nem vagy lusta.",
-   "x": 1971,
-   "y": 387,
+   "x": 1983,
+   "y": 530,
    "r": 14,
-   "x2": 990,
-   "y2": 1540
+   "x2": 150,
+   "y2": 1700
   },
   {
    "id": "kivancsisag",
@@ -878,7 +882,7 @@
     "mese": "Pelyhes, a kis nyúl, talált egy furcsa követ a mezőn. Megszagolta, megfordította, és megkérdezte az öreg bagolyt: Mi ez? A kíváncsiság az, ami új dolgokat tanít.",
     "egyutt": "Menjetek ki, és keressetek közösen valamit, amit nem ismertek. Kérdezzetek róla, ahogy csak tudtok."
    },
-   "x": 656,
+   "x": 638,
    "y": 568,
    "r": 14,
    "x2": 590,
@@ -897,8 +901,8 @@
     "szorongas",
     "zavar",
     "magabiztossag",
-    "idegrendszer",
-    "sebezhetoseg"
+    "sebezhetoseg",
+    "idegrendszer"
    ],
    "kep": "kepek/lampalaz.svg",
    "allapot": "vazlat",
@@ -913,7 +917,7 @@
     "mese": "Gomba, a kis békakirály, először énekelt a tó partján mindenki előtt. A hasában pillangók repkedtek. Mély levegőt vett, és énekelni kezdett, és megtapsolták. Ha izgulsz, az azt jelenti, hogy fontos.",
     "egyutt": "Álljatok föl, és adjatok elő egymásnak egy dalt vagy mondókát. Közben vegyetek mély levegőt, és mondjátok: izgulok, de megcsinálom."
    },
-   "x": 966,
+   "x": 939,
    "y": 532,
    "r": 14,
    "x2": 330,
@@ -940,7 +944,7 @@
    "tedd": "Építsd kis sikerekből: válassz egy kicsit kihívást, csináld meg, jegyezd fel. A magabiztosság a cselekvésből nő.",
    "szulo": "Adj a gyereknek korának megfelelő, megoldható feladatokat, és ne vedd át helyette.",
    "tini": "A magabiztosság nem azt jelenti, hogy nem félsz. Azt jelenti, hogy megteszed félelemmel együtt.",
-   "x": 267,
+   "x": 261,
    "y": 418,
    "r": 14,
    "x2": 550,
@@ -959,10 +963,10 @@
     "unalom",
     "gyasz",
     "nosztalgia",
-    "idegrendszer",
+    "hovatartozas",
     "koragi-kotodes",
     "sebezhetoseg",
-    "hovatartozas"
+    "idegrendszer"
    ],
    "kep": "kepek/magany.svg",
    "allapot": "vazlat",
@@ -977,7 +981,7 @@
     "mese": "Csöpi, a kis csiga, egyedül ült a falevélen. Hiányzott neki valaki, akivel játszhat. Odamászott egy másik csigához, és megkérdezte: Játszol velem? Ha magányos vagy, kérdezz, és kapcsolódj.",
     "egyutt": "Gondoljatok közösen három embert, akivel szívesen játszol. Rajzoljatok egy képet vele, és beszéljétek meg, mikor találkozhattok."
    },
-   "x": 1353,
+   "x": 1314,
    "y": 414,
    "r": 14,
    "x2": 370,
@@ -1006,9 +1010,9 @@
    "szulo": "A gyerek megbánását hallgasd végig, ne magyarázd el, hogy 'nem baj.' Segíts neki kimondani.",
    "tini": "A múltat nem lehet megváltoztatni, de abból, amit tanultál, építkezhetsz.",
    "x": 2280,
-   "y": 405,
+   "y": 548,
    "r": 14,
-   "x2": 920,
+   "x2": 1030,
    "y2": 1700
   },
   {
@@ -1035,7 +1039,7 @@
     "mese": "Szilvi, a kis lúd, félt az első úszástól. Amikor átért a tó másik oldalára, nagyot sóhajtott: Phű! Sikerült! A hasából eltűnt a szorítás.",
     "egyutt": "Mondjátok el: mitől féltél, és mikor múlt el? Fújjatok egy nagyot, mintha elfújnátok a félelmet."
    },
-   "x": 733,
+   "x": 714,
    "y": 416,
    "r": 14,
    "x2": 810,
@@ -1061,10 +1065,10 @@
    "tedd": "Vedd észre, ha lenéző vagy. Kérdezd meg: mi bánt valójában, és mit szeretnék? A megvetés alatt gyakran sérelem vagy fájdalom van.",
    "szulo": "A gyerek a megvetést megtanulja a mintából. Figyelj arra, hogyan beszélsz a másikról.",
    "tini": "A megvetés kapcsolatokat tesz tönkre. A tiszteletteljes nem sokkal többet ér.",
-   "x": 2049,
-   "y": 549,
+   "x": 2057,
+   "y": 406,
    "r": 14,
-   "x2": 260,
+   "x2": 370,
    "y2": 1700
   },
   {
@@ -1090,10 +1094,10 @@
    "tedd": "Mondd el, mi sértett, vádolás nélkül ('amikor ez történt, én azt éreztem'), és mondd meg, mire van szükséged. Ha nem lehet kimondani, írd le, és engedd el.",
    "szulo": "A gyerek neheztelése gyakran ott van, ahol úgy érzi, nem hallják meg. Adj teret a kimondásnak.",
    "tini": "Nem kell mindent lenyelni. A kimondott sérelem kisebb teher, mint a hordozott.",
-   "x": 2203,
-   "y": 552,
+   "x": 2206,
+   "y": 409,
    "r": 14,
-   "x2": 700,
+   "x2": 810,
    "y2": 1700
   },
   {
@@ -1116,7 +1120,7 @@
    "tedd": "Használd erőforrásként: beszélgess valakivel a közös emlékekről. Ha a múlt csak a jelen menekülése, kérdezd meg, mi hiányzik most.",
    "szulo": "A gyerekkel közös emlékek (fotók, történetek) erősítik az összetartozást.",
    "tini": "Nem baj, ha hiányzik valami a múltból. Az is jelzi, mi fontos neked.",
-   "x": 1044,
+   "x": 1014,
    "y": 438,
    "r": 14,
    "x2": 550,
@@ -1133,8 +1137,8 @@
     "orom",
     "bizalom",
     "csalodas",
-    "kontroll",
-    "ertekek"
+    "ertekek",
+    "kontroll"
    ],
    "kep": "kepek/remeny.svg",
    "allapot": "vazlat",
@@ -1144,11 +1148,42 @@
    "tedd": "Tűzz ki egy kis célt, és találj hozzá két lehetséges utat. Így a remény konkrétabbá válik.",
    "szulo": "A gyerek reménye abból épül, hogy látja: a nehéz helyzetekből ki lehet jutni.",
    "tini": "A remény nem naivitás. Az a döntés, hogy megteszed a következő lépést.",
-   "x": 500,
+   "x": 487,
    "y": 536,
    "r": 14,
    "x2": 150,
    "y2": 1060
+  },
+  {
+   "id": "stresszvalasz",
+   "cim": "Stresszválaszok",
+   "reteg": "jelenseg",
+   "szin": "#4F46E5",
+   "megfogo": "Amikor a test már döntött, mielőtt te döntöttél volna: harc, menekülés, lefagyás, megfelelés.",
+   "kapcsolatok": [
+    "idegrendszer",
+    "felelem",
+    "duh",
+    "szorongas",
+    "megfeleles-kenyszer",
+    "konfliktuskerules",
+    "tulterheltseg",
+    "halogatas",
+    "kiegeses"
+   ],
+   "kep": "kepek/stresszvalasz.svg",
+   "allapot": "ellenorzendo",
+   "mi": "Ha a test veszélyt érez, gyorsan beindul egy védekező válasz. A klasszikus kettő a harc és a menekülés, ezt egészítette ki a lefagyás. A hétköznapi pszichológiában gyakran emlegetik a megfelelést (fawn: a másik megnyugtatása, hogy ne legyen baj) és a \"lekapcsolást\" is. Az első három jól kutatott, az utóbbi kettő inkább klinikai és tapasztalati leírás, nem ennyire pontos tudományos kategória. Nem típusok, hanem helyzetfüggő reakciók: ugyanaz az ember máshogy reagál a főnökével, a párjával vagy egyedül.",
+   "test": "Harcnál feszes állkapocs és izmok, forróság. Menekülésnél nyugtalanság, szapora szív. Lefagyásnál tompaság, üres fej, nehéz mozdulni. Megfelelésnél jellemzően a gyomor szorul, miközben kívülről minden mosolyog.",
+   "viselkedes": "Harc: vita, védekezés, élesség. Menekülés: kerülés, túlzott elfoglaltság, halogatás. Lefagyás: nem találod a szavakat, nem tudsz dönteni. Megfelelés: azonnali igen, bocsánatkérés, mások igényeinek előtérbe helyezése.",
+   "tedd": "Ne az legyen a kérdés, melyik \"típus\" vagy. Inkább: ebben a helyzetben mit tett a testem, és mit védett? Ha észreveszed, egy lassú kilégzés és egy rövid szünet már teret ad a választásnak. Ha a stresszreakciók tartósak vagy elborítanak, érdemes szakemberrel beszélni.",
+   "szulo": "A gyerek \"rossz viselkedése\" gyakran védekezés: a dac harc, a bújás menekülés, a lemerevedés lefagyás, a túlzott jóság megfelelés. Előbb nyugtasd meg, aztán magyarázz.",
+   "tini": "Nem vagy \"gyenge\", ha lefagysz, és nem vagy \"rossz\", ha kiabálsz. A tested védeni akart. Amit most tanulhatsz: észrevenni, és másik lépést választani.",
+   "x": 1612,
+   "y": 426,
+   "r": 14,
+   "x2": 110,
+   "y2": 1540
   },
   {
    "id": "szegyen",
@@ -1179,7 +1214,7 @@
    "tedd": "Mondd el valakinek, aki biztonságos. A szégyen a titokban nő, a kimondásban kisebb lesz. Beszélj magaddal úgy, ahogy egy baráttal tennéd.",
    "szulo": "A gyereket ne szégyenítsd meg büntetésként. A szégyen nem tanít, csak elrejt.",
    "tini": "Nem vagy egyedül ezzel. Szinte mindenki érezte már, amit most te.",
-   "x": 1508,
+   "x": 1463,
    "y": 402,
    "r": 14,
    "x2": 810,
@@ -1208,7 +1243,7 @@
    "tedd": "Élvezd az elejét, és figyeld meg magad is a kapcsolatban. A tartós szerelem a közös döntésekből, nem csak az érzésből épül.",
    "szulo": "A kamasz első szerelmét vedd komolyan. A fájdalma valódi, bármilyen kicsinek tűnik kívülről.",
    "tini": "Az első szerelem intenzitása normális. A szakításnál is valódi a fájdalom.",
-   "x": 345,
+   "x": 336,
    "y": 532,
    "r": 14,
    "x2": 770,
@@ -1228,7 +1263,8 @@
     "lampalaz",
     "tulterheltseg",
     "idegrendszer",
-    "kontroll"
+    "kontroll",
+    "stresszvalasz"
    ],
    "kep": "kepek/szorongas.svg",
    "allapot": "ellenorzendo",
@@ -1238,7 +1274,7 @@
    "tedd": "Lassítsd a kilégzést. Írd le a gondolatot, és kérdezd meg: mennyire valószínű, és mit tennék, ha bekövetkezne? A kis lépések csökkentik az elkerülést.",
    "szulo": "Ne mondd a gyereknek, hogy 'ne aggódj'. Kérdezd meg, mi a legrosszabb, ami szerinte történhet, és nézzétek meg együtt, mennyire valószínű.",
    "tini": "A szorongás nagyon gyakori, és nem a gyengeség jele. Ha hetek óta akadályoz, érdemes beszélni valakivel.",
-   "x": 1121,
+   "x": 1089,
    "y": 582,
    "r": 14,
    "x2": 770,
@@ -1256,6 +1292,7 @@
     "szorongas",
     "halogatas",
     "idegrendszer",
+    "stresszvalasz",
     "kontroll"
    ],
    "kep": "kepek/tulterheltseg.svg",
@@ -1266,7 +1303,7 @@
    "tedd": "Állj meg, lélegezz, és írd le mindent a fejedből. Válassz egyet, a többit tedd későbbre vagy kérj segítséget. Csökkentsd az ingereket.",
    "szulo": "Gyereknél a túlterheltség gyakran 'rossz viselkedésnek' tűnik. Csökkentsd az ingereket, és maradj mellette.",
    "tini": "Ha minden túl sok, az nem azt jelenti, hogy gyenge vagy. Kapacitásról és pihenésről van szó.",
-   "x": 1431,
+   "x": 1388,
    "y": 546,
    "r": 14,
    "x2": 590,
@@ -1297,10 +1334,10 @@
     "mese": "Mici, a kis cica, unatkozott az ablakban. Aztán meglátott egy pillangót, és elkezdte kergetni. Az unalom néha azt jelzi: ideje valami újat kitalálni.",
     "egyutt": "Írjatok egy listát: mit csinálhatunk, ha unatkozunk? Aztán válasszatok egyet, és csináljátok meg."
    },
-   "x": 1663,
-   "y": 422,
+   "x": 1686,
+   "y": 565,
    "r": 14,
-   "x2": 110,
+   "x2": 330,
    "y2": 1540
   },
   {
@@ -1329,7 +1366,7 @@
     "mese": "Cini, a kis cica, elesett a többiek előtt. Elpirult, és el akart bújni. De a barátja azt mondta: Velem is megesett már! Aztán együtt nevettek.",
     "egyutt": "Meséljetek egymásnak olyan pillanatról, amikor zavarban voltatok. Nevessetek együtt, de ne nevessétek ki egymást."
    },
-   "x": 889,
+   "x": 864,
    "y": 391,
    "r": 14,
    "x2": 110,
@@ -1409,8 +1446,9 @@
     "bunt",
     "unalom",
     "tulterheltseg",
+    "idegrendszer",
     "kontroll",
-    "idegrendszer"
+    "stresszvalasz"
    ],
    "kep": "kepek/halogatas.svg",
    "allapot": "vazlat",
@@ -1441,8 +1479,8 @@
     "empatia",
     "konfliktuskerules",
     "asszertivitas",
-    "koragi-kotodes",
     "ertekek",
+    "koragi-kotodes",
     "alapszuksegletek"
    ],
    "kep": "kepek/hatarok.svg",
@@ -1472,6 +1510,7 @@
     "hatarok",
     "asszertivitas",
     "hovatartozas",
+    "stresszvalasz",
     "erzelmi-tanulas"
    ],
    "kep": "kepek/konfliktuskerules.svg",
@@ -1500,9 +1539,9 @@
     "felteketenyseg",
     "sema",
     "szeretetnyelvek",
-    "alapszuksegletek",
     "koragi-kotodes",
-    "magany"
+    "magany",
+    "alapszuksegletek"
    ],
    "kep": "kepek/kotodesi-stilusok.svg",
    "allapot": "ellenorzendo",
@@ -1538,11 +1577,12 @@
     "hatarok",
     "konfliktuskerules",
     "asszertivitas",
-    "erzelmi-tanulas",
-    "gyozelmi-mamor",
     "hovatartozas",
+    "erzelmi-tanulas",
+    "stresszvalasz",
     "undor",
-    "alapszuksegletek"
+    "alapszuksegletek",
+    "gyozelmi-mamor"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -1666,8 +1706,8 @@
     "igazsagerzet",
     "szorongas",
     "onertekeles",
-    "koragi-kotodes",
-    "alapszuksegletek"
+    "alapszuksegletek",
+    "koragi-kotodes"
    ],
    "kep": "kepek/sema.svg",
    "allapot": "ellenorzendo",
@@ -1732,7 +1772,7 @@
    "tedd": "Kérdezd meg egy erős érzésnél: mi hiányzik most, biztonság, kapcsolat, önállóság vagy az, hogy elég jó vagyok? Elég egy szót találni rá.",
    "szulo": "A gyereknek is vannak ilyen szükségletei. A hisztiben gyakran egy kimondatlan szükséglet van: figyelem, biztonság vagy önállóság.",
    "tini": "Amit nagyon erősen akarsz vagy amitől nagyon felhúzod magad, az gyakran egy szükségletre mutat. Nem gyengeség, információ.",
-   "x": 409,
+   "x": 402,
    "y": 1105,
    "r": 19,
    "x2": 138,
@@ -1762,11 +1802,11 @@
    "tedd": "Írd le három értéket, amelyeket fontosnak tartasz, és nézd meg, a mai napodban hol láttad őket. Az érték iránytű, nem teljesítendő pontszám.",
    "szulo": "A gyerek az értékeket főleg abból tanulja, amit lát, nem abból, amit mondunk. Beszélj arról, miért döntöttél egy helyzetben úgy, ahogy.",
    "tini": "Mi számít neked igazán? Nem azt, amit mások elvárnak, hanem amit te éreznél jónak évek múlva is.",
-   "x": 1129,
-   "y": 1231,
+   "x": 1362,
+   "y": 1127,
    "r": 19,
-   "x2": 962,
-   "y2": 2475
+   "x2": 187,
+   "y2": 2660
   },
   {
    "id": "erzelmi-tanulas",
@@ -1793,7 +1833,7 @@
    "tedd": "Gyakorold megnevezni az érzést: 'ez most csalódottság'. A név már csökkenti a feszültséget. Az érzelemkerék erre jó segéd.",
    "szulo": "Az érzést nem kell megoldani, elég elfogadni: 'látom, hogy dühös vagy'. A viselkedésnek lehet határt szabni, az érzésnek nem.",
    "tini": "Ha nem tanították meg neked, mit kezdj az érzéseiddel, nem te vagy a hibás. Felnőttként újratanulható.",
-   "x": 2089,
+   "x": 2082,
    "y": 1192,
    "r": 19,
    "x2": 1012,
@@ -1824,7 +1864,7 @@
    "tedd": "Keress egy-két helyet vagy embert, ahol nem kell szerepet játszanod. Kicsiben is számít: egy ember, aki tényleg ismer.",
    "szulo": "A gyereknek nagyon fontos, hogy része legyen a csoportnak. Ne becsüld le a kimaradás fájdalmát, ha 'csak' játszótéri ügy.",
    "tini": "A valódi hovatartozás nem 'mindenkinek tetszeni'. Inkább megtalálni azokat, akikkel nem kell maszkot viselned.",
-   "x": 889,
+   "x": 882,
    "y": 1073,
    "r": 19,
    "x2": 688,
@@ -1844,7 +1884,8 @@
     "duh",
     "magany",
     "lampalaz",
-    "halogatas"
+    "halogatas",
+    "stresszvalasz"
    ],
    "kep": "kepek/idegrendszer.svg",
    "allapot": "ellenorzendo",
@@ -1854,7 +1895,7 @@
    "tedd": "Lassú kilégzés, mozgás, hideg víz az arcra, a lábak érzékelése a talajon, alvás és pihenés. Ha a feszültség tartós vagy elborít, szakember segíthet.",
    "szulo": "A gyereket a nyugodt jelenlétünk szabályozza a legjobban. Előbb a test megnyugszik, utána lehet beszélgetni.",
    "tini": "Ha leblokkolsz vagy elönt valami, az nem gyengeség. A tested védeni akart. Előbb a testnek kell biztonság, utána jön a gondolkodás.",
-   "x": 1849,
+   "x": 1842,
    "y": 1128,
    "r": 19,
    "x2": 737,
@@ -1884,11 +1925,11 @@
    "tedd": "Különítsd el, mi van a kezedben és mi nem. Az elsőre tegyél egy kis lépést, a másodikat gyakorold elengedni.",
    "szulo": "A gyereknek a kiszámítható napirend és a rövid, nyugodt előrejelzés ('előbb ez, utána az') sokat segít.",
    "tini": "Nem kell mindent előre tudnod. A bizonytalanság elviselése olyan készség, amit lehet tanulni.",
-   "x": 1369,
-   "y": 1136,
+   "x": 1122,
+   "y": 1240,
    "r": 19,
-   "x2": 187,
-   "y2": 2660
+   "x2": 962,
+   "y2": 2475
   },
   {
    "id": "koragi-kotodes",
@@ -1914,7 +1955,7 @@
    "tedd": "Észrevenni, mikor reagálsz 'régi hangon'. Ilyenkor érdemes megállni, és megkérdezni: ez a mostani helyzet, vagy egy régi?",
    "szulo": "A gyerek biztonságérzetét nem a tökéletes szülő adja, hanem az, hogy a konfliktus után helyreáll a kapcsolat. A javítás fontosabb, mint a hibátlanság.",
    "tini": "Hogy mit kaptál vagy mit nem, nem a te hibád. Hogy mit kezdesz vele felnőttként, az viszont már részben a te kezedben van.",
-   "x": 1609,
+   "x": 1602,
    "y": 1213,
    "r": 19,
    "x2": 462,
@@ -1944,7 +1985,7 @@
    "tedd": "Válassz egy biztonságos embert, és mondj el neki egy apró, valódi dolgot. Figyeld meg, mi történik.",
    "szulo": "A gyereknek az segít, ha te is meg mered mutatni, hogy tévedtél vagy nehéz napod volt.",
    "tini": "Az őszinteség kockázatos, de a folyamatos álarc fárasztóbb. Nem kell mindent megmutatnod, csak annyit, amennyit biztonságosnak érzel.",
-   "x": 649,
+   "x": 642,
    "y": 1240,
    "r": 19,
    "x2": 412,
@@ -2266,6 +2307,10 @@
   ],
   [
    "duh",
+   "stresszvalasz"
+  ],
+  [
+   "duh",
    "szomorusag"
   ],
   [
@@ -2398,6 +2443,10 @@
   ],
   [
    "felelem",
+   "stresszvalasz"
+  ],
+  [
+   "felelem",
    "szegyen"
   ],
   [
@@ -2474,6 +2523,10 @@
   ],
   [
    "halogatas",
+   "stresszvalasz"
+  ],
+  [
+   "halogatas",
    "tulterheltseg"
   ],
   [
@@ -2534,6 +2587,10 @@
   ],
   [
    "idegrendszer",
+   "stresszvalasz"
+  ],
+  [
+   "idegrendszer",
    "szorongas"
   ],
   [
@@ -2562,6 +2619,10 @@
   ],
   [
    "kiegeses",
+   "stresszvalasz"
+  ],
+  [
+   "kiegeses",
    "szomorusag"
   ],
   [
@@ -2587,6 +2648,10 @@
   [
    "konfliktuskerules",
    "neheztel"
+  ],
+  [
+   "konfliktuskerules",
+   "stresszvalasz"
   ],
   [
    "kontroll",
@@ -2710,6 +2775,10 @@
   ],
   [
    "megfeleles-kenyszer",
+   "stresszvalasz"
+  ],
+  [
+   "megfeleles-kenyszer",
    "szorongas"
   ],
   [
@@ -2819,6 +2888,14 @@
   [
    "sema",
    "szorongas"
+  ],
+  [
+   "stresszvalasz",
+   "szorongas"
+  ],
+  [
+   "stresszvalasz",
+   "tulterheltseg"
   ],
   [
    "szegyen",
@@ -3208,6 +3285,69 @@
      "csomopontok": [
       "irigyseg",
       "sema"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stressz",
+   "cim": "Ahogy a stresszre reagálok",
+   "szin": "#4F46E5",
+   "mondatok": [
+    {
+     "szoveg": "Ha vitatkozom, nehezen engedem el a dolgot.",
+     "csomopontok": [
+      "duh",
+      "stresszvalasz"
+     ]
+    },
+    {
+     "szoveg": "Kis dolgokon is hamar felhúzom magam.",
+     "csomopontok": [
+      "duh",
+      "stresszvalasz"
+     ]
+    },
+    {
+     "szoveg": "Ha nyomás alatt vagyok, nem tudok nyugton maradni.",
+     "csomopontok": [
+      "stresszvalasz",
+      "szorongas"
+     ]
+    },
+    {
+     "szoveg": "Kerülöm a nehéz beszélgetéseket.",
+     "csomopontok": [
+      "konfliktuskerules",
+      "stresszvalasz"
+     ]
+    },
+    {
+     "szoveg": "Stresszben leblokkolok, nem találom a szavakat.",
+     "csomopontok": [
+      "stresszvalasz",
+      "idegrendszer"
+     ]
+    },
+    {
+     "szoveg": "Tudom, mit kellene tennem, mégsem tudok elkezdeni.",
+     "csomopontok": [
+      "halogatas",
+      "stresszvalasz"
+     ]
+    },
+    {
+     "szoveg": "Konfliktus előtt inkább igent mondok, csak legyen béke.",
+     "csomopontok": [
+      "megfeleles-kenyszer",
+      "stresszvalasz"
+     ]
+    },
+    {
+     "szoveg": "Annyira elfáradok, hogy semmit nem akarok csinálni.",
+     "csomopontok": [
+      "kiegeses",
+      "tulterheltseg"
      ]
     }
    ]

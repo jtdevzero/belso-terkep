@@ -13,6 +13,7 @@ kapcsolatok:
 - magany
 - lampalaz
 - halogatas
+- stresszvalasz
 kep: "kepek/idegrendszer.svg"
 allapot: ellenorzendo
 ---
@@ -48,3 +49,4 @@ Ha leblokkolsz vagy elönt valami, az nem gyengeség. A tested védeni akart. El
 - [[magany]]
 - [[lampalaz]]
 - [[halogatas]]
+- [[stresszvalasz|Stresszválaszok]]
