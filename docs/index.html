@@ -382,7 +382,7 @@ body.museum-view #bmuzeum{z-index:12}
 #mind-room::backdrop{background:#03060be6;backdrop-filter:blur(8px)}
 #mind-room [hidden]{display:none!important}
 #mind-room .room-layout{height:100%;min-height:0;display:grid;grid-template-rows:auto 1fr}
-#mind-room .room-head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px;border-bottom:1px solid #304658;background:#0d1929}
+#mind-room .room-head{position:relative;z-index:2;pointer-events:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:12px;border-bottom:1px solid #304658;background:#0d1929}
 #room-layer{display:block;color:var(--room-accent,#9de6d7);font:600 11px var(--sans);letter-spacing:.11em;text-transform:uppercase}
 #room-title{font:700 clamp(24px,3vw,42px)/1.08 var(--serif);margin:5px 0 0;color:#f5f8fc}
 #mind-room button,#mind-room input{font:600 13px var(--sans);color:#eaf3fa;background:#122637;border:1px solid #476479;border-radius:9px;min-height:42px;padding:8px 13px}
@@ -473,7 +473,7 @@ body.museum-view #bmuzeum{z-index:12}
 </dialog>
 
 <dialog id="mind-room" aria-labelledby="room-title">
- <div class="room-layout"><header class="room-head"><div><span id="room-layer"></span><h2 id="room-title"></h2></div><button id="room-close" type="button" aria-label="Kiállítótér bezárása">Kilépés</button></header>
+ <div class="room-layout"><div class="room-head"><div><span id="room-layer"></span><h2 id="room-title"></h2></div><button id="room-close" type="button" aria-label="Kiállítótér bezárása">Kilépés</button></div>
  <div class="room-main"><section class="room-visual" aria-label="Interaktív térbeli installáció">
   <div class="room-stage"><canvas id="room-canvas" aria-label="Forgatható térbeli installáció. A kapcsolódó fogalmak a listából is elérhetők."></canvas><div id="room-caption"></div></div>
   <div class="room-modes" role="group" aria-label="Installáció nézete"><button id="room-form" type="button" aria-pressed="true">Installáció</button><button id="room-links-mode" type="button" aria-pressed="false">Kapcsolatok</button><button id="room-deep" type="button" aria-pressed="false">Mélyebb rétegek</button></div>
