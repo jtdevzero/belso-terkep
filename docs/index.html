@@ -122,12 +122,17 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 .layers{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}
 .layers button{border:1px solid var(--line);background:var(--card);color:var(--ink2);font:600 12.5px var(--sans);padding:0 12px;min-height:34px;border-radius:999px;cursor:pointer}
 .layers button[aria-pressed="true"]{outline:2px solid var(--gold);background:#fffdf5}
-@media (max-width:700px){.layers{display:none}}
+@media (max-width:700px){.layers{display:none}.walk{bottom:auto;top:72px}}
 .welcome{position:fixed;inset:0;z-index:30;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}.welcome[hidden]{display:none}
 .wcard{background:#f8fafc;border-radius:20px;max-width:460px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(15,23,42,.35);max-height:92vh;overflow:auto}
 .wcard h2{font-family:var(--serif);font-size:28px;margin:0 0 8px;color:var(--sapphire)}.wcard p{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 14px}
 .wd{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;min-height:56px}
 .wd b{display:block;font:600 15.5px var(--sans);color:var(--ink)}.wd span{font-size:13.5px;color:var(--mute)}.wd:hover,.wd:focus-visible{border-color:var(--gold);background:#fffdf5}
+.sc{border-top:1px solid var(--line);padding:8px 0}.sc summary{font:600 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--sapphire);cursor:pointer;min-height:28px;display:flex;align-items:center}
+.sc p{margin:6px 0 4px}.jel{font-size:13px;color:var(--ink2);background:#f1f5f9;border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.walk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:4px 6px;box-shadow:0 6px 24px rgba(15,23,42,.18)}.walk[hidden]{display:none}
+.walk button{min-width:44px;min-height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink2);border-radius:999px}.walk span{font:600 13px var(--sans);color:var(--ink2);padding:0 6px;white-space:nowrap}
+.sbtn{margin:10px 0 0;min-height:44px;width:100%;border-radius:12px;border:1px solid var(--gold);background:#fffdf5;font:600 14px var(--sans);cursor:pointer;color:#5b4306}
 </style>
 </head>
 <body>
@@ -141,6 +146,7 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
 <button class="style themeb" id="btema">Témák</button>
 <button class="help" id="bhelp">Segítség kell?</button>
 <div class="legend">Húzd, nagyítsd, kattints egy csillagra. Egérrel a csillagra mutatva látszanak a kapcsolatai.</div>
+<div class="walk" id="walk" hidden><button id="wprev" aria-label="Előző">&larr;</button><span id="wtxt"></span><button id="wnext" aria-label="Következő">&rarr;</button><button id="wx" aria-label="Séta vége">&times;</button></div>
 <div class="layers" id="layers" role="group" aria-label="Rétegek szűrése"></div>
 
 <aside class="panel" id="detail" aria-live="polite"></aside>
@@ -148,6 +154,7 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
   <button class="x" id="xlist" aria-label="Bezár">&times;</button>
   <h2>Összes csillag</h2>
   <p style="font-size:13.5px;color:var(--mute);margin:0">Billentyűzettel és képernyőolvasóval is böngészhető lista.</p>
+  <p class="jel"><b>Jelek:</b> kör = érzés, gyűrűs kör = jelenség, nyolcágú csillag = minta, hatágú csillag = gyökér. Lent a gyökerek, fent a minták: lefelé haladva a mélyebb okok felé mész.</p>
   <div id="llist"></div>
 </aside>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
@@ -164,7 +171,7 @@ button:focus-visible,summary:focus-visible,.so:focus-visible,.chip:focus-visible
   <h2>Témák</h2>
   <p style="font-size:13.5px;color:var(--mute);margin:0">Válassz egy témát, és a térképen kigyúlnak az összetartozó csillagok, az érzésektől a gyökerekig.</p>
   <div id="tlist"></div>
-  <button class="reset" id="treset">Kijelölés törlése</button>
+  <div id="twalk"></div><button class="reset" id="treset">Kijelölés törlése</button>
 </aside>
 <aside class="panel" id="stylep">
   <button class="x" id="xstyle" aria-label="Bezár">&times;</button>
@@ -383,11 +390,11 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetail(); closeCheck(
 
 // --- részletek ---
 const det=document.getElementById('detail');
-function sec(h,t){ return t?`<h3>${h}</h3><p>${t.replace(/</g,'&lt;')}</p>`:''; }
+function sec(h,t,open){ if(!t) return ''; const b=t.replace(/</g,'&lt;'); return `<details class="sc"${open?' open':''}><summary>${h}</summary><p>${b}</p></details>`; }
 function chip(id){ const n=N[id]; return `<button class="chip" data-go="${id}"><i style="background:${n.szin}"></i>${n.cim}</button>`; }
 function kidBody(n){ const g=n.gy; const e=t=>t.replace(/</g,'&lt;');
   return `<div class="kid"><p class="mese">${e(g.mese)}</p><div class="egy"><b>Csináljuk együtt</b>${e(g.egyutt)}</div></div>`; }
-function adultBody(n){ return `${sec('Mi ez?',n.mi)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd)}${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}${n.gy?sec('Gyerekeknek',n.gy.mondat+' '+n.gy.mese):''}`; }
+function adultBody(n){ return `${sec('Mi ez?',n.mi,1)}${sec('A testben',n.test)}${sec('A viselkedésben',n.viselkedes)}${sec('Mit lehet vele kezdeni?',n.tedd,1)}${sec('Szülőknek',n.szulo)}${sec('Tiniknek és fiatal felnőtteknek',n.tini)}${n.gy?sec('Gyerekeknek',n.gy.mondat+' '+n.gy.mese):''}`; }
 function openNode(id){
   const n=N[id]; sel=id; closeCheck(); lp.classList.remove('open');
   det.innerHTML=`${n.kep?`<img class="hero" src="${n.kep}" alt="${n.cim}">`:''}<button class="x" id="xd" aria-label="Bezár" style="${n.kep?'background:rgba(248,250,252,.85);border-radius:50%;top:8px;right:10px;padding:2px 10px':''}">&times;</button>
@@ -497,7 +504,14 @@ function renderTemak(){ tl.innerHTML=(D.temak||[]).map(t=>`<button class="to ${t
   tl.querySelectorAll('.to').forEach(b=>b.onclick=()=>setTema(b.dataset.t===tema?null:b.dataset.t)); }
 function setTema(id){ tema=id; closeDetail(); cats.querySelectorAll('input').forEach(i=>i.checked=false); weights={}; hasW=false; renderRes();
   if(id){ const t=D.temak.find(x=>x.id===id); t.csomopontok.forEach(c=>weights[c]=1); hasW=true; fit(true); }
-  else fit(true); renderTemak(); }
+  else fit(true); renderTemak(); renderWalkBtn(); }
+let walk=null;
+function renderWalkBtn(){ const w=document.getElementById('twalk'); const t=tema&&D.temak.find(x=>x.id===tema); w.innerHTML=t&&t.seta?`<button class="sbtn" id="sgo">Séta indítása (${t.seta.length} állomás)</button>`:''; const g=document.getElementById('sgo'); if(g) g.onclick=()=>{ walk={t,i:0}; tp.classList.remove('open'); stepWalk(0); }; }
+function stepWalk(d){ if(!walk) return; walk.i=Math.min(Math.max(walk.i+d,0),walk.t.seta.length-1); const id=walk.t.seta[walk.i]; openNode(id);
+  document.getElementById('walk').hidden=false; document.getElementById('wtxt').textContent=`${walk.t.cim}: ${walk.i+1}/${walk.t.seta.length}`;
+  document.getElementById('wprev').disabled=walk.i===0; document.getElementById('wnext').disabled=walk.i===walk.t.seta.length-1; }
+document.getElementById('wprev').onclick=()=>stepWalk(-1); document.getElementById('wnext').onclick=()=>stepWalk(1);
+document.getElementById('wx').onclick=()=>{ walk=null; document.getElementById('walk').hidden=true; };
 renderTemak();
 document.getElementById('btema').onclick=()=>{ closeDetail(); closeCheck(); lp.classList.remove('open'); tp.classList.toggle('open'); };
 document.getElementById('xtema').onclick=()=>tp.classList.remove('open');

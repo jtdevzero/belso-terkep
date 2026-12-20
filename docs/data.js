@@ -16,6 +16,13 @@ window.TERKEP = {
     "buszkeseg",
     "sema",
     "erzelmi-tanulas"
+   ],
+   "seta": [
+    "belso-kritikus",
+    "szegyen",
+    "perfekcionizmus",
+    "onegyuttereze",
+    "onertekeles"
    ]
   },
   {
@@ -37,6 +44,13 @@ window.TERKEP = {
     "sebezhetoseg",
     "elutasitas",
     "fomo"
+   ],
+   "seta": [
+    "kotodesi-stilusok",
+    "koragi-kotodes",
+    "bizalom",
+    "sebezhetoseg",
+    "empatia"
    ]
   },
   {
@@ -56,6 +70,13 @@ window.TERKEP = {
     "megvetes",
     "undor",
     "ertekek"
+   ],
+   "seta": [
+    "duh",
+    "hatarok",
+    "megfeleles-kenyszer",
+    "asszertivitas",
+    "neheztel"
    ]
   },
   {
@@ -77,6 +98,13 @@ window.TERKEP = {
     "idegrendszer",
     "kontroll",
     "alapszuksegletek"
+   ],
+   "seta": [
+    "felelem",
+    "idegrendszer",
+    "stresszvalasz",
+    "szorongas",
+    "kontroll"
    ]
   },
   {
@@ -91,6 +119,13 @@ window.TERKEP = {
     "nosztalgia",
     "csalodas",
     "megbanas",
+    "remeny",
+    "megkonnyebbules"
+   ],
+   "seta": [
+    "szomorusag",
+    "gyasz",
+    "magany",
     "remeny",
     "megkonnyebbules"
    ]
@@ -110,6 +145,13 @@ window.TERKEP = {
     "remeny",
     "meglepetes",
     "ertekek"
+   ],
+   "seta": [
+    "orom",
+    "hala",
+    "kivancsisag",
+    "csodalat",
+    "ertekek"
    ]
   },
   {
@@ -124,6 +166,13 @@ window.TERKEP = {
     "halogatas",
     "onegyuttereze",
     "idegrendszer",
+    "hatarok"
+   ],
+   "seta": [
+    "tulterheltseg",
+    "kiegeses",
+    "halogatas",
+    "onegyuttereze",
     "hatarok"
    ]
   }
@@ -168,11 +217,11 @@ window.TERKEP = {
     "csodalat",
     "magabiztossag",
     "asszertivitas",
+    "magany",
     "alapszuksegletek",
     "koragi-kotodes",
-    "magany",
-    "hovatartozas",
-    "sebezhetoseg"
+    "sebezhetoseg",
+    "hovatartozas"
    ],
    "kep": "kepek/bizalom.svg",
    "allapot": "vazlat",
@@ -210,9 +259,9 @@ window.TERKEP = {
     "megvetes",
     "asszertivitas",
     "stresszvalasz",
-    "erzelmi-tanulas",
+    "idegrendszer",
     "meglepetes",
-    "idegrendszer"
+    "erzelmi-tanulas"
    ],
    "kep": "kepek/duh.svg",
    "allapot": "vazlat",
@@ -253,19 +302,19 @@ window.TERKEP = {
     "tulterheltseg",
     "konfliktuskerules",
     "bosszu",
-    "stresszvalasz",
-    "irigyseg",
-    "tarsas-szorongas",
-    "kontroll",
-    "felteketenyseg",
-    "koragi-kotodes",
-    "bunt",
     "idegrendszer",
-    "meglepetes",
-    "alapszuksegletek",
-    "bizalom",
+    "koragi-kotodes",
     "sebezhetoseg",
-    "duh"
+    "duh",
+    "bunt",
+    "kontroll",
+    "alapszuksegletek",
+    "tarsas-szorongas",
+    "stresszvalasz",
+    "meglepetes",
+    "irigyseg",
+    "bizalom",
+    "felteketenyseg"
    ],
    "kep": "kepek/felelem.svg",
    "allapot": "vazlat",
@@ -378,9 +427,9 @@ window.TERKEP = {
     "empatia",
     "csalodas",
     "nosztalgia",
-    "irigyseg",
     "erzelmi-tanulas",
-    "elutasitas"
+    "elutasitas",
+    "irigyseg"
    ],
    "kep": "kepek/szomorusag.svg",
    "allapot": "vazlat",
@@ -448,8 +497,8 @@ window.TERKEP = {
     "megkonnyebbules",
     "csalodas",
     "kivancsisag",
-    "kontroll",
-    "fomo"
+    "fomo",
+    "kontroll"
    ],
    "kep": "kepek/varakozas.svg",
    "allapot": "vazlat",
@@ -673,8 +722,8 @@ window.TERKEP = {
     "orom",
     "hatarok",
     "hala",
-    "hovatartozas",
-    "sebezhetoseg"
+    "sebezhetoseg",
+    "hovatartozas"
    ],
    "kep": "kepek/empatia.svg",
    "allapot": "vazlat",
@@ -909,8 +958,8 @@ window.TERKEP = {
     "szomorusag",
     "perfekcionizmus",
     "tulterheltseg",
-    "stresszvalasz",
-    "idegrendszer"
+    "idegrendszer",
+    "stresszvalasz"
    ],
    "kep": "kepek/kiegeses.svg",
    "allapot": "ellenorzendo",
@@ -971,8 +1020,8 @@ window.TERKEP = {
     "zavar",
     "magabiztossag",
     "tarsas-szorongas",
-    "idegrendszer",
-    "sebezhetoseg"
+    "sebezhetoseg",
+    "idegrendszer"
    ],
    "kep": "kepek/lampalaz.svg",
    "allapot": "vazlat",
@@ -1033,11 +1082,11 @@ window.TERKEP = {
     "unalom",
     "gyasz",
     "nosztalgia",
-    "koragi-kotodes",
     "fomo",
-    "hovatartozas",
-    "elutasitas",
     "sebezhetoseg",
+    "elutasitas",
+    "koragi-kotodes",
+    "hovatartozas",
     "idegrendszer"
    ],
    "kep": "kepek/magany.svg",
@@ -1339,8 +1388,8 @@ window.TERKEP = {
     "idegrendszer",
     "kontroll",
     "tarsas-szorongas",
-    "fomo",
-    "stresszvalasz"
+    "stresszvalasz",
+    "fomo"
    ],
    "kep": "kepek/szorongas.svg",
    "allapot": "ellenorzendo",
@@ -1398,9 +1447,9 @@ window.TERKEP = {
     "szorongas",
     "halogatas",
     "idegrendszer",
-    "kontroll",
+    "fomo",
     "stresszvalasz",
-    "fomo"
+    "kontroll"
    ],
    "kep": "kepek/tulterheltseg.svg",
    "allapot": "vazlat",
@@ -1554,9 +1603,9 @@ window.TERKEP = {
     "bunt",
     "unalom",
     "tulterheltseg",
-    "idegrendszer",
+    "stresszvalasz",
     "kontroll",
-    "stresszvalasz"
+    "idegrendszer"
    ],
    "kep": "kepek/halogatas.svg",
    "allapot": "vazlat",
@@ -1685,12 +1734,12 @@ window.TERKEP = {
     "hatarok",
     "konfliktuskerules",
     "asszertivitas",
-    "undor",
-    "erzelmi-tanulas",
     "alapszuksegletek",
-    "gyozelmi-mamor",
+    "hovatartozas",
+    "undor",
     "stresszvalasz",
-    "hovatartozas"
+    "gyozelmi-mamor",
+    "erzelmi-tanulas"
    ],
    "kep": "kepek/megfeleles-kenyszer.svg",
    "allapot": "vazlat",
@@ -1753,9 +1802,9 @@ window.TERKEP = {
     "asszertivitas",
     "alapszuksegletek",
     "fomo",
-    "tarsas-szorongas",
+    "elutasitas",
     "hovatartozas",
-    "elutasitas"
+    "tarsas-szorongas"
    ],
    "kep": "kepek/onertekeles.svg",
    "allapot": "ellenorzendo",
@@ -1785,8 +1834,8 @@ window.TERKEP = {
     "halogatas",
     "kiegeses",
     "onertekeles",
-    "onegyuttereze",
-    "kontroll"
+    "kontroll",
+    "onegyuttereze"
    ],
    "kep": "kepek/perfekcionizmus.svg",
    "allapot": "ellenorzendo",
@@ -1965,10 +2014,10 @@ window.TERKEP = {
     "empatia",
     "bizalom",
     "konfliktuskerules",
-    "elutasitas",
     "tarsas-szorongas",
-    "alapszuksegletek",
-    "fomo"
+    "fomo",
+    "elutasitas",
+    "alapszuksegletek"
    ],
    "kep": "kepek/hovatartozas.svg",
    "allapot": "vazlat",

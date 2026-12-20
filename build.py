@@ -170,6 +170,10 @@ def main():
         for c in t["csomopontok"]:
             if c not in nodes:
                 sys.exit(f"Téma ismeretlen csomópont: {t['id']}: {c}")
+    for t in temak:
+        for c in t.get("seta", []):
+            if c not in t["csomopontok"] or c not in nodes:
+                sys.exit(f"Séta hibás pont: {t['id']}: {c}")
     data = {"temak": temak, "w": W, "h": H, "pw": PW, "ph": PH, "layers": layers, "nodes": out_nodes,
             "edges": [list(e) for e in sorted(edges)], "checkin": checkin}
     os.makedirs(WEB, exist_ok=True)

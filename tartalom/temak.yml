@@ -4,33 +4,40 @@
   szin: "#B8860B"
   leiras: Hogyan látom magam, és milyen hangon beszélek magammal.
   csomopontok: [onertekeles, belso-kritikus, perfekcionizmus, onegyuttereze, szegyen, bunt, magabiztossag, buszkeseg, sema, erzelmi-tanulas]
+  seta: [belso-kritikus, szegyen, perfekcionizmus, onegyuttereze, onertekeles]
 - id: kapcsolatok
   cim: Kapcsolatok és kötődés
   szin: "#9F1239"
   leiras: Hogyan kötődünk, szeretünk, és mitől távolodunk el.
   csomopontok: [kotodesi-stilusok, szeretetnyelvek, bizalom, szerelem, felteketenyseg, magany, empatia, hala, koragi-kotodes, hovatartozas, sebezhetoseg, elutasitas, fomo]
+  seta: [kotodesi-stilusok, koragi-kotodes, bizalom, sebezhetoseg, empatia]
 - id: hatarok-duh
   cim: Határok és düh
   szin: "#C2410C"
   leiras: Mikor mondunk nemet, és mi történik, ha nem tudunk.
   csomopontok: [duh, hatarok, asszertivitas, konfliktuskerules, megfeleles-kenyszer, neheztel, bosszu, igazsagerzet, megvetes, undor, ertekek]
+  seta: [duh, hatarok, megfeleles-kenyszer, asszertivitas, neheztel]
 - id: szorongas-biztonsag
   cim: Szorongás és biztonság
   szin: "#1E40AF"
   leiras: Amikor a test és az elme készenlétben van.
   csomopontok: [felelem, szorongas, lampalaz, tulterheltseg, halogatas, zavar, varakozas, perfekcionizmus, stresszvalasz, tarsas-szorongas, idegrendszer, kontroll, alapszuksegletek]
+  seta: [felelem, idegrendszer, stresszvalasz, szorongas, kontroll]
 - id: veszteseg
   cim: Veszteség és újrakezdés
   szin: "#475569"
   leiras: Ami elmúlt, és ami utána jöhet.
   csomopontok: [szomorusag, gyasz, magany, nosztalgia, csalodas, megbanas, remeny, megkonnyebbules]
+  seta: [szomorusag, gyasz, magany, remeny, megkonnyebbules]
 - id: ertelem-orom
   cim: Öröm, kíváncsiság, értelem
   szin: "#0F5C4A"
   leiras: Ami élővé és széppé teszi a napokat.
   csomopontok: [orom, hala, csodalat, kivancsisag, buszkeseg, gyozelmi-mamor, remeny, meglepetes, ertekek]
+  seta: [orom, hala, kivancsisag, csodalat, ertekek]
 - id: energia
   cim: Energia és kiégés
   szin: "#7C3AED"
   leiras: Mikor merül le az ember, és hogyan töltődhet újra.
   csomopontok: [kiegeses, tulterheltseg, unalom, halogatas, onegyuttereze, idegrendszer, hatarok]
+  seta: [tulterheltseg, kiegeses, halogatas, onegyuttereze, hatarok]
