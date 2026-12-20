@@ -5,7 +5,7 @@ Használat:
   python3 tools/napi_kartya.py                 # a mai nap kártyája, csak átnézett (felulvizsgalt/kesz) csomópontokból
   python3 tools/napi_kartya.py --engedd-vazlat # előnézet: vázlat állapotúakból is (NEM közzétételre)
   python3 tools/napi_kartya.py --datum 2026-12-25
-Kimenet: docs/napi/kartya-YYYY-MM-DD.png és docs/napi/legfrissebb.png (+ docs/napi/legfrissebb.json)
+Kimenet: docs/napi/kartya-YYYY-MM-DD.png, legfrissebb.png, legfrissebb.json és legfrissebb.txt (képaláírás hashtagekkel)
 Függőség: pip install pillow fonttools brotli (a betűtípusokat a docs/fonts woff2 fájlokból alakítja át)
 A kiválasztás ugyanaz, mint az oldalon a "A mai csillag" gombnál (rendezett azonosítók, lépésköz 7+), amikor az összes csomópont szóba jön.
 """
@@ -128,6 +128,20 @@ def rajz(n):
     return img
 
 
+HASH = {"erzes": ["érzelmek", "érzelmiintelligencia"], "jelenseg": ["lelkiegészség", "önismeret"],
+        "minta": ["önismeret", "mintázatok"], "gyoker": ["önismeret", "lelkigyökerek"]}
+
+
+def kepalairas(n, datum):
+    """Magyar képaláírás a kártyához: megfogó, kipróbálható lépés, figyelmeztetés, hashtagek. A szerkesztő még átnézi."""
+    cimke = re.sub(r"[^0-9a-záéíóöőúüű]", "", n["cim"].lower())
+    tagek = ["#" + t for t in ["belsotérkép".replace("é", "e"), cimke] + HASH[n["reteg"]] + ["pszichológia", "mentálhigiénia"]]
+    return (f"{n['cim']}\n\n„{n['megfogo']}”\n\nMit lehet vele kezdeni?\n{n['tedd'] or n['mi']}\n\n"
+            "Ez ismeretterjesztés, nem diagnózis. Ha tartósan nehéz, kérj szakmai segítséget. "
+            "Lelki Elsősegély: 116-123, Kék Vonal (gyerekeknek, fiataloknak, szülőknek): 116-111, veszélyben: 112.\n\n"
+            + " ".join(dict.fromkeys(tagek)) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datum"); ap.add_argument("--engedd-vazlat", action="store_true")
@@ -140,6 +154,7 @@ def main():
     ki = os.path.join(ROOT, "docs", "napi"); os.makedirs(ki, exist_ok=True)
     kep = rajz(n)
     kep.save(os.path.join(ki, f"kartya-{datum}.png")); kep.save(os.path.join(ki, "legfrissebb.png"))
+    open(os.path.join(ki, "legfrissebb.txt"), "w", encoding="utf-8").write(kepalairas(n, datum))
     json.dump({"datum": str(datum), "id": n["id"], "cim": n["cim"], "allapot": n.get("allapot")}, open(os.path.join(ki, "legfrissebb.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print(f"{datum}: {n['cim']} ({n.get('allapot')}) -> docs/napi/kartya-{datum}.png")
 
